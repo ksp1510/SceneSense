@@ -8,5 +8,8 @@ Reference documents:
 
 - Product requirements: `docs/PRD.md`
 - Technical design: `docs/TDD.md`
-- Balanced creative intent (the project's "Design Guide"): `docs/CREATIVE-INTENT-BALANCED.md`
-- Phase 1 plan (proposed, awaiting approval): `docs/PHASE-1-PLAN.md`
+- Balanced creative intent: `docs/CREATIVE-INTENT-BALANCED.md`
+- UI design guide (provisional): `docs/UI-DESIGN-GUIDE.md`
+- Architecture as built: `docs/ARCHITECTURE.md`; decisions in `docs/adr/`
+- Roadmap, phase status and open decisions: `docs/IMPLEMENTATION-ROADMAP.md`
+- Phase 1 plan (implemented): `docs/PHASE-1-PLAN.md`
