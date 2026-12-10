@@ -6,6 +6,7 @@ Next.js 16 frontend. See the [root README](../README.md) for running the whole s
 npm install
 API_PROXY_TARGET=http://localhost:8080 npm run dev   # http://localhost:3000
 npm test             # Vitest + Testing Library + MSW
+npm run build && npm run e2e   # Playwright (PLAYWRIGHT_CHANNEL=chrome to use installed Chrome)
 npm run lint && npm run typecheck && npm run format:check
 ```
 

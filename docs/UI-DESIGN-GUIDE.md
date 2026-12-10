@@ -36,7 +36,11 @@ Amber was chosen because it reads as an "active / in focus" signal in camera int
 
 - **Phones:** content column with `px-4`. A fixed bottom tab bar with five destinations: Home, Analyze, Learn, History, Profile.
 - **md and up:** a 224 px side rail and a content column of at most 768 px.
-- The Scene Analyzer (Phase 2) will be full-bleed and may hide the tab bar while the camera is active.
+- **Scene Analyzer:** while the camera is live, it is a full-screen black view covering the tab bar.
+  - Top: Close on the left, the "Camera on" indicator in the centre, the grid toggle on the right.
+  - Bottom, within thumb reach: flashlight on the left (only where supported), a 72 px capture button in the centre, switch camera on the right (only where supported).
+  - Camera controls are 48 px round buttons on `black/60`. A toggled control shows `aria-pressed` and turns amber.
+  - The preview is never cropped: what you see, including the grid, is what is captured.
 
 ## Components
 

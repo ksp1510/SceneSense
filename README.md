@@ -2,7 +2,7 @@
 
 An AI-powered photography assistant. The phone camera observes a scene; SceneSense recommends settings for the user's separate DSLR or mirrorless camera and explains why.
 
-**Status:** Phase 1 (foundation) is complete: accounts, sessions, error handling, health checks and the app shell. Camera capture, scene analysis and recommendations arrive in Phases 2–5 ([roadmap](docs/IMPLEMENTATION-ROADMAP.md)).
+**Status:** Phases 1 and 2 are complete. Phase 1 covers accounts, sessions, error handling, health checks and the app shell; Phase 2 adds the Scene Analyzer's live camera and still-frame capture. Scene analysis and recommendations arrive in Phases 3–5 ([roadmap](docs/IMPLEMENTATION-ROADMAP.md)).
 
 ## Stack
 
@@ -43,6 +43,8 @@ Requirements: Java 21, Node.js ≥ 22.12, and Docker (for MongoDB). Without Dock
 
 Open http://localhost:3000, create an account, and sign in.
 
+**Camera on a phone:** browsers allow the camera only over HTTPS or on `localhost`, so `http://<laptop-ip>:3000` won't work. On Android, run `adb reverse tcp:3000 tcp:3000` and open `http://localhost:3000` on the phone. iOS needs real HTTPS, such as a tunnel. See the [device checklist](docs/PHASE-2-PLAN.md#4-device-test-checklist-owner).
+
 The `local` profile signs JWTs with a throwaway key, so restarting the API signs everyone out. To keep sessions across restarts, run `make jwt-keys` and set `JWT_PRIVATE_KEY` / `JWT_PUBLIC_KEY`.
 
 ## Tests
@@ -50,6 +52,7 @@ The `local` profile signs JWTs with a throwaway key, so restarting the API signs
 ```bash
 make test        # backend unit + integration, frontend
 make lint        # Spotless, ESLint, TypeScript, Prettier
+make test-e2e    # Playwright browser tests (builds the web app first)
 ```
 
 The backend integration tests start MongoDB with Testcontainers. Without Docker, point `SCENESENSE_TEST_MONGODB_URI` at a disposable MongoDB; the tests wipe the `users` and `refresh_tokens` collections in the `scenesense_test` database. See [docs/TESTING-STRATEGY.md](docs/TESTING-STRATEGY.md).
@@ -70,5 +73,5 @@ The backend integration tests start MongoDB with Testcontainers. Without Docker,
 | [docs/IMPLEMENTATION-ROADMAP.md](docs/IMPLEMENTATION-ROADMAP.md) | Phases, status, open decisions |
 | [docs/AI-PROMPTS.md](docs/AI-PROMPTS.md) · [docs/KNOWLEDGE-BASE-DESIGN.md](docs/KNOWLEDGE-BASE-DESIGN.md) | Stubs for Phases 3 and 6 |
 | [docs/adr/](docs/adr/) | Architecture decision records |
-| [docs/PHASE-1-PLAN.md](docs/PHASE-1-PLAN.md) | Phase 1 plan |
+| [docs/PHASE-1-PLAN.md](docs/PHASE-1-PLAN.md) · [docs/PHASE-2-PLAN.md](docs/PHASE-2-PLAN.md) | Phase plans and decisions |
 | [CHANGELOG.md](CHANGELOG.md) | Changes |
