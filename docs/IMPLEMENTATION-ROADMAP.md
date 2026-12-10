@@ -1,0 +1,34 @@
+# SceneSense Implementation Roadmap
+
+Phases follow [TDD §18](TDD.md#18-implementation-roadmap). Each phase ends with working, tested functionality before the next begins (PROJECT-INSTRUCTIONS §11).
+
+| Phase | Scope | Status | Depends on |
+|---|---|---|---|
+| 1 Foundation | Monorepo, config, MongoDB, auth, errors, health, frontend shell, CI | **Done** (2026-12-10). See [CHANGELOG](../CHANGELOG.md) | — |
+| 1b Deployment | AWS accounts, Atlas cluster, Secrets Manager, ECS + ALB, CloudFront, CI Docker builds | Not started; needs the owner's AWS account | 1 |
+| 2 Camera integration | `useCamera` hook, preview, permissions, still capture, resize/compress, composition grid, torch; Android and iOS browser testing; Playwright | Next | 1 |
+| 3 AI scene analysis | Provider interface; OpenAI Responses API with structured outputs; scene-facts schema; confidence and uncertainty; usage and cost tracking; image upload validation | | 1, 2 |
+| 4 Camera equipment | Camera and lens catalogue from verified sources; generic profiles; user equipment CRUD; capability validation | | 1 |
+| 5 Photography intelligence | Canonical intent enum and versioned intent data; exposure (EV₁₀₀) maths; meter-reading loop (ADR-0005); ranking; compatibility validator | | 3, 4 |
+| 6 Knowledge base | Ingestion, chunking, embeddings, Atlas Vector Search, hybrid retrieval, source attribution | | 1 (data: content licensing) |
+| 7 History and feedback | Saved analyses, notes, favourites, feedback, deletion, image-retention consent | | 3, 5 |
+| 8 Testing and release | AI evaluation set, device matrix, expert review, production release | | All |
+
+## Can run in parallel
+
+- Phase 2 and Phase 4 are independent of each other.
+- Phase 6 ingestion can start alongside Phase 3, once content licensing is settled.
+- Phase 5's exposure maths, intent model and compatibility validator are pure domain code. They can be built and unit-tested against fixtures before Phases 3 and 4 finish.
+
+## Decisions still needed
+
+| # | Decision | Needed by |
+|---|---|---|
+| 1 | Canonical intent list. Sources disagree: TDD `MAXIMUM_DETAIL`, instructions `MAXIMUM_SHARPNESS`, PRD "Cinematic". | Phase 5 |
+| 2 | Source for verified camera and lens specifications, and its licence | Phase 4 |
+| 3 | Rights to ingest the *Digital Photography & Camera Master Handbook* | Phase 6 |
+| 4 | OpenAI client: official Java SDK, Spring AI, or WebClient | Phase 3 |
+| 5 | Absolute refresh-session lifetime, e.g. 90 days ([DATABASE-SCHEMA](DATABASE-SCHEMA.md#rotation-and-reuse-detection)) | Before production |
+| 6 | Email verification and password reset need AWS SES and appear in no phase | Before public launch |
+| 7 | Shared rate-limit store (Redis) when running more than one API instance | Phase 1b |
+| 8 | Content Security Policy for the web app (needs nonces with Next.js) | Phase 1b |

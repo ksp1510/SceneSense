@@ -1,0 +1,131 @@
+# SceneSense Architecture
+
+**Status:** Phase 1 (foundation) implemented. Later layers are described in the [TDD](TDD.md) and added phase by phase.
+
+## 1. System overview
+
+```mermaid
+flowchart LR
+    B[Browser / PWA] -->|"/ (pages)"| W[Next.js web app]
+    B -->|"/api/* same origin"| P{{"Proxy: Next.js rewrite (local)<br/>CloudFront path route (AWS)"}}
+    P --> A[Spring Boot API]
+    A --> M[(MongoDB)]
+```
+
+- The browser talks to **one origin**. Pages come from Next.js; `/api/*` is forwarded to the Spring Boot API. The refresh-token cookie therefore stays first-party and no CORS is needed ([ADR-0002](adr/0002-token-strategy.md)).
+- The API is stateless. All state is in MongoDB, so instances can be added behind a load balancer. The one exception is the in-memory rate limiter (see §5).
+
+The three intelligence layers required by the project (visual intelligence, photography knowledge, settings engine) start in Phases 3, 5 and 6. Phase 1 provides the platform they plug into.
+
+## 2. Repository layout
+
+```text
+SceneSense/
+├── backend/                 Spring Boot 4.1 API (Java 21)
+├── frontend/                Next.js 16 web app (TypeScript, Tailwind 4, shadcn/ui)
+├── infra/docker-compose.yml MongoDB (Atlas local); optional API + web containers
+├── scripts/                 Developer scripts (JWT key generation)
+├── docs/                    Product, design and engineering documents; adr/
+├── .github/workflows/ci.yml CI: backend and frontend checks
+├── .env.example             Every configuration variable
+└── Makefile                 Developer commands (`make help`)
+```
+
+## 3. Backend
+
+Package by feature under `com.scenesense`:
+
+| Package | Responsibility |
+|---|---|
+| `config` | Clock, MongoDB auditing, index creation, production safety check |
+| `common.error` | Error-code catalogue, `ApiException`, problem-detail building and writing, global exception handler |
+| `common.web` | Correlation ids, request-body size limit, HTTP settings |
+| `security` | Security filter chain, JWT keys, encoder and decoder, access-token issuing, 401/403 handlers, rate limiting |
+| `auth` | Register, login, refresh, logout; refresh-token storage and rotation; password policy |
+| `users` | User document, repository, `/users/me` |
+
+Later phases add `equipment`, `scene`, `ai`, `photography`, `knowledge`, `history` and `feedback`, as in TDD §13.
+
+### Request pipeline
+
+1. `CorrelationIdFilter`: assigns or accepts `X-Request-Id` and puts it in the logging MDC as `traceId`.
+2. `RequestBodyLimitFilter`: rejects non-multipart bodies over 64 KB.
+3. Spring Security: stateless; bearer JWT (ES256) for everything except the public auth endpoints and `/actuator/health`, `/actuator/info`.
+4. Controller → service → repository.
+5. Every error leaves through one format (§4).
+
+### Error format
+
+Every error is an RFC 9457 problem detail with SceneSense members: `code`, `timestamp`, `details` and `traceId` ([ADR-0003](adr/0003-problem-detail-errors.md), [API specification](API-SPECIFICATION.md#errors)). MVC errors go through `GlobalExceptionHandler`. Security and filter errors use `ProblemDetailWriter`, which writes the same shape. Stack traces and internal messages never reach clients.
+
+### Configuration
+
+Typed, validated `@ConfigurationProperties` per concern. An invalid value stops startup.
+
+| Prefix | Class |
+|---|---|
+| `scenesense.jwt` | `JwtProperties` |
+| `scenesense.auth` | `AuthProperties` |
+| `scenesense.web` | `WebProperties` |
+| `scenesense.rate-limit` | `RateLimitProperties` |
+| `scenesense.mongodb` | `MongoProperties` |
+
+| Profile | Purpose |
+|---|---|
+| `local` (default) | Ephemeral JWT keys allowed; refresh cookie not `Secure`, because Safari drops `Secure` cookies on `http://localhost` |
+| `test` | Used by the test suites |
+| `prod` | Trusts `X-Forwarded-*` from the load balancer, enables HSTS, hides health details. `ProductionSafetyCheck` refuses to start with any development-only setting. |
+
+Environment variables are listed in [`.env.example`](../.env.example).
+
+### Health
+
+| Endpoint | Meaning |
+|---|---|
+| `/actuator/health/liveness` | The process is alive. Never depends on MongoDB. |
+| `/actuator/health/readiness` | Ready for traffic. DOWN (503) when MongoDB is unreachable. |
+| `/actuator/info` | Build information |
+
+Other actuator endpoints are not exposed. If exposed later, they require the `ADMIN` role.
+
+## 4. Frontend
+
+```text
+frontend/src/
+├── app/                  Routes only: (auth)/login, (auth)/register, (app)/{home,analyze,learn,history,profile}
+├── features/<feature>/   Feature logic: api, hooks, schemas, components
+├── components/{ui,layout,common}   shadcn/ui primitives, app shell, shared pieces
+├── lib/api/              fetch client, ApiError, token store
+├── lib/env.ts            Zod-validated public config
+└── providers/            React Query provider, session-ended wiring
+```
+
+- **Data and state:** TanStack Query. The session (`["session"]`) is the current user, or `null` when signed out.
+- **API client:**
+  - attaches the in-memory access token;
+  - parses problem details into `ApiError`;
+  - on `TOKEN_EXPIRED`, refreshes once (single-flight within a tab, serialised across tabs with the Web Locks API) and retries;
+  - validates every response body with Zod.
+- **Route protection:** the `(app)` layout's `AuthGuard` restores the session from the refresh cookie and redirects signed-out visitors to `/login?returnTo=…`. This is UX only; the API enforces access on every request.
+- **Forms:** React Hook Form with Zod schemas that mirror the API's rules. Server `VALIDATION_FAILED` details are mapped onto fields.
+- **Rendering:** Next.js 16 with Cache Components. Routes are static shells, and the session-dependent UI renders in the browser.
+- **Placeholders:** screens for later phases say which phase delivers them and never imitate working features.
+
+## 5. Security summary
+
+| Concern | Approach |
+|---|---|
+| Passwords | Argon2id via `DelegatingPasswordEncoder` (upgradable). 12–128 Unicode characters; email or display name rejected as the password. |
+| Access tokens | ES256 JWT, 15 min, held in browser memory only |
+| Refresh tokens | 256-bit random value. Stored only as SHA-256. Rotated on every use; replaying a rotated token revokes the whole family. httpOnly, Secure (prod), SameSite=Strict, `Path=/api/v1/auth`, 14 days. |
+| CSRF | Only the refresh and logout endpoints are cookie-authenticated, and SameSite=Strict keeps the cookie off cross-site requests. Everything else uses bearer tokens. |
+| Account discovery | Registration answers 202 whether or not the email exists. Login gives one error for unknown email and wrong password, with equal hashing cost on both paths. |
+| Rate limiting | Login per IP and per email; register per IP; refresh per IP. Bucket4j in memory, **per instance**: with N instances, the effective limit is up to N times higher until a shared (Redis) implementation of `RateLimiter` is added. |
+| Headers | API: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `CSP: default-src 'none'`, HSTS in prod. Web: `nosniff`, `DENY`, `strict-origin-when-cross-origin`, `Permissions-Policy: camera=(self)`. |
+| Secrets | Environment variables locally; AWS Secrets Manager in AWS (Phase 1b). None in frontend code. |
+
+## 6. Deployment (target)
+
+- **AWS (Phase 1b):** CloudFront in front of two origins: the Next.js server for pages, and an ALB with the API on ECS for `/api/*`. MongoDB Atlas for the database; Secrets Manager for credentials.
+- **Container images:** `backend/Dockerfile` and `frontend/Dockerfile` (Next.js standalone output).
+- **Not yet verified:** the images have not been built in the Phase 1 development environment, which had no Docker access.

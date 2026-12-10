@@ -1,0 +1,48 @@
+# Local development stack.
+#   docker compose -f infra/docker-compose.yml up -d mongo          # database only (make up)
+#   docker compose -f infra/docker-compose.yml --profile app up -d  # database, API and web
+#
+# MongoDB uses the Atlas local image so Atlas Vector Search (Phase 6) works locally (ADR-0004).
+name: scenesense
+
+services:
+  mongo:
+    image: mongodb/mongodb-atlas-local:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    profiles: ["app"]
+    build: ../backend
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      MONGODB_URI: mongodb://mongo:27017/?directConnection=true
+      MONGODB_DATABASE: scenesense
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  web:
+    profiles: ["app"]
+    build:
+      context: ../frontend
+      args:
+        API_PROXY_TARGET: http://api:8080
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:
+  mongo-config:

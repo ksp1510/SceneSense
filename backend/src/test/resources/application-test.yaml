@@ -1,0 +1,13 @@
+scenesense:
+  jwt:
+    allow-ephemeral-keys: true
+  auth:
+    refresh-cookie:
+      secure: true
+  rate-limit:
+    # Individual tests enable limits where they are the subject of the test.
+    enabled: false
+logging:
+  level:
+    root: WARN
+    com.scenesense: INFO

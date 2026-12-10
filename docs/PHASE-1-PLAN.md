@@ -1,6 +1,6 @@
 # SceneSense — Phase 1 Implementation Plan (Foundation)
 
-**Status:** Proposed. Awaiting approval of decisions D1–D9 before implementation.
+**Status:** Approved with the recommended decisions D1–D9 and implemented on 2026-12-10. Deviations are listed in [CHANGELOG.md](../CHANGELOG.md#changed-from-the-phase-1-plan).
 **Date:** 2026-12-09
 **Inputs:** [PRD](PRD.md), [TDD](TDD.md), [Balanced intent spec](CREATIVE-INTENT-BALANCED.md), [Project instructions](PROJECT-INSTRUCTIONS.md)
 
