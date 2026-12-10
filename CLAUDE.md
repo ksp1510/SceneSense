@@ -12,4 +12,4 @@ Reference documents:
 - UI design guide (provisional): `docs/UI-DESIGN-GUIDE.md`
 - Architecture as built: `docs/ARCHITECTURE.md`; decisions in `docs/adr/`
 - Roadmap, phase status and open decisions: `docs/IMPLEMENTATION-ROADMAP.md`
-- Phase 1 plan (implemented): `docs/PHASE-1-PLAN.md`
+- Phase plans (implemented): `docs/PHASE-1-PLAN.md`, `docs/PHASE-2-PLAN.md`

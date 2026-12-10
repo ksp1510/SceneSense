@@ -1,7 +1,7 @@
 # SceneSense developer commands. Run `make help`.
 COMPOSE := docker compose -f infra/docker-compose.yml
 
-.PHONY: help up down dev api web test test-api test-web lint format jwt-keys
+.PHONY: help up down dev api web test test-api test-web test-e2e lint format jwt-keys
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk -F':.*?## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -28,6 +28,9 @@ test-api: ## Backend unit + integration tests (Docker, or SCENESENSE_TEST_MONGOD
 
 test-web: ## Frontend tests
 	cd frontend && npm test
+
+test-e2e: ## Browser tests (Playwright; builds the web app first)
+	cd frontend && npm run build && npm run e2e
 
 lint: ## Formatting, lint and type checks
 	cd backend && ./mvnw -B -q spotless:check

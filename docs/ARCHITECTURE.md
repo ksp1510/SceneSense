@@ -111,6 +111,27 @@ frontend/src/
 - **Rendering:** Next.js 16 with Cache Components. Routes are static shells, and the session-dependent UI renders in the browser.
 - **Placeholders:** screens for later phases say which phase delivers them and never imitate working features.
 
+### Camera (Phase 2)
+
+`features/camera` keeps the parts separate. `use-camera.ts` owns the `MediaStream` lifecycle. `capture.ts` turns a video frame into an analysis JPEG. `media.ts` wraps the MediaDevices API. `camera-errors.ts` classifies failures and holds the user-facing copy. The screen component only chooses what to show. Decisions are in [PHASE-2-PLAN](PHASE-2-PLAN.md#2-decisions) and [ADR-0006](adr/0006-client-side-frame-capture.md).
+
+```mermaid
+stateDiagram-v2
+    [*] --> idle
+    idle --> starting: Start camera
+    starting --> live: stream opened
+    starting --> error: denied / not found / busy / insecure
+    live --> idle: close, capture, leave screen
+    live --> paused: page hidden
+    live --> starting: switch camera
+    live --> error: track ended by device
+    paused --> starting: Resume
+    error --> starting: Try again
+```
+
+- **Starting the camera:** only on a user tap. Every exit from `live` stops all tracks.
+- **Capture:** the frame is scaled to at most 1536 px on the long edge and encoded as JPEG of at most 1.5 MB, with no EXIF. It is held in memory as a `Blob` until Phase 3 uploads it.
+
 ## 5. Security summary
 
 | Concern | Approach |
@@ -122,6 +143,7 @@ frontend/src/
 | Account discovery | Registration answers 202 whether or not the email exists. Login gives one error for unknown email and wrong password, with equal hashing cost on both paths. |
 | Rate limiting | Login per IP and per email; register per IP; refresh per IP. Bucket4j in memory, **per instance**: with N instances, the effective limit is up to N times higher until a shared (Redis) implementation of `RateLimiter` is added. |
 | Headers | API: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `CSP: default-src 'none'`, HSTS in prod. Web: `nosniff`, `DENY`, `strict-origin-when-cross-origin`, `Permissions-Policy: camera=(self)`. |
+| Camera | Requires a secure context. Starts only on a user tap; stops on close, capture, leaving the screen and page hide. Captured frames stay in memory and carry no EXIF. |
 | Secrets | Environment variables locally; AWS Secrets Manager in AWS (Phase 1b). None in frontend code. |
 
 ## 6. Deployment (target)

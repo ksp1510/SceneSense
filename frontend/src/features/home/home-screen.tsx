@@ -1,14 +1,11 @@
 "use client";
 
+import { Aperture } from "lucide-react";
+import Link from "next/link";
 import { useSession } from "@/features/auth/hooks";
 
 /** What is coming, by phase. Nothing here pretends to work before its phase ships. */
 const ROADMAP = [
-  {
-    phase: "Phase 2",
-    title: "Scene Analyzer",
-    text: "Point your phone at a scene and capture a frame.",
-  },
   {
     phase: "Phase 3",
     title: "Scene analysis",
@@ -46,6 +43,19 @@ export function HomeScreen() {
           observes the scene; you apply the settings on your own camera.
         </p>
       </header>
+
+      <Link
+        href="/analyze"
+        className="flex items-center gap-4 rounded-xl border border-primary/40 bg-card p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        <Aperture className="size-8 shrink-0 text-primary" aria-hidden />
+        <span className="grid gap-0.5">
+          <span className="font-medium">Scene Analyzer</span>
+          <span className="text-sm text-muted-foreground">
+            Point your phone at a scene and capture a frame.
+          </span>
+        </span>
+      </Link>
 
       <section aria-labelledby="coming-next" className="grid gap-3">
         <h2 id="coming-next" className="text-sm font-medium">

@@ -9,6 +9,7 @@ The full strategy for AI evaluation, device testing and expert review is in [TDD
 | Backend unit (`*Test`) | `cd backend && ./mvnw test` | Nothing |
 | Backend integration (`*IT`) | `cd backend && ./mvnw verify` | Docker (Testcontainers `mongo:8.0`), **or** `SCENESENSE_TEST_MONGODB_URI` pointing at a disposable MongoDB |
 | Frontend | `cd frontend && npm test` | Nothing (MSW mocks the API) |
+| Browser end-to-end | `cd frontend && npm run build && npm run e2e` (or `make test-e2e`) | Playwright Chromium (`npx playwright install chromium`), or an installed Chrome with `PLAYWRIGHT_CHANNEL=chrome` |
 | Static checks | `make lint` | Spotless, ESLint, `tsc --noEmit`, Prettier |
 | Everything | `make test` | As above |
 
@@ -52,9 +53,26 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `features/auth/components/register-form.test.tsx` | Password rules; register then sign in; server field errors on fields; existing-account case |
 | `features/auth/components/auth-guard.test.tsx` | Session restore from cookie; in-memory token; redirect with `returnTo`; unreachable API offers retry rather than signing out |
 | `components/layout/app-shell.test.tsx` | Five destinations in both layouts; current section marked |
+| `features/camera/camera-errors.test.ts` | Browser error names → error kinds; insecure context; missing MediaDevices; which errors offer a retry |
+| `features/camera/capture.test.ts` | Scaling (never upscales, both orientations); JPEG quality steps; too-large and wrong-format refusals; no-frame; canvas released |
+| `features/camera/use-camera.test.ts` | No camera until started; rear camera, no audio; denial; insecure context; tracks stopped on stop, unmount, page hide and a late-arriving stream; device-ended track; switch stops old stream first; torch on, refused, absent |
+| `features/camera/scene-analyzer.test.tsx` | Start panel; full-screen view, indicator, grid, focus; grid toggle; switch and torch only where supported; close and Escape stop the camera; capture → review with no Analyze button; retake and discard; capture error; blocked and HTTPS messages |
+
+The camera tests use `src/test/fake-media.ts`, a stand-in for the MediaDevices API, which jsdom lacks.
+
+## Browser end-to-end (Playwright)
+
+The tests run in Chromium emulating a Pixel 7. Chromium's fake camera streams a test pattern, so the real `getUserMedia`, video playback, canvas and JPEG encoding all run. The API is mocked with `page.route` (`e2e/support/session.ts`), so no backend is needed.
+
+| Spec | Covers |
+|---|---|
+| `e2e/camera.spec.ts` | Live preview plays; capture produces a decodable JPEG ≤ 1536 px and stops the camera; retake; close stops every track; client-side navigation away stops the camera; page hide pauses it; blocked camera message |
+
+Track checks inspect the real `MediaStreamTrack.readyState` of every stream the page opened, so a hidden but still-running camera fails the test.
 
 ## Not yet covered
 
 - **Cross-tab refresh:** serialised with the Web Locks API, but not tested automatically, because jsdom has no `navigator.locks`.
-- **Browser end-to-end tests** (Playwright): planned for Phase 2, when camera flows need real browsers.
+- **Real phones:** iOS Safari and Android Chrome camera behaviour (orientation, multiple lenses, torch, OS indicators) can only be checked on devices. See the checklist in [PHASE-2-PLAN §4](PHASE-2-PLAN.md#4-device-test-checklist-owner).
+- **WebKit and Firefox:** not run by Playwright, because they have no fake camera that works in CI.
 - **Container image builds:** run in CI once a Docker build job is added (Phase 1b).
