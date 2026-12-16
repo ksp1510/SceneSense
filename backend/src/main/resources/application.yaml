@@ -19,6 +19,11 @@ spring:
   threads:
     virtual:
       enabled: true
+  servlet:
+    multipart:
+      # Scene-analysis uploads; scenesense.analysis.max-image-size is the precise limit.
+      max-file-size: 2MB
+      max-request-size: 2200KB
 
 server:
   port: ${PORT:8080}
@@ -49,6 +54,28 @@ scenesense:
     max-json-body-size: 64KB
     cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:}
     hsts-enabled: false
+  analysis:
+    max-image-size: 2MB
+    max-long-edge: 2048
+    min-short-edge: 256
+    max-context-length: 500
+    per-user:
+      capacity: ${ANALYSIS_RATE_LIMIT_PER_USER_PER_HOUR:30}
+      period: 1h
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      connect-timeout: 5s
+      read-timeout: ${OPENAI_TIMEOUT:60s}
+      max-retries: ${OPENAI_MAX_RETRIES:2}
+      image-detail: ${OPENAI_IMAGE_DETAIL:high}
+      max-output-tokens: ${OPENAI_MAX_OUTPUT_TOKENS:4000}
+      reasoning-effort: ${OPENAI_REASONING_EFFORT:}
+      pricing:
+        input-per-million-usd: ${OPENAI_PRICE_INPUT_PER_MILLION_USD:}
+        output-per-million-usd: ${OPENAI_PRICE_OUTPUT_PER_MILLION_USD:}
   rate-limit:
     enabled: true
     login-per-ip:
@@ -95,6 +122,9 @@ spring:
   config:
     activate:
       on-profile: local
+    # Local runs read the repository's .env (git-ignored), e.g. OPENAI_API_KEY. `make api` runs in
+    # backend/, an IDE usually in the repository root. Real environment variables still win.
+    import: optional:file:../.env[.properties], optional:file:.env[.properties]
 scenesense:
   jwt:
     allow-ephemeral-keys: true

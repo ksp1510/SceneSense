@@ -4,6 +4,32 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 3 (AI scene analysis, backend)
+
+- **`POST /api/v1/scene-analyses`** (multipart: `image`, optional `additionalContext`) and **`GET /api/v1/scene-analyses/{id}`**. Only the owner can read an analysis.
+- **OpenAI Responses API** with strict Structured Outputs (`scene-facts.v1` schema, `scene-analysis.v1` prompt), `store: false`. The model returns scene facts only: categorical confidence, and observations kept apart from assumptions and uncertainties. No camera settings (ADR-0005).
+- **HTTP client:** Spring RestClient with timeouts, and retries with back-off for 429, 5xx and connection failures ([ADR-0007](docs/adr/0007-openai-http-client.md)).
+- **Output validation:** unknown fields and enum values, missing fields, blank or runaway text, and oversized lists are refused. Refusals and incomplete answers are reported separately.
+- **Upload validation:** JPEG sniffed from the bytes; at most 2 MB and 2048 px; at least 256 px; corrupt or truncated files refused.
+- **Rate limit:** 30 analyses per user per hour.
+- **New error codes:** `ANALYSIS_REFUSED` (422), `ANALYSIS_FAILED` (502), `ANALYSIS_UNAVAILABLE` (503), `ANALYSIS_TIMEOUT` (504).
+- **Usage and cost tracking:** an `ai_usage` record for every AI request, with outcome, tokens, latency, attempts and estimated cost (from configured prices only).
+- **Images are never stored;** analyses keep only dimensions and size. Without `OPENAI_API_KEY` the app runs and analysis answers 503. `prod` refuses to start without a key and model.
+- **Tests:** 10 new test classes (66 tests):
+  - the scene-facts schema against its Java record;
+  - image validation;
+  - the OpenAI client against a real local HTTP server (retries, `Retry-After`, quota, timeouts, connection failures);
+  - the provider (request shape, refusals, invalid output);
+  - the service;
+  - the properties;
+  - end-to-end API tests, including ownership, rate limiting, unconfigured analysis, and Tomcat's upload limit.
+- **Docs:** API specification, database schema, AI prompts, architecture, roadmap.
+
+### Not done yet in Phase 3
+
+- No call has been made to the real OpenAI API: there is no key in this environment, and tests use a local stub server or a mocked provider.
+- Frontend: the Analyze screen doesn't upload yet, and there is no results view.
+
 ### Added: Phase 2 (camera integration)
 
 - **Scene Analyzer** (`/analyze`):

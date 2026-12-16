@@ -43,8 +43,10 @@ Package by feature under `com.scenesense`:
 | `security` | Security filter chain, JWT keys, encoder and decoder, access-token issuing, 401/403 handlers, rate limiting |
 | `auth` | Register, login, refresh, logout; refresh-token storage and rotation; password policy |
 | `users` | User document, repository, `/users/me` |
+| `analysis` | Scene analysis: `/scene-analyses`, upload validation, the `SceneAnalysisProvider` interface, stored analyses and AI usage records. `analysis.scene` holds `SceneFacts`, the model's output contract. |
+| `ai` | OpenAI implementation of `SceneAnalysisProvider`: Responses API client with retries ([ADR-0007](adr/0007-openai-http-client.md)), Structured Outputs request, output validation |
 
-Later phases add `equipment`, `scene`, `ai`, `photography`, `knowledge`, `history` and `feedback`, as in TDD §13.
+Later phases add `equipment`, `photography`, `knowledge`, `history` and `feedback`, as in TDD §13.
 
 ### Request pipeline
 
@@ -69,12 +71,14 @@ Typed, validated `@ConfigurationProperties` per concern. An invalid value stops 
 | `scenesense.web` | `WebProperties` |
 | `scenesense.rate-limit` | `RateLimitProperties` |
 | `scenesense.mongodb` | `MongoProperties` |
+| `scenesense.analysis` | `SceneAnalysisProperties` |
+| `scenesense.ai.openai` | `OpenAiProperties` |
 
 | Profile | Purpose |
 |---|---|
 | `local` (default) | Ephemeral JWT keys allowed; refresh cookie not `Secure`, because Safari drops `Secure` cookies on `http://localhost` |
 | `test` | Used by the test suites |
-| `prod` | Trusts `X-Forwarded-*` from the load balancer, enables HSTS, hides health details. `ProductionSafetyCheck` refuses to start with any development-only setting. |
+| `prod` | Trusts `X-Forwarded-*` from the load balancer, enables HSTS, hides health details. `ProductionSafetyCheck` refuses to start with any development-only setting, without an OpenAI key and model, or with a non-HTTPS `OPENAI_BASE_URL`. |
 
 Environment variables are listed in [`.env.example`](../.env.example).
 
@@ -144,6 +148,7 @@ stateDiagram-v2
 | Rate limiting | Login per IP and per email; register per IP; refresh per IP. Bucket4j in memory, **per instance**: with N instances, the effective limit is up to N times higher until a shared (Redis) implementation of `RateLimiter` is added. |
 | Headers | API: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `CSP: default-src 'none'`, HSTS in prod. Web: `nosniff`, `DENY`, `strict-origin-when-cross-origin`, `Permissions-Policy: camera=(self)`. |
 | Camera | Requires a secure context. Starts only on a user tap; stops on close, capture, leaving the screen and page hide. Captured frames stay in memory and carry no EXIF. |
+| Scene analysis | JPEG only, sniffed from the bytes; size and dimensions checked before decoding; fully decoded so corrupt files are refused. 30 analyses per user per hour. Images are sent to OpenAI with `store: false` and never stored by SceneSense. The photographer's description is delimited and treated as untrusted by the prompt. |
 | Secrets | Environment variables locally; AWS Secrets Manager in AWS (Phase 1b). None in frontend code. |
 
 ## 6. Deployment (target)

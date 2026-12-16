@@ -1,5 +1,7 @@
 package com.scenesense.config;
 
+import com.scenesense.analysis.AiUsageRecord;
+import com.scenesense.analysis.SceneAnalysis;
 import com.scenesense.auth.RefreshToken;
 import com.scenesense.users.User;
 import java.time.Duration;
@@ -56,6 +58,22 @@ public class IndexInitializer implements ApplicationRunner {
             .on("expiresAt", Sort.Direction.ASC)
             .expire(Duration.ZERO)
             .named("ttl_refresh_tokens_expires_at"));
+
+    mongoTemplate
+        .indexOps(SceneAnalysis.class)
+        .createIndex(
+            new Index()
+                .on("userId", Sort.Direction.ASC)
+                .on("createdAt", Sort.Direction.DESC)
+                .named("ix_scene_analyses_user_created"));
+    var aiUsage = mongoTemplate.indexOps(AiUsageRecord.class);
+    aiUsage.createIndex(
+        new Index()
+            .on("userId", Sort.Direction.ASC)
+            .on("createdAt", Sort.Direction.DESC)
+            .named("ix_ai_usage_user_created"));
+    aiUsage.createIndex(
+        new Index().on("createdAt", Sort.Direction.DESC).named("ix_ai_usage_created"));
     log.info("MongoDB indexes verified");
   }
 }

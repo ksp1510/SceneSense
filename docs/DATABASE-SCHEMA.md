@@ -1,7 +1,7 @@
 # SceneSense Database Schema
 
 **Database:** MongoDB 8 (Atlas in staging/production, `mongodb-atlas-local` for development).
-**Status:** Phase 1 collections. Later collections (`camera_models`, `lenses`, `user_equipment`, `scene_analyses`, `knowledge_documents`) are sketched in [TDD §9](TDD.md#9-database-design) and specified here when built.
+**Status:** Phase 1 and Phase 3 collections. Later collections (`camera_models`, `lenses`, `user_equipment`, `knowledge_documents`) are sketched in [TDD §9](TDD.md#9-database-design) and specified here when built.
 
 Indexes are created explicitly at startup by `IndexInitializer`. Spring Data's automatic index creation is off, so this file is the complete index list.
 
@@ -55,3 +55,54 @@ One document per issued refresh token. The token itself is never stored.
 3. **Issue the successor.** The successor token is inserted in the same family, and `replacedBy` is set on the old one.
 
 **Open item:** there is no absolute family lifetime yet, so a session that refreshes at least every 14 days never expires. Decide on a cap (for example 90 days) before production.
+
+## scene_analyses
+
+One document per successful analysis (Phase 3). **The image is never stored**: only its type, dimensions and size.
+
+| Field | Type | Notes |
+|---|---|---|
+| `_id` | ObjectId | |
+| `userId` | string | Owner. Every read is filtered by it. |
+| `createdAt` | date | From the application clock |
+| `facts` | object | `SceneFacts`, as returned by the model and validated (see [AI-PROMPTS](AI-PROMPTS.md#scene-facts-schema)) |
+| `additionalContext` | string \| null | The photographer's description, trimmed, ≤ 500 characters |
+| `image.mimeType` | string | Always `image/jpeg` |
+| `image.width`, `image.height` | int | Pixels |
+| `image.bytes` | long | Upload size |
+| `provider` | string | `openai` |
+| `model` | string | The model the provider reports having used (may be a dated snapshot) |
+| `promptVersion` | string | e.g. `scene-analysis.v1` |
+| `schemaVersion` | string | e.g. `scene-facts.v1` |
+| `providerResponseId` | string \| null | OpenAI response id, for support. Never returned to clients. |
+
+| Index | Keys | Options |
+|---|---|---|
+| `ix_scene_analyses_user_created` | `{ userId: 1, createdAt: -1 }` | |
+
+Deletion controls and a retention policy arrive with history (Phase 7).
+
+## ai_usage
+
+One document per AI request, successful or not, for usage and cost tracking. Written on a best-effort basis: a failure to write it is logged and does not fail the analysis.
+
+| Field | Type | Notes |
+|---|---|---|
+| `_id` | ObjectId | |
+| `userId` | string | |
+| `operation` | string | `SCENE_ANALYSIS` |
+| `outcome` | string | `SUCCESS`, `REFUSED`, `INCOMPLETE`, `INVALID_OUTPUT`, `TIMEOUT`, `UNAVAILABLE` |
+| `provider`, `model` | string \| null | Null when the provider never answered |
+| `inputTokens`, `outputTokens` | long | 0 when the provider never answered |
+| `estimatedCostUsd` | decimal \| null | From `OPENAI_PRICE_*`; null when prices aren't configured. Never guessed. |
+| `latencyMs` | long | Including retries |
+| `attempts` | int | HTTP attempts, including retries; 0 when none was made |
+| `analysisId` | string \| null | The stored analysis, for `SUCCESS` |
+| `createdAt` | date | |
+
+Requests refused before reaching the provider (validation, rate limit, analysis not configured) are not recorded.
+
+| Index | Keys | Options |
+|---|---|---|
+| `ix_ai_usage_user_created` | `{ userId: 1, createdAt: -1 }` | |
+| `ix_ai_usage_created` | `{ createdAt: -1 }` | |

@@ -1,5 +1,7 @@
 package com.scenesense.support;
 
+import com.scenesense.analysis.AiUsageRecord;
+import com.scenesense.analysis.SceneAnalysis;
 import com.scenesense.auth.RefreshToken;
 import com.scenesense.users.User;
 import org.junit.jupiter.api.BeforeEach;
@@ -51,5 +53,7 @@ public abstract class IntegrationTest {
   void cleanDatabase() {
     mongo.remove(new org.springframework.data.mongodb.core.query.Query(), User.class);
     mongo.remove(new org.springframework.data.mongodb.core.query.Query(), RefreshToken.class);
+    mongo.remove(new org.springframework.data.mongodb.core.query.Query(), SceneAnalysis.class);
+    mongo.remove(new org.springframework.data.mongodb.core.query.Query(), AiUsageRecord.class);
   }
 }

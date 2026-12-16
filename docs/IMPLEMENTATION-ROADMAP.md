@@ -7,7 +7,7 @@ Phases follow [TDD §18](TDD.md#18-implementation-roadmap). Each phase ends with
 | 1 Foundation | Monorepo, config, MongoDB, auth, errors, health, frontend shell, CI | **Done** (2026-12-10). See [CHANGELOG](../CHANGELOG.md) | — |
 | 1b Deployment | AWS accounts, Atlas cluster, Secrets Manager, ECS + ALB, CloudFront, CI Docker builds | Not started; needs the owner's AWS account | 1 |
 | 2 Camera integration | `useCamera` hook, preview, permissions, still capture, resize/compress, composition grid, torch; Android and iOS browser testing; Playwright | **Done** (2026-12-10), except real-device testing (owner checklist in [PHASE-2-PLAN §4](PHASE-2-PLAN.md#4-device-test-checklist-owner)) | 1 |
-| 3 AI scene analysis | Provider interface; OpenAI Responses API with structured outputs; scene-facts schema; confidence and uncertainty; usage and cost tracking; image upload validation; optional manual scene description | Next (needs decision 4) | 1, 2 |
+| 3 AI scene analysis | Provider interface; OpenAI Responses API with structured outputs; scene-facts schema; confidence and uncertainty; usage and cost tracking; image upload validation; optional manual scene description | **Backend done** (2026-12-16): `POST`/`GET /scene-analyses`, OpenAI client, validation, usage tracking, tests. Not yet called against the real OpenAI API (needs a key). Remaining: Analyze screen upload and results view (frontend) | 1, 2 |
 | 4 Camera equipment | Camera and lens catalogue from verified sources; generic profiles; user equipment CRUD; capability validation | | 1 |
 | 5 Photography intelligence | Canonical intent enum and versioned intent data; exposure (EV₁₀₀) maths; meter-reading loop (ADR-0005); ranking; compatibility validator | | 3, 4 |
 | 6 Knowledge base | Ingestion, chunking, embeddings, Atlas Vector Search, hybrid retrieval, source attribution | | 1 (data: content licensing) |
@@ -27,7 +27,7 @@ Phases follow [TDD §18](TDD.md#18-implementation-roadmap). Each phase ends with
 | 1 | Canonical intent list. Sources disagree: TDD `MAXIMUM_DETAIL`, instructions `MAXIMUM_SHARPNESS`, PRD "Cinematic". | Phase 5 |
 | 2 | Source for verified camera and lens specifications, and its licence | Phase 4 |
 | 3 | Rights to ingest the *Digital Photography & Camera Master Handbook* | Phase 6 |
-| 4 | OpenAI client: official Java SDK, Spring AI, or WebClient | Phase 3 |
+| 4 | ~~OpenAI client: official Java SDK, Spring AI, or WebClient~~ **Decided:** Spring RestClient ([ADR-0007](adr/0007-openai-http-client.md)) | Phase 3 |
 | 5 | Absolute refresh-session lifetime, e.g. 90 days ([DATABASE-SCHEMA](DATABASE-SCHEMA.md#rotation-and-reuse-detection)) | Before production |
 | 6 | Email verification and password reset need AWS SES and appear in no phase | Before public launch |
 | 7 | Shared rate-limit store (Redis) when running more than one API instance | Phase 1b |
