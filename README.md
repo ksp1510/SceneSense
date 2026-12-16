@@ -43,6 +43,8 @@ Requirements: Java 21, Node.js ≥ 22.12, and Docker (for MongoDB). Without Dock
 
 Open http://localhost:3000, create an account, and sign in.
 
+**Scene analysis** needs an OpenAI key: set `OPENAI_API_KEY` and `OPENAI_MODEL` (a vision model with Structured Outputs) in `.env`. Without them the app runs, and analysis answers `503 ANALYSIS_UNAVAILABLE`. See [docs/AI-PROMPTS.md](docs/AI-PROMPTS.md#model-configuration).
+
 **Camera on a phone:** browsers allow the camera only over HTTPS or on `localhost`, so `http://<laptop-ip>:3000` won't work. On Android, run `adb reverse tcp:3000 tcp:3000` and open `http://localhost:3000` on the phone. iOS needs real HTTPS, such as a tunnel. See the [device checklist](docs/PHASE-2-PLAN.md#4-device-test-checklist-owner).
 
 The `local` profile signs JWTs with a throwaway key, so restarting the API signs everyone out. To keep sessions across restarts, run `make jwt-keys` and set `JWT_PRIVATE_KEY` / `JWT_PUBLIC_KEY`.
@@ -55,7 +57,7 @@ make lint        # Spotless, ESLint, TypeScript, Prettier
 make test-e2e    # Playwright browser tests (builds the web app first)
 ```
 
-The backend integration tests start MongoDB with Testcontainers. Without Docker, point `SCENESENSE_TEST_MONGODB_URI` at a disposable MongoDB; the tests wipe the `users` and `refresh_tokens` collections in the `scenesense_test` database. See [docs/TESTING-STRATEGY.md](docs/TESTING-STRATEGY.md).
+The backend integration tests start MongoDB with Testcontainers. Without Docker, point `SCENESENSE_TEST_MONGODB_URI` at a disposable MongoDB; the tests wipe the `users`, `refresh_tokens`, `scene_analyses` and `ai_usage` collections in the `scenesense_test` database. See [docs/TESTING-STRATEGY.md](docs/TESTING-STRATEGY.md).
 
 ## Documents
 
@@ -71,7 +73,8 @@ The backend integration tests start MongoDB with Testcontainers. Without Docker,
 | [docs/UI-DESIGN-GUIDE.md](docs/UI-DESIGN-GUIDE.md) | Visual design (provisional) |
 | [docs/TESTING-STRATEGY.md](docs/TESTING-STRATEGY.md) | Test suites and how to run them |
 | [docs/IMPLEMENTATION-ROADMAP.md](docs/IMPLEMENTATION-ROADMAP.md) | Phases, status, open decisions |
-| [docs/AI-PROMPTS.md](docs/AI-PROMPTS.md) · [docs/KNOWLEDGE-BASE-DESIGN.md](docs/KNOWLEDGE-BASE-DESIGN.md) | Stubs for Phases 3 and 6 |
+| [docs/AI-PROMPTS.md](docs/AI-PROMPTS.md) | Scene-analysis prompt, output schema, validation, model configuration |
+| [docs/KNOWLEDGE-BASE-DESIGN.md](docs/KNOWLEDGE-BASE-DESIGN.md) | Stub for Phase 6 |
 | [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/PHASE-1-PLAN.md](docs/PHASE-1-PLAN.md) · [docs/PHASE-2-PLAN.md](docs/PHASE-2-PLAN.md) | Phase plans and decisions |
 | [CHANGELOG.md](CHANGELOG.md) | Changes |

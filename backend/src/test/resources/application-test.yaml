@@ -7,6 +7,12 @@ scenesense:
   rate-limit:
     # Individual tests enable limits where they are the subject of the test.
     enabled: false
+  ai:
+    openai:
+      # Never call OpenAI from tests, even if OPENAI_API_KEY is exported in the shell. Tests that
+      # need a provider replace it (see SceneAnalysisIT).
+      api-key: ""
+      model: ""
 logging:
   level:
     root: WARN

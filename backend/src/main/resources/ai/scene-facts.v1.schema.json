@@ -1,0 +1,318 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "imageQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "usable": {
+          "type": "boolean",
+          "description": "False when the frame is too poor to describe the scene reliably."
+        },
+        "issues": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "enum": [
+              "TOO_DARK",
+              "TOO_BRIGHT",
+              "MOTION_BLUR",
+              "OUT_OF_FOCUS",
+              "OBSTRUCTED",
+              "NO_CLEAR_SCENE"
+            ]
+          }
+        }
+      },
+      "required": [
+        "usable",
+        "issues"
+      ]
+    },
+    "sceneCategory": {
+      "type": "string",
+      "enum": [
+        "LANDSCAPE",
+        "CITYSCAPE",
+        "ARCHITECTURE",
+        "INTERIOR",
+        "PORTRAIT",
+        "GROUP",
+        "STREET",
+        "WILDLIFE",
+        "PET",
+        "SPORTS_ACTION",
+        "EVENT_PERFORMANCE",
+        "MACRO_CLOSE_UP",
+        "FOOD",
+        "STILL_LIFE",
+        "NIGHT_SKY",
+        "OTHER"
+      ]
+    },
+    "sceneCategoryConfidence": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "INDOOR",
+        "OUTDOOR",
+        "UNCERTAIN"
+      ]
+    },
+    "primarySubject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Short noun phrase, e.g. 'red-roofed lighthouse on a cliff'."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "PERSON",
+            "PEOPLE",
+            "ANIMAL",
+            "BIRD",
+            "VEHICLE",
+            "BUILDING",
+            "LANDSCAPE_FEATURE",
+            "PLANT",
+            "FOOD",
+            "OBJECT",
+            "SKY",
+            "NONE_CLEAR"
+          ]
+        },
+        "approximateDistance": {
+          "type": "string",
+          "enum": [
+            "VERY_CLOSE",
+            "CLOSE",
+            "MEDIUM",
+            "FAR",
+            "VERY_FAR",
+            "UNKNOWN"
+          ],
+          "description": "Rough distance from the camera as it appears in the frame."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        }
+      },
+      "required": [
+        "description",
+        "kind",
+        "approximateDistance",
+        "confidence"
+      ]
+    },
+    "secondarySubjects": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string"
+      },
+      "description": "Other notable elements, as short noun phrases."
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "DIRECT_SUN",
+            "OVERCAST",
+            "OPEN_SHADE",
+            "GOLDEN_HOUR",
+            "BLUE_HOUR",
+            "NIGHT_ARTIFICIAL",
+            "NIGHT_NATURAL",
+            "INDOOR_ARTIFICIAL",
+            "INDOOR_WINDOW",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "HARD",
+            "SOFT",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "FRONT",
+            "SIDE",
+            "BACK",
+            "TOP",
+            "DIFFUSE",
+            "MIXED",
+            "UNKNOWN"
+          ],
+          "description": "Direction of the main light relative to the camera."
+        },
+        "apparentBrightness": {
+          "type": "string",
+          "enum": [
+            "VERY_DARK",
+            "DARK",
+            "MEDIUM",
+            "BRIGHT",
+            "VERY_BRIGHT"
+          ],
+          "description": "How bright the scene looks in this auto-exposed phone frame. Relative only; not a measurement."
+        },
+        "contrast": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "quality",
+        "direction",
+        "apparentBrightness",
+        "contrast",
+        "confidence"
+      ]
+    },
+    "movement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primarySubject": {
+          "type": "string",
+          "enum": [
+            "STATIONARY",
+            "SLOW",
+            "MODERATE",
+            "FAST",
+            "UNPREDICTABLE",
+            "UNKNOWN"
+          ],
+          "description": "Likely motion of the primary subject. A still frame shows little motion directly; say UNKNOWN when it can't be judged."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Other movement worth noting (water, crowds, foliage in wind), or null."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        }
+      },
+      "required": [
+        "primarySubject",
+        "description",
+        "confidence"
+      ]
+    },
+    "challenges": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "enum": [
+          "HIGH_DYNAMIC_RANGE",
+          "BACKLIGHT",
+          "LOW_LIGHT",
+          "MIXED_COLOUR_TEMPERATURE",
+          "FAST_MOTION",
+          "DISTANT_SUBJECT",
+          "BUSY_BACKGROUND",
+          "REFLECTIONS",
+          "HAZE_OR_FOG",
+          "WIND_MOVEMENT",
+          "LOW_CONTRAST",
+          "CAMERA_SHAKE_RISK"
+        ]
+      }
+    },
+    "compositionSuggestions": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "Short, specific suggestions for framing this scene."
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string"
+      },
+      "description": "Things directly visible in the frame."
+    },
+    "assumptions": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "Things inferred but not directly visible."
+    },
+    "uncertainties": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "What can't be determined from this frame."
+    }
+  },
+  "required": [
+    "imageQuality",
+    "sceneCategory",
+    "sceneCategoryConfidence",
+    "environment",
+    "primarySubject",
+    "secondarySubjects",
+    "lighting",
+    "movement",
+    "challenges",
+    "compositionSuggestions",
+    "observations",
+    "assumptions",
+    "uncertainties"
+  ]
+}

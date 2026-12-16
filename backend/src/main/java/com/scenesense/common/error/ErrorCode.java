@@ -21,6 +21,13 @@ public enum ErrorCode {
   UNSUPPORTED_MEDIA_TYPE(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Unsupported media type"),
   RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS, "Too many requests"),
   REGISTRATION_DISABLED(HttpStatus.FORBIDDEN, "Registration disabled"),
+  /** The image decoded, but the model declined to describe it. */
+  ANALYSIS_REFUSED(HttpStatus.UNPROCESSABLE_CONTENT, "Analysis refused"),
+  /** The AI provider answered, but not with valid scene facts. Not the client's fault. */
+  ANALYSIS_FAILED(HttpStatus.BAD_GATEWAY, "Analysis failed"),
+  /** Scene analysis is not configured, or the AI provider is unreachable or overloaded. */
+  ANALYSIS_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Analysis unavailable"),
+  ANALYSIS_TIMEOUT(HttpStatus.GATEWAY_TIMEOUT, "Analysis timed out"),
   SERVICE_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Service unavailable"),
   INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Internal error");
 

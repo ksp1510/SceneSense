@@ -1,5 +1,6 @@
 package com.scenesense.config;
 
+import com.scenesense.ai.OpenAiProperties;
 import com.scenesense.auth.AuthProperties;
 import com.scenesense.common.web.WebProperties;
 import com.scenesense.security.JwtProperties;
@@ -22,13 +23,19 @@ public class ProductionSafetyCheck implements InitializingBean {
   private final JwtProperties jwt;
   private final AuthProperties auth;
   private final WebProperties web;
+  private final OpenAiProperties openAi;
 
   public ProductionSafetyCheck(
-      Environment environment, JwtProperties jwt, AuthProperties auth, WebProperties web) {
+      Environment environment,
+      JwtProperties jwt,
+      AuthProperties auth,
+      WebProperties web,
+      OpenAiProperties openAi) {
     this.environment = environment;
     this.jwt = jwt;
     this.auth = auth;
     this.web = web;
+    this.openAi = openAi;
   }
 
   @Override
@@ -48,6 +55,12 @@ public class ProductionSafetyCheck implements InitializingBean {
     }
     if (!web.hstsEnabled()) {
       problems.add("scenesense.web.hsts-enabled must be true");
+    }
+    if (!openAi.enabled()) {
+      problems.add("OPENAI_API_KEY and OPENAI_MODEL must be set");
+    }
+    if (!"https".equals(openAi.baseUrl().getScheme())) {
+      problems.add("OPENAI_BASE_URL must use https");
     }
     if (!problems.isEmpty()) {
       throw new IllegalStateException(

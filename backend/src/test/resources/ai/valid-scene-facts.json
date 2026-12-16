@@ -1,0 +1,31 @@
+{
+  "imageQuality": { "usable": true, "issues": [] },
+  "sceneCategory": "LANDSCAPE",
+  "sceneCategoryConfidence": "HIGH",
+  "environment": "OUTDOOR",
+  "primarySubject": {
+    "description": "Snow-capped mountain range",
+    "kind": "LANDSCAPE_FEATURE",
+    "approximateDistance": "VERY_FAR",
+    "confidence": "HIGH"
+  },
+  "secondarySubjects": ["Lake", "Pine trees"],
+  "lighting": {
+    "source": "DIRECT_SUN",
+    "quality": "HARD",
+    "direction": "SIDE",
+    "apparentBrightness": "BRIGHT",
+    "contrast": "HIGH",
+    "confidence": "MEDIUM"
+  },
+  "movement": {
+    "primarySubject": "STATIONARY",
+    "description": "Ripples on the lake",
+    "confidence": "HIGH"
+  },
+  "challenges": ["HIGH_DYNAMIC_RANGE"],
+  "compositionSuggestions": ["Place the horizon on the lower third to give the peaks room"],
+  "observations": ["Bright sky above shaded foreground trees"],
+  "assumptions": ["The sun is to the left of the frame"],
+  "uncertainties": ["Actual scene brightness can't be measured from a phone frame"]
+}

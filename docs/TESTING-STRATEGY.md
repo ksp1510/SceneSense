@@ -17,7 +17,7 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 
 **Rule:** a suite that could not run in an environment is reported as *not run*, never as passing.
 
-`SCENESENSE_TEST_MONGODB_URI` exists for machines without Docker. The integration tests clear the `users` and `refresh_tokens` collections of the `scenesense_test` database, so never point it at a database whose data matters.
+`SCENESENSE_TEST_MONGODB_URI` exists for machines without Docker. The integration tests clear the `users`, `refresh_tokens`, `scene_analyses` and `ai_usage` collections of the `scenesense_test` database, so never point it at a database whose data matters.
 
 ## Backend
 
@@ -29,7 +29,13 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `EmailAddressesTest` | Trimming, NFC, locale-independent lower-casing |
 | `JwtTokensTest` | Claims and header; expiry distinguished from other failures (fixed clock); clock skew; wrong key; PEM loading; wrong curve; malformed PEM; missing keys stop startup |
 | `InMemoryRateLimiterTest` | Capacity, `Retry-After`, independent keys, disabled mode |
-| `ProductionSafetyCheckTest` | `prod` refuses development settings |
+| `ProductionSafetyCheckTest` | `prod` refuses development settings, a missing OpenAI key or model, and a non-HTTPS OpenAI URL |
+| `SceneFactsSchemaTest` | The JSON Schema matches `SceneFacts` exactly; every object is strict (closed, fully required); no camera-setting fields |
+| `ImageValidatorTest` | JPEG sniffed from bytes, not the declared type; size and dimension limits at and beyond the edges; garbage and truncated JPEGs refused |
+| `OpenAiResponsesClientTest` | Against a real local HTTP server: bearer header; 429 retried with `Retry-After`; `insufficient_quota` not retried; 5xx retried up to the limit; 400 and 401 mapped; non-JSON error bodies; read timeout not retried; connection failures retried; back-off bounds |
+| `OpenAiSceneAnalysisProviderTest` | Request shape (strict `json_schema`, `store: false`, data URL, detail, optional reasoning, delimited description); usage and cost; reasoning items skipped; refusal, incomplete, failed status, no text; unknown fields and enums, missing fields, blank or runaway text, too many items; client failure mapping |
+| `SceneAnalysisServiceTest` | Stored fields and versions; usage recorded for success and every failure, but not for unconfigured analysis; error-code mapping without internal messages; description trimming and code-point length; validation and rate limit before any AI call; a failed usage write doesn't fail the analysis |
+| `OpenAiPropertiesTest` | Blank values; key requires model; `toString` never shows the key; cost estimation |
 
 ### Integration tests (full application + MongoDB, MockMvc)
 
@@ -41,6 +47,12 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `ErrorResponsesIT` | Problem-detail shape for 401 (missing, expired, wrong issuer, garbage), 403, 404, 400 validation, 400 malformed JSON, 413, 500 (no internals); `X-Request-Id` echo; security headers |
 | `HealthIT` | Liveness and readiness UP; details hidden; build info; non-public actuator endpoints need authentication; required indexes exist |
 | `ReadinessWithoutDatabaseIT` | MongoDB unreachable → readiness 503, liveness 200 |
+| `SceneAnalysisIT` | Provider mocked: 201 with `Location`; stored analysis and usage record; provider internals not returned; owner-only reads; authentication; invalid uploads never reach the provider; every provider failure → its documented code and a usage record |
+| `SceneAnalysisRateLimitIT` | Per-user hourly allowance; users are independent |
+| `SceneAnalysisNotConfiguredIT` | No API key → 503 `ANALYSIS_UNAVAILABLE`, no usage record |
+| `SceneAnalysisUploadLimitIT` | Real Tomcat on a random port: an upload over the multipart limit → 413 problem detail |
+
+No test calls OpenAI: `application-test.yaml` blanks the key even if one is exported in the shell.
 
 ## Frontend (Vitest, Testing Library, MSW)
 
@@ -71,6 +83,8 @@ The tests run in Chromium emulating a Pixel 7. Chromium's fake camera streams a 
 Track checks inspect the real `MediaStreamTrack.readyState` of every stream the page opened, so a hidden but still-running camera fails the test.
 
 ## Not yet covered
+
+- **Real OpenAI responses:** the client and provider are tested against stubs. Run one analysis with a real key before relying on Phase 3, and add an evaluation set of real frames (Phase 8).
 
 - **Cross-tab refresh:** serialised with the Web Locks API, but not tested automatically, because jsdom has no `navigator.locks`.
 - **Real phones:** iOS Safari and Android Chrome camera behaviour (orientation, multiple lenses, torch, OS indicators) can only be checked on devices. See the checklist in [PHASE-2-PLAN §4](PHASE-2-PLAN.md#4-device-test-checklist-owner).
