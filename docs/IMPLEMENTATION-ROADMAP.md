@@ -9,7 +9,7 @@ Phases follow [TDD §18](TDD.md#18-implementation-roadmap). Each phase ends with
 | 2 Camera integration | `useCamera` hook, preview, permissions, still capture, resize/compress, composition grid, torch; Android and iOS browser testing; Playwright | **Done** (2026-12-10), except real-device testing (owner checklist in [PHASE-2-PLAN §4](PHASE-2-PLAN.md#4-device-test-checklist-owner)) | 1 |
 | 3 AI scene analysis | Provider interface; OpenAI Responses API with structured outputs; scene-facts schema; confidence and uncertainty; usage and cost tracking; image upload validation; optional manual scene description | **Done** (2026-12-17): `POST`/`GET /scene-analyses`, OpenAI client, validation, usage tracking; Analyze → results in the web app. Verified against the real OpenAI API. | 1, 2 |
 | 4 Camera equipment | Camera and lens catalogue from verified sources; generic profiles; user equipment CRUD; capability validation | | 1 |
-| 5 Photography intelligence | Canonical intent enum and versioned intent data; exposure (EV₁₀₀) maths; meter-reading loop (ADR-0005); ranking; compatibility validator | | 3, 4 |
+| 5 Photography intelligence | Canonical intent enum and versioned intent data; exposure (EV₁₀₀) maths; meter-reading loop (ADR-0005); ranking; compatibility validator | **In progress.** Step 1 (the engine, with `BALANCED` and `MAXIMUM_SHARPNESS`, unit-tested against mock equipment) is implemented; step 2 (API and screens) waits on how equipment is supplied. See [PHASE-5-PLAN](PHASE-5-PLAN.md) | 3, 4 |
 | 6 Knowledge base | Ingestion, chunking, embeddings, Atlas Vector Search, hybrid retrieval, source attribution | | 1 (data: content licensing) |
 | 7 History and feedback | Saved analyses, notes, favourites, feedback, deletion, image-retention consent | | 3, 5 |
 | 8 Testing and release | AI evaluation set, device matrix, expert review, production release | | All |
@@ -24,7 +24,8 @@ Phases follow [TDD §18](TDD.md#18-implementation-roadmap). Each phase ends with
 
 | # | Decision | Needed by |
 |---|---|---|
-| 1 | Canonical intent list. Sources disagree: TDD `MAXIMUM_DETAIL`, instructions `MAXIMUM_SHARPNESS`, PRD "Cinematic". | Phase 5 |
+| 1 | ~~Canonical intent list~~ **Decided** (2026-12-17): the nine intents in PROJECT-INSTRUCTIONS §4, using `MAXIMUM_SHARPNESS`. The TDD's `MAXIMUM_DETAIL` and the PRD's "Cinematic" are not used. | Phase 5 |
+| 9 | How equipment reaches the engine before Phase 4's verified catalogue: user-entered gear, generic sensor-format profiles, or both ([PHASE-5-PLAN §5](PHASE-5-PLAN.md#5-decision-needed-before-step-2)) | Phase 5 step 2 |
 | 2 | Source for verified camera and lens specifications, and its licence | Phase 4 |
 | 3 | Rights to ingest the *Digital Photography & Camera Master Handbook* | Phase 6 |
 | 4 | ~~OpenAI client: official Java SDK, Spring AI, or WebClient~~ **Decided:** Spring RestClient ([ADR-0007](adr/0007-openai-http-client.md)) | Phase 3 |

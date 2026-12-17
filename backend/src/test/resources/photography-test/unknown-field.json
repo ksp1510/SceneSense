@@ -1,0 +1,7 @@
+{
+  "intentId": "BOKEH", "version": 1, "name": "Bokeh", "description": "x", "isDefault": false,
+  "priorities": { "subjectSharpness": 0.2, "exposurePreservation": 0.2, "depthOfField": 0.2, "noiseControl": 0.2, "naturalColor": 0.2 },
+  "adaptiveRules": [], "apertureStrategy": "SCENE_TARGET", "shakeMultiplier": 1,
+  "iso": { "ceilingStops": 2, "movingSubjectCeilingStops": 4, "lowLightCeilingStops": 4 },
+  "allowApertureOpening": true, "prefersTripod": false, "fixedAperture": 1.4
+}

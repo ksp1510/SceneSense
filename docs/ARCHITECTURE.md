@@ -46,7 +46,9 @@ Package by feature under `com.scenesense`:
 | `analysis` | Scene analysis: `/scene-analyses`, upload validation, the `SceneAnalysisProvider` interface, stored analyses and AI usage records. `analysis.scene` holds `SceneFacts`, the model's output contract. |
 | `ai` | OpenAI implementation of `SceneAnalysisProvider`: Responses API client with retries ([ADR-0007](adr/0007-openai-http-client.md)), Structured Outputs request, output validation |
 
-Later phases add `equipment`, `photography`, `knowledge`, `history` and `feedback`, as in TDD §13.
+| `photography` | The settings engine (Phase 5, [PHASE-5-PLAN](PHASE-5-PLAN.md)). Pure domain code with no Spring in its core: `exposure` (EV₁₀₀ and the third-stop scales), `equipment` (camera and lens specifications the engine needs), `intent` (versioned intent profiles), `engine` (scene adapter, planner, meter-loop solver, ranking, explanations), `model` (the recommendation, each value with status and evidence per ADR-0005). `PhotographyConfig` loads and validates `resources/photography/` at startup. Not yet exposed through the API. |
+
+Later phases add `equipment` (the catalogue), `knowledge`, `history` and `feedback`, as in TDD §13.
 
 ### Request pipeline
 

@@ -1,0 +1,25 @@
+{
+  "intentId": "BALANCED",
+  "version": 1,
+  "name": "Balanced",
+  "description": "A well-rounded photograph with good sharpness, exposure, detail and natural colour.",
+  "isDefault": true,
+  "priorities": {
+    "subjectSharpness": 0.30,
+    "exposurePreservation": 0.25,
+    "depthOfField": 0.20,
+    "noiseControl": 0.15,
+    "naturalColor": 0.10
+  },
+  "adaptiveRules": [
+    { "condition": "MOVING_SUBJECT", "multiply": { "SUBJECT_SHARPNESS": 1.5 }, "reason": "A moving subject increases the importance of shutter speed (Balanced spec §2.2)." },
+    { "condition": "DEPTH_SCENE", "multiply": { "DEPTH_OF_FIELD": 1.5 }, "reason": "A landscape increases the importance of depth of field (Balanced spec §2.2)." },
+    { "condition": "LOW_LIGHT", "multiply": { "SUBJECT_SHARPNESS": 1.3, "NOISE_CONTROL": 0.7 }, "reason": "In low light, subject sharpness matters more than minimum ISO (Balanced spec §2.2)." },
+    { "condition": "HIGH_DYNAMIC_RANGE", "multiply": { "EXPOSURE_PRESERVATION": 1.5 }, "reason": "A high-contrast scene increases the importance of highlight preservation (Balanced spec §2.2)." }
+  ],
+  "apertureStrategy": "SCENE_TARGET",
+  "shakeMultiplier": 1.0,
+  "iso": { "ceilingStops": 2, "movingSubjectCeilingStops": 4, "lowLightCeilingStops": 4 },
+  "allowApertureOpening": true,
+  "prefersTripod": false
+}
