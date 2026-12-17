@@ -33,7 +33,7 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `SceneFactsSchemaTest` | The JSON Schema matches `SceneFacts` exactly; every object is strict (closed, fully required); no camera-setting fields |
 | `ImageValidatorTest` | JPEG sniffed from bytes, not the declared type; size and dimension limits at and beyond the edges; garbage and truncated JPEGs refused |
 | `OpenAiResponsesClientTest` | Against a real local HTTP server: bearer header; 429 retried with `Retry-After`; `insufficient_quota` not retried; 5xx retried up to the limit; 400 and 401 mapped; non-JSON error bodies; read timeout not retried; connection failures retried; back-off bounds |
-| `OpenAiSceneAnalysisProviderTest` | Request shape (strict `json_schema`, `store: false`, data URL, detail, optional reasoning, delimited description); usage and cost; reasoning items skipped; refusal, incomplete, failed status, no text; unknown fields and enums, missing fields, blank or runaway text, too many items; client failure mapping |
+| `OpenAiSceneAnalysisProviderTest` | Whitespace padding trimmed instead of failing; text still too long after trimming fails with its lengths, not its text, in the message; request shape (strict `json_schema`, `store: false`, data URL, detail, optional reasoning, delimited description); usage and cost; reasoning items skipped; refusal, incomplete, failed status, no text; unknown fields and enums, missing fields, blank or runaway text, too many items; client failure mapping |
 | `SceneAnalysisServiceTest` | Stored fields and versions; usage recorded for success and every failure, but not for unconfigured analysis; error-code mapping without internal messages; description trimming and code-point length; validation and rate limit before any AI call; a failed usage write doesn't fail the analysis |
 | `OpenAiPropertiesTest` | Blank values; key requires model; `toString` never shows the key; cost estimation |
 
@@ -68,7 +68,12 @@ No test calls OpenAI: `application-test.yaml` blanks the key even if one is expo
 | `features/camera/camera-errors.test.ts` | Browser error names → error kinds; insecure context; missing MediaDevices; which errors offer a retry |
 | `features/camera/capture.test.ts` | Scaling (never upscales, both orientations); JPEG quality steps; too-large and wrong-format refusals; no-frame; canvas released |
 | `features/camera/use-camera.test.ts` | No camera until started; rear camera, no audio; denial; insecure context; tracks stopped on stop, unmount, page hide and a late-arriving stream; device-ended track; switch stops old stream first; torch on, refused, absent |
-| `features/camera/scene-analyzer.test.tsx` | Start panel; full-screen view, indicator, grid, focus; grid toggle; switch and torch only where supported; close and Escape stop the camera; capture → review with no Analyze button; retake and discard; capture error; blocked and HTTPS messages |
+| `features/analysis/schemas.test.ts` | Zod schema matches the backend's `scene-facts.v1.schema.json` field for field and enum value for value (read from disk); other schema versions refused; description limit in code points after trimming |
+| `features/analysis/analysis-errors.test.ts` | Each analysis error code → title, message, retry or retake-only, wait time; `formatWait` |
+| `features/analysis/api.test.ts` | Multipart upload with the bearer token and no JSON content type; JPEG bytes intact; blank description left out; problem details → `ApiError`; unknown response shape refused; abort |
+| `features/analysis/components/scene-results.test.tsx` | Readouts for scene, subject, lighting, movement, challenges; confidence labels, low shown as uncertain; seen, assumed and unknown kept apart; no settings and a Phase 5 note; unusable-frame warning; description; actions |
+| `features/camera/scene-analyzer-analysis.test.tsx` | Nothing sent before Analyze; description sent; length checked before sending; failure keeps the frame and Try again resends the same frame and description; refused → retake only; rate-limit wait; Cancel, Discard and unmount abort the upload; Done drops the frame |
+| `features/camera/scene-analyzer.test.tsx` | Start panel; full-screen view, indicator, grid, focus; grid toggle; switch and torch only where supported; close and Escape stop the camera; capture → review with an Analyze button and nothing sent; retake and discard; capture error; blocked and HTTPS messages |
 
 The camera tests use `src/test/fake-media.ts`, a stand-in for the MediaDevices API, which jsdom lacks.
 
@@ -78,11 +83,15 @@ The tests run in Chromium emulating a Pixel 7. Chromium's fake camera streams a 
 
 | Spec | Covers |
 |---|---|
+| `e2e/analysis.spec.ts` | Capture → Analyze → results: one multipart upload carrying the real canvas JPEG (checked by its signature), the description and the bearer token; camera off; Done returns to the start. A 503 shows its message and wait, keeps the frame, and Try again succeeds |
 | `e2e/camera.spec.ts` | Live preview plays; capture produces a decodable JPEG ≤ 1536 px and stops the camera; retake; close stops every track; client-side navigation away stops the camera; page hide pauses it; blocked camera message |
 
 Track checks inspect the real `MediaStreamTrack.readyState` of every stream the page opened, so a hidden but still-running camera fails the test.
 
 ## Not yet covered
+
+- **Playwright locally:** the suite needs Playwright's Chromium (`npx playwright install chromium`), or `PLAYWRIGHT_CHANNEL=chrome` to use an installed Chrome.
+- **Proxy timeout:** checked by hand (a 35 s stub through the dev proxy succeeds); not automated.
 
 - **Real OpenAI responses:** the client and provider are tested against stubs. Run one analysis with a real key before relying on Phase 3, and add an evaluation set of real frames (Phase 8).
 

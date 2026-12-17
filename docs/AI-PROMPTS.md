@@ -59,8 +59,9 @@ Strict Structured Outputs guarantees the shape, not the content, so every answer
 
 1. `status` must be `completed`. `incomplete` (for example the output-token limit) → `ANALYSIS_FAILED`; any other status → `ANALYSIS_UNAVAILABLE`.
 2. A `refusal` content part → `ANALYSIS_REFUSED`.
-3. The text is parsed into `SceneFacts` with unknown fields, unknown enum values and missing fields treated as errors.
-4. Bean Validation: non-blank text items of at most 400 characters (the schema can't bound string length), and the list sizes above.
+3. Every text value is trimmed and runs of whitespace collapse to one space. The model sometimes pads the last item of a list with whitespace, once past the length limit. Content is never shortened.
+4. The text is parsed into `SceneFacts` with unknown fields, unknown enum values and missing fields treated as errors.
+5. Bean Validation: non-blank text items of at most 400 characters (the schema can't bound string length), and the list sizes above. When an item is too long, the log records its raw and normalised lengths, never its text.
 
 Any failure → `ANALYSIS_FAILED`, and nothing is stored. Tokens consumed by failed answers are still recorded in `ai_usage`.
 

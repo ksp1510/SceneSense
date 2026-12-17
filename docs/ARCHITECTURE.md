@@ -115,6 +115,18 @@ frontend/src/
 - **Rendering:** Next.js 16 with Cache Components. Routes are static shells, and the session-dependent UI renders in the browser.
 - **Placeholders:** screens for later phases say which phase delivers them and never imitate working features.
 
+### Scene analysis (Phase 3)
+
+`features/analysis` holds the client side of visual intelligence:
+
+- `schemas.ts`: Zod schemas for the API response, mirroring `scene-facts.v1`; a test compares them with the backend's JSON Schema.
+- `api.ts`: the multipart upload.
+- `hooks.ts`: `useAnalyzeFrame`, a mutation with no retries (each attempt is a paid model call) that owns an `AbortController`.
+- `analysis-errors.ts` and `labels.ts`: error → message and actions, enum → display name. Pure functions; no copy decisions in components.
+- `components/`: the description form, progress, error panel and results view.
+
+`SceneAnalyzer` composes the flow: camera → review → analysing → results or error. The frame stays in page memory throughout; there is no results route until history (Phase 7) can load an analysis by id. Locally, the `/api` rewrite's timeout is raised to 200 s (`next.config.ts`).
+
 ### Camera (Phase 2)
 
 `features/camera` keeps the parts separate. `use-camera.ts` owns the `MediaStream` lifecycle. `capture.ts` turns a video frame into an analysis JPEG. `media.ts` wraps the MediaDevices API. `camera-errors.ts` classifies failures and holds the user-facing copy. The screen component only chooses what to show. Decisions are in [PHASE-2-PLAN](PHASE-2-PLAN.md#2-decisions) and [ADR-0006](adr/0006-client-side-frame-capture.md).

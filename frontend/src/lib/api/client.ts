@@ -6,6 +6,7 @@ export const API_BASE = "/api/v1";
 
 export interface RequestOptions<T> {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  /** JSON-serialised, except FormData, which is sent as multipart/form-data. */
   body?: unknown;
   /** Validates the response body. Omit for responses without a body. */
   schema?: z.ZodType<T>;
@@ -45,7 +46,10 @@ export async function apiRequest<T = void>(
 
 async function send<T>(path: string, options: RequestOptions<T>, auth: boolean): Promise<T> {
   const headers = new Headers({ Accept: "application/json, application/problem+json" });
-  if (options.body !== undefined) {
+  const multipart = options.body instanceof FormData;
+  // For FormData the browser sets multipart/form-data with its boundary; setting it here would
+  // drop the boundary.
+  if (options.body !== undefined && !multipart) {
     headers.set("Content-Type", "application/json");
   }
   const token = getAccessToken();
@@ -58,13 +62,20 @@ async function send<T>(path: string, options: RequestOptions<T>, auth: boolean):
     response = await fetch(`${API_BASE}${path}`, {
       method: options.method ?? "GET",
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body:
+        options.body === undefined
+          ? undefined
+          : multipart
+            ? (options.body as FormData)
+            : JSON.stringify(options.body),
       credentials: "same-origin",
       cache: "no-store",
       signal: options.signal,
     });
   } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") {
+    // Checked on the signal: an AbortError can come from another realm (a worker, a polyfill or
+    // the test environment), where instanceof DOMException is false.
+    if (options.signal?.aborted || (error instanceof Error && error.name === "AbortError")) {
       throw error;
     }
     throw networkError();

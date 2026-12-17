@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -7,6 +7,7 @@ import {
   stubVideoElement,
   uninstallFakeMedia,
 } from "@/test/fake-media";
+import { renderWithClient } from "@/test/render";
 import { CaptureError, captureFrame, type CapturedFrame } from "./capture";
 import { SceneAnalyzer } from "./scene-analyzer";
 
@@ -36,7 +37,7 @@ afterEach(uninstallFakeMedia);
 async function openCamera(options: Parameters<typeof installFakeMedia>[0] = {}) {
   const media = installFakeMedia(options);
   const user = userEvent.setup();
-  render(<SceneAnalyzer />);
+  renderWithClient(<SceneAnalyzer />);
   await user.click(screen.getByRole("button", { name: "Start camera" }));
   const dialog = await screen.findByRole("dialog", { name: "Camera" });
   return { media, user, dialog };
@@ -45,7 +46,7 @@ async function openCamera(options: Parameters<typeof installFakeMedia>[0] = {}) 
 describe("SceneAnalyzer", () => {
   it("asks before using the camera", () => {
     const media = installFakeMedia();
-    render(<SceneAnalyzer />);
+    renderWithClient(<SceneAnalyzer />);
 
     expect(screen.getByRole("heading", { name: "Scene Analyzer" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start camera" })).toBeInTheDocument();
@@ -122,9 +123,8 @@ describe("SceneAnalyzer", () => {
       "blob:frame",
     );
     expect(screen.getByTestId("capture-details")).toHaveTextContent("1536 × 864 · 200 KB · JPEG");
-    // Analysis isn't built yet, and the screen says so rather than offering a dead button.
-    expect(screen.getByText(/Scene analysis · Phase 3/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /analy[sz]e/i })).toBeNull();
+    // Nothing is sent until the user asks.
+    expect(screen.getByRole("button", { name: "Analyze scene" })).toBeInTheDocument();
   });
 
   it("retake restarts the camera; discard returns to the start", async () => {
@@ -147,7 +147,7 @@ describe("SceneAnalyzer", () => {
     vi.mocked(captureFrame).mockResolvedValueOnce(frame);
     const media = installFakeMedia();
     const user = userEvent.setup();
-    const { unmount } = render(<SceneAnalyzer />, { reactStrictMode: true });
+    const { unmount } = renderWithClient(<SceneAnalyzer />, { reactStrictMode: true });
     await user.click(screen.getByRole("button", { name: "Start camera" }));
     await user.click(
       within(await screen.findByRole("dialog")).getByRole("button", { name: "Capture frame" }),
@@ -180,7 +180,7 @@ describe("SceneAnalyzer", () => {
     const media = installFakeMedia();
     media.getUserMedia.mockRejectedValueOnce(domError("NotAllowedError"));
     const user = userEvent.setup();
-    render(<SceneAnalyzer />);
+    renderWithClient(<SceneAnalyzer />);
 
     await user.click(screen.getByRole("button", { name: "Start camera" }));
 
@@ -192,7 +192,7 @@ describe("SceneAnalyzer", () => {
   it("explains that the camera needs HTTPS, with no pointless retry", async () => {
     installFakeMedia({ secure: false });
     const user = userEvent.setup();
-    render(<SceneAnalyzer />);
+    renderWithClient(<SceneAnalyzer />);
 
     await user.click(screen.getByRole("button", { name: "Start camera" }));
 
@@ -202,7 +202,7 @@ describe("SceneAnalyzer", () => {
 
   it("warns up front when the permission is already blocked", async () => {
     installFakeMedia({ permission: "denied" });
-    render(<SceneAnalyzer />);
+    renderWithClient(<SceneAnalyzer />);
     expect(await screen.findByText(/Allow camera access for this site/)).toBeInTheDocument();
   });
 });
