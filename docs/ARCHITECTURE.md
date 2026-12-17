@@ -46,7 +46,8 @@ Package by feature under `com.scenesense`:
 | `analysis` | Scene analysis: `/scene-analyses`, upload validation, the `SceneAnalysisProvider` interface, stored analyses and AI usage records. `analysis.scene` holds `SceneFacts`, the model's output contract. |
 | `ai` | OpenAI implementation of `SceneAnalysisProvider`: Responses API client with retries ([ADR-0007](adr/0007-openai-http-client.md)), Structured Outputs request, output validation |
 
-| `photography` | The settings engine (Phase 5, [PHASE-5-PLAN](PHASE-5-PLAN.md)). Pure domain code with no Spring in its core: `exposure` (EV₁₀₀ and the third-stop scales), `equipment` (camera and lens specifications the engine needs), `intent` (versioned intent profiles), `engine` (scene adapter, planner, meter-loop solver, ranking, explanations), `model` (the recommendation, each value with status and evidence per ADR-0005). `PhotographyConfig` loads and validates `resources/photography/` at startup. Not yet exposed through the API. |
+| `photography` | The settings engine (Phase 5, [PHASE-5-PLAN](PHASE-5-PLAN.md)). Pure domain code with no Spring in its core: `exposure` (EV₁₀₀ and the third-stop scales), `equipment` (camera and lens specifications the engine needs), `intent` (versioned intent profiles), `engine` (scene adapter, planner, meter-loop solver, ranking, explanations), `model` (the recommendation, each value with status and evidence per ADR-0005). `PhotographyConfig` loads and validates `resources/photography/` at startup, including the generic equipment profiles (`equipment/generic.v1.json`). |
+| `recommendation` | The engine's API (Phase 5 step 2): `POST /recommendations` loads the caller's scene analysis (owner check), builds the equipment from a generic profile or the user's values, runs the engine and maps the result to DTOs. Nothing stored. Also `GET /intents` and `GET /equipment/generic-profiles`. |
 
 Later phases add `equipment` (the catalogue), `knowledge`, `history` and `feedback`, as in TDD §13.
 
@@ -129,6 +130,15 @@ frontend/src/
 - `components/`: the description form, progress, error panel and results view.
 
 `SceneAnalyzer` composes the flow: camera → review → analysing → results or error. The frame stays in page memory throughout; there is no results route until history (Phase 7) can load an analysis by id. Locally, the `/api` rewrite's timeout is raised to 200 s (`next.config.ts`).
+
+### Recommendations (Phase 5)
+
+`features/recommendations` shows the engine's results; it calculates nothing itself.
+
+- `schemas.ts`, `api.ts`, `hooks.ts`: the recommendation, intents and generic profiles, with Zod-validated responses.
+- `equipment.ts`: the equipment choice (a generic profile, or the user's own camera and lens), its form schema and conversions, and storage in this browser (`localStorage`, key `scenesense.equipment.v1`). Saved equipment on the server comes with Phase 4.
+- `forms.ts`, `stops.ts`, `labels.ts`: meter-reading and focal-length input, nominal camera values for pickers, display names.
+- `components/`: `RecommendationPanel` (on the results screen: equipment, intent, focal length, results, meter reading), `RecommendationView` (settings with status and evidence badges, explanations, shutter floor, alternatives, notices), `MeterReadingForm`, and `EquipmentSettings` (Profile → My equipment).
 
 ### Camera (Phase 2)
 

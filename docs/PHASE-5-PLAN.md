@@ -1,6 +1,6 @@
 # SceneSense: Phase 5 plan (photography intelligence)
 
-**Status:** Step 1 (the engine) implemented on 2026-12-17. The owner asked to start Phase 5 with `MAXIMUM_SHARPNESS` as the canonical intent name. Step 2 (API and screens) waits on the equipment decision in §5.
+**Status:** Step 1 (the engine) implemented on 2026-12-17. The owner asked to start Phase 5 with `MAXIMUM_SHARPNESS` as the canonical intent name. Step 2 (API and screens) implemented on 2026-12-17 with both equipment options (§5, §6).
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3C, §4 and §6; [TDD](TDD.md) §6; [CREATIVE-INTENT-BALANCED](CREATIVE-INTENT-BALANCED.md); [ADR-0005](adr/0005-exposure-not-inferred-from-phone-imagery.md).
 
 ## 1. Scope
@@ -22,7 +22,7 @@
 
 | Item | Where |
 |---|---|
-| `POST /recommendations`, intent picker, settings screen, meter-reading input | Step 2, after the equipment decision (§5) |
+| `POST /recommendations`, intent picker, settings screen, meter-reading input | Step 2 (§6), implemented |
 | The other seven intents (`BOKEH`, `FREEZE_MOTION`, `MOTION_BLUR`, `LOW_LIGHT`, `NATURAL_LANDSCAPE`, `PORTRAIT`, `WILDLIFE`) | Later, each needing a written spec like Balanced's. The engine refuses an unconfigured intent. |
 | Verified camera and lens data | Phase 4 (decision 2) |
 | Manufacturer names for modes (Av, A, Matrix, Evaluative) | With Phase 4's manufacturer data. The engine uses neutral names. |
@@ -81,12 +81,43 @@ Balanced aperture targets by scene follow Balanced spec §2.3: landscape, citysc
 9. **Alternatives:** ranked equivalent exposures (with a meter reading) or stop changes (without one).
 10. **Validate everything** against the equipment, then assemble the explanations.
 
-## 5. Decision needed before step 2
+## 5. Equipment decision (resolved)
 
 How should the user's equipment reach the engine until Phase 4's verified catalogue exists?
+
+**Decided (owner, 2026-12-17): C, both.** Details in §6.
 
 - **A. The user enters their own gear:** camera ISO and shutter range, sensor format, lens focal range and apertures, stabilisation. Evidence `USER_INPUT`, shown as such.
 - **B. Generic profiles by sensor format:** for example "APS-C body, standard zoom". Unknown limits stay unknown, and the engine warns instead of guessing. PROJECT-INSTRUCTIONS §5 requires generic profiles in any case.
 - **C. Both:** a generic profile to start, edited into the user's own values.
 
 Related, to settle in step 2: values limited by a `GENERIC` or `MOCK` profile currently report the evidence `EQUIPMENT_SPEC`, which reads as verified specifications. ADR-0005's evidence list may need a separate value (or a flag) for unverified equipment data.
+
+## 6. Step 2: API and screens
+
+### 6.1 Decisions
+
+| # | Decision | Choice | Reason |
+|---|---|---|---|
+| S1 | Generic profiles | Versioned data, `photography/equipment/generic.v1.json`, loaded strictly at startup like the intents. Six profiles by sensor format and lens type. Each camera value is a **conservative floor** every current interchangeable-lens body of that format supports natively, recorded with its reason: ISO 200–6400, 30 s–1/4000 s, P/A/S/M, single/continuous/manual focus, single-point and wide area, evaluative and centre-weighted metering, RAW, no bracketing assumed, stabilisation unknown. Lenses use the narrower end of their class (e.g. a kit zoom at f/3.5–5.6, minimum f/22). | Never invent specifications (PROJECT-INSTRUCTIONS §5): a floor never recommends a value the camera can't set; it may under-use a better camera, and the `GENERIC_EQUIPMENT` notice says so. Keeps the engine unchanged; nullable limits would touch the solver throughout. |
+| S2 | Evidence for unverified equipment | New `EvidenceSource.GENERIC_PROFILE` (ADR-0005 amended). A value limited by the equipment carries the evidence of both camera and lens: `GENERIC_PROFILE` for `GENERIC` or `MOCK`, `USER_INPUT` for user-entered, `EQUIPMENT_SPEC` only for `MANUFACTURER_VERIFIED`. | Generic data must not read as verified specifications (§5). Under option C the camera and lens can come from different sources. |
+| S3 | The user's own gear | Entered in the web app, starting from a generic profile; sent with each request; kept on the device (browser storage). Not stored on the server. Capabilities the user can't be expected to know start from the generic floor; the form offers checkboxes for face/eye detection, animal detection, tracking, spot metering and bracketing. | Saved equipment (user equipment CRUD) is Phase 4, with the verified catalogue; a collection now would pre-empt its schema. |
+| S4 | Recommendations are computed, not stored | `POST /api/v1/recommendations` runs the engine on demand and returns the result. | Deterministic and cheap (no AI call). Saving belongs to history (Phase 7). |
+| S5 | Scene facts come from the server | The request names a `sceneAnalysisId`; the facts are loaded with the owner check. The client never sends facts. | Ownership, and no forged facts. |
+| S6 | Intents offered | Those configured: `BALANCED` (default) and `MAXIMUM_SHARPNESS`, listed by `GET /api/v1/intents`. An unconfigured intent gets 400. | The engine refuses unconfigured intents (step 1). |
+| S7 | Meter reading in the web app | Aperture, shutter speed and ISO picked from nominal third-stop lists; the server rounds to the nearest third stop anyway. | ADR-0005 camera-meter loop |
+
+### 6.2 API
+
+- `GET /api/v1/equipment/generic-profiles`: the generic profiles, with camera and lens values, so the web app can show and pre-fill them.
+- `GET /api/v1/intents`: the configured intents (id, name, description, default).
+- `POST /api/v1/recommendations`: `sceneAnalysisId`, `intent` (optional), `focalLengthMm` (optional), `meterReading` (optional: `aperture`, `shutterSeconds`, `iso`), and `equipment`: either `genericProfileId`, or `camera` and `lens` values. Bean validation gives field errors before the domain types are built; a focal length outside the lens gets a field error. Response: DTOs mapped from the engine's `Recommendation`.
+
+### 6.3 Web app
+
+- Results screen: the "Camera settings" placeholder becomes a recommendation panel: equipment (a generic profile or "My gear"), intent, optional focal length, then the settings with status and evidence badges, explanations, shutter floor, warnings, assumptions, equipment advice and alternatives. `REQUIRES_METERING` shows the shutter floor and asks for the meter reading, never a number.
+- Profile page: "My equipment": choose a generic profile, or enter your own camera and lens starting from one.
+
+### 6.4 Not in step 2
+
+Saved equipment on the server and the verified catalogue (Phase 4); the other seven intents; saving recommendations (Phase 7); knowledge-base citations (Phase 6).

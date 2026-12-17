@@ -1,0 +1,202 @@
+{
+  "sceneAnalysisId": "6b241248a20c85a4886487b5",
+  "engineVersion": "photography-engine.v1",
+  "intent": "BALANCED",
+  "intentVersion": 1,
+  "heuristicsVersion": 1,
+  "equipment": {
+    "genericProfileId": "aps-c-kit-zoom",
+    "cameraName": "Generic APS-C body",
+    "cameraSource": "GENERIC",
+    "lensName": "Generic 18–55 mm f/3.5–5.6 kit zoom",
+    "lensSource": "GENERIC",
+    "focalLengthMm": null
+  },
+  "settings": [
+    {
+      "setting": "SHOOTING_MODE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "APERTURE_PRIORITY",
+      "display": "Aperture priority",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "You set the aperture for the depth of field this photograph needs, and the camera sets the shutter speed from its meter.",
+        "expectedResult": "Consistent results while you concentrate on the subject.",
+        "tradeOffs": "The camera's meter can be fooled by very bright or dark scenes.",
+        "adjustment": "Watch the shutter speed the camera chooses; if it falls below 1/100 s, raise ISO."
+      }
+    },
+    {
+      "setting": "APERTURE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "8",
+      "display": "f/8",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Moderate aperture for front-to-back depth without diffraction (Balanced spec §2.3).",
+        "expectedResult": "Good depth of field across the subject and much of the scene.",
+        "tradeOffs": "Less light reaches the sensor, so the shutter speed is slower or ISO higher.",
+        "adjustment": "For more depth, close the aperture; for a blurrier background or more light, open it towards f/5.6."
+      }
+    },
+    {
+      "setting": "SHUTTER_SPEED",
+      "status": "REQUIRES_METERING",
+      "evidence": ["SCENE_INFERENCE"],
+      "value": null,
+      "display": "Set from your camera's meter",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "A phone image can't measure the light your camera will receive, so SceneSense doesn't guess a shutter speed. It does know the slowest speed that avoids blur (the shutter floor).",
+        "expectedResult": "A correctly exposed photograph once you meter on your camera.",
+        "tradeOffs": "If the meter asks for a speed slower than the floor, ISO must rise or a tripod is needed.",
+        "adjustment": "Enter your camera's meter reading to get exact settings."
+      }
+    },
+    {
+      "setting": "ISO",
+      "status": "RANGE",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": null,
+      "display": "ISO 200–800",
+      "minimum": "200",
+      "maximum": "800",
+      "explanation": {
+        "reason": "Start at the base ISO and raise it only if the shutter speed would fall below 1/100 s.",
+        "expectedResult": "Clean images with good dynamic range.",
+        "tradeOffs": "Higher ISO allows faster shutter speeds but adds noise.",
+        "adjustment": "Go up to ISO 800 before accepting a slower shutter speed."
+      }
+    },
+    {
+      "setting": "FOCUS_MODE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "SINGLE",
+      "display": "Single",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The subject is still, so focus once and recompose if needed.",
+        "expectedResult": "Focus that stays on the subject.",
+        "tradeOffs": "If the subject moves after focusing, it will be soft.",
+        "adjustment": "Switch to continuous focus if the subject starts moving."
+      }
+    },
+    {
+      "setting": "FOCUS_AREA",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "SINGLE_POINT",
+      "display": "Single point",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Place a single point about a third of the way into the scene for the most depth of field.",
+        "expectedResult": "Focus lands where it matters.",
+        "tradeOffs": "Automatic areas can pick the wrong subject in a busy scene.",
+        "adjustment": "Move the point to the part of the scene that must be sharpest."
+      }
+    },
+    {
+      "setting": "METERING",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "EVALUATIVE",
+      "display": "Evaluative",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "High contrast: the camera meters the whole frame. Watch the highlights on the histogram, because the meter may let bright areas clip.",
+        "expectedResult": "An exposure suited to the subject.",
+        "tradeOffs": "No metering mode is right for every frame.",
+        "adjustment": "Check the histogram; adjust exposure compensation if needed."
+      }
+    },
+    {
+      "setting": "WHITE_BALANCE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE"],
+      "value": "DAYLIGHT",
+      "display": "Daylight",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Daylight matches direct sun and keeps colour consistent between shots.",
+        "expectedResult": "Natural-looking colour.",
+        "tradeOffs": "A preset can look wrong if the light changes.",
+        "adjustment": "Shoot RAW to correct white balance afterwards without loss."
+      }
+    },
+    {
+      "setting": "EXPOSURE_COMPENSATION",
+      "status": "REQUIRES_METERING",
+      "evidence": ["SCENE_INFERENCE"],
+      "value": null,
+      "display": "Start with none; reduce it if the highlights clip.",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Bright areas may clip; their detail can't be recovered later. How much depends on your camera's meter, which a phone image can't predict.",
+        "expectedResult": "Highlights and subject both well exposed.",
+        "tradeOffs": "Adding compensation risks clipping highlights; reducing it adds noise in the shadows.",
+        "adjustment": "Start with none; reduce it if the highlights clip."
+      }
+    }
+  ],
+  "shutterFloor": {
+    "value": "1/100",
+    "display": "1/100 s",
+    "cause": "CAMERA_SHAKE",
+    "handheldOnly": true,
+    "tripodLimit": null,
+    "explanation": "At 55 mm (83 mm full-frame equivalent), slower than 1/100 s risks blur from camera shake when hand-held. A tripod removes this limit."
+  },
+  "meteredExposure": null,
+  "warnings": [],
+  "assumptions": [
+    {
+      "code": "FOCAL_LENGTH_ASSUMED",
+      "message": "No focal length was given, so 55 mm (the lens's longest) is assumed: the hardest case for hand-holding and, on a variable-aperture zoom, the narrowest maximum aperture. Tell SceneSense the focal length you'll use for a closer recommendation."
+    },
+    {
+      "code": "STABILISATION_UNKNOWN",
+      "message": "It isn't known whether this camera or lens is stabilised, so no stabilisation is assumed."
+    },
+    {
+      "code": "GENERIC_EQUIPMENT",
+      "message": "These settings use a generic equipment profile. Check the limits against your own camera and lens."
+    }
+  ],
+  "equipmentAdvice": [
+    {
+      "code": "LENS_HOOD",
+      "message": "A lens hood reduces flare from bright light near the frame."
+    },
+    {
+      "code": "RAW",
+      "message": "Shoot RAW for the most detail and latitude in editing."
+    }
+  ],
+  "alternatives": [
+    {
+      "code": "FASTER_SHUTTER",
+      "title": "Faster shutter speed",
+      "settings": "f/5.6, opening the aperture",
+      "tradeOff": "Allows a faster shutter speed or lower ISO, with less depth of field.",
+      "score": null
+    },
+    {
+      "code": "TRIPOD_BASE_ISO",
+      "title": "Lowest noise",
+      "settings": "Tripod at ISO 200",
+      "tradeOff": "The cleanest image, but only for a still subject.",
+      "score": null
+    }
+  ]
+}

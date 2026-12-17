@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "baseCapabilities": {
+    "exposureModes": [
+      "PROGRAM",
+      "APERTURE_PRIORITY",
+      "SHUTTER_PRIORITY",
+      "MANUAL"
+    ],
+    "focusModes": [
+      "SINGLE",
+      "CONTINUOUS",
+      "MANUAL"
+    ],
+    "focusAreas": [
+      "SINGLE_POINT",
+      "WIDE"
+    ],
+    "meteringModes": [
+      "EVALUATIVE",
+      "CENTRE_WEIGHTED"
+    ],
+    "supportsRaw": true,
+    "supportsBracketing": false
+  },
+  "basis": [
+    {
+      "value": "Generic values are floors",
+      "reason": "Each value is one that current interchangeable-lens cameras or lenses of the class support natively, so a recommendation never needs a setting the user's equipment lacks. A better camera or lens is under-used; the GENERIC_EQUIPMENT notice tells the user to check their own limits. Not the specification of any product."
+    },
+    {
+      "value": "ISO 200–6400",
+      "reason": "Native ISO, not extended. Several systems start at ISO 160 or 200 (for example many Micro Four Thirds and Fujifilm bodies), so 200 is the lowest base every body can set; 6400 is within the native range of current bodies."
+    },
+    {
+      "value": "30 s to 1/4000 s",
+      "reason": "The mechanical shutter range of entry-level bodies; faster speeds need a better body or an electronic shutter, which not all bodies have."
+    },
+    {
+      "value": "P, A, S and M modes; single, continuous and manual focus",
+      "reason": "Offered by every interchangeable-lens camera."
+    },
+    {
+      "value": "Single-point and wide focus areas",
+      "reason": "Face, eye, animal detection and tracking are not on every body, so the user ticks them for their own camera."
+    },
+    {
+      "value": "Evaluative and centre-weighted metering",
+      "reason": "Some entry-level bodies have partial metering instead of spot, and highlight-weighted metering is brand-specific."
+    },
+    {
+      "value": "RAW, no exposure bracketing",
+      "reason": "Every interchangeable-lens camera records RAW; some entry-level bodies have no automatic bracketing."
+    },
+    {
+      "value": "Stabilisation unknown",
+      "reason": "Varies by body and lens; unknown means the engine assumes none and says so."
+    },
+    {
+      "value": "Lens apertures",
+      "reason": "The narrower end of the lens class: for example f/4 for a standard zoom of the 24–105 mm class, f/3.5–5.6 for a kit zoom, f/16 as the narrowest aperture every prime of the class reaches."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "full-frame-standard-zoom",
+      "name": "Full-frame camera, standard zoom",
+      "description": "A full-frame body with a 24–105 mm f/4 class zoom.",
+      "camera": {
+        "name": "Generic full-frame body",
+        "source": "GENERIC",
+        "sensorFormat": "FULL_FRAME",
+        "cropFactor": null,
+        "lensMount": "Any",
+        "isoMinimum": 200,
+        "isoMaximum": 6400,
+        "slowestShutterSeconds": 30,
+        "fastestShutterSeconds": 0.00025,
+        "exposureModes": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "WIDE"
+        ],
+        "meteringModes": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED"
+        ],
+        "bodyStabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        },
+        "supportsRaw": true,
+        "supportsBracketing": false
+      },
+      "lens": {
+        "name": "Generic 24–105 mm f/4 standard zoom",
+        "source": "GENERIC",
+        "lensMount": "Any",
+        "focalLengthMinimumMm": 24,
+        "focalLengthMaximumMm": 105,
+        "maximumApertureWide": 4,
+        "maximumApertureTele": 4,
+        "minimumAperture": 22,
+        "stabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        }
+      }
+    },
+    {
+      "id": "full-frame-50mm-prime",
+      "name": "Full-frame camera, 50 mm prime",
+      "description": "A full-frame body with a 50 mm f/1.8 class prime.",
+      "camera": {
+        "name": "Generic full-frame body",
+        "source": "GENERIC",
+        "sensorFormat": "FULL_FRAME",
+        "cropFactor": null,
+        "lensMount": "Any",
+        "isoMinimum": 200,
+        "isoMaximum": 6400,
+        "slowestShutterSeconds": 30,
+        "fastestShutterSeconds": 0.00025,
+        "exposureModes": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "WIDE"
+        ],
+        "meteringModes": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED"
+        ],
+        "bodyStabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        },
+        "supportsRaw": true,
+        "supportsBracketing": false
+      },
+      "lens": {
+        "name": "Generic 50 mm f/1.8 prime",
+        "source": "GENERIC",
+        "lensMount": "Any",
+        "focalLengthMinimumMm": 50,
+        "focalLengthMaximumMm": 50,
+        "maximumApertureWide": 1.8,
+        "maximumApertureTele": 1.8,
+        "minimumAperture": 16,
+        "stabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        }
+      }
+    },
+    {
+      "id": "aps-c-kit-zoom",
+      "name": "APS-C camera, kit zoom",
+      "description": "An APS-C body with an 18–55 mm f/3.5–5.6 class kit zoom.",
+      "camera": {
+        "name": "Generic APS-C body",
+        "source": "GENERIC",
+        "sensorFormat": "APS_C",
+        "cropFactor": null,
+        "lensMount": "Any",
+        "isoMinimum": 200,
+        "isoMaximum": 6400,
+        "slowestShutterSeconds": 30,
+        "fastestShutterSeconds": 0.00025,
+        "exposureModes": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "WIDE"
+        ],
+        "meteringModes": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED"
+        ],
+        "bodyStabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        },
+        "supportsRaw": true,
+        "supportsBracketing": false
+      },
+      "lens": {
+        "name": "Generic 18–55 mm f/3.5–5.6 kit zoom",
+        "source": "GENERIC",
+        "lensMount": "Any",
+        "focalLengthMinimumMm": 18,
+        "focalLengthMaximumMm": 55,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 5.6,
+        "minimumAperture": 22,
+        "stabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        }
+      }
+    },
+    {
+      "id": "aps-c-telephoto-zoom",
+      "name": "APS-C camera, telephoto zoom",
+      "description": "An APS-C body with a 55–210 mm f/4.5–6.3 class telephoto zoom.",
+      "camera": {
+        "name": "Generic APS-C body",
+        "source": "GENERIC",
+        "sensorFormat": "APS_C",
+        "cropFactor": null,
+        "lensMount": "Any",
+        "isoMinimum": 200,
+        "isoMaximum": 6400,
+        "slowestShutterSeconds": 30,
+        "fastestShutterSeconds": 0.00025,
+        "exposureModes": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "WIDE"
+        ],
+        "meteringModes": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED"
+        ],
+        "bodyStabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        },
+        "supportsRaw": true,
+        "supportsBracketing": false
+      },
+      "lens": {
+        "name": "Generic 55–210 mm f/4.5–6.3 telephoto zoom",
+        "source": "GENERIC",
+        "lensMount": "Any",
+        "focalLengthMinimumMm": 55,
+        "focalLengthMaximumMm": 210,
+        "maximumApertureWide": 4.5,
+        "maximumApertureTele": 6.3,
+        "minimumAperture": 22,
+        "stabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        }
+      }
+    },
+    {
+      "id": "aps-c-35mm-prime",
+      "name": "APS-C camera, 35 mm prime",
+      "description": "An APS-C body with a 35 mm f/2 class prime (a standard view on APS-C).",
+      "camera": {
+        "name": "Generic APS-C body",
+        "source": "GENERIC",
+        "sensorFormat": "APS_C",
+        "cropFactor": null,
+        "lensMount": "Any",
+        "isoMinimum": 200,
+        "isoMaximum": 6400,
+        "slowestShutterSeconds": 30,
+        "fastestShutterSeconds": 0.00025,
+        "exposureModes": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "WIDE"
+        ],
+        "meteringModes": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED"
+        ],
+        "bodyStabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        },
+        "supportsRaw": true,
+        "supportsBracketing": false
+      },
+      "lens": {
+        "name": "Generic 35 mm f/2 prime",
+        "source": "GENERIC",
+        "lensMount": "Any",
+        "focalLengthMinimumMm": 35,
+        "focalLengthMaximumMm": 35,
+        "maximumApertureWide": 2,
+        "maximumApertureTele": 2,
+        "minimumAperture": 16,
+        "stabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        }
+      }
+    },
+    {
+      "id": "four-thirds-kit-zoom",
+      "name": "Micro Four Thirds camera, kit zoom",
+      "description": "A Micro Four Thirds body with a 14–42 mm f/3.5–5.6 class kit zoom.",
+      "camera": {
+        "name": "Generic Micro Four Thirds body",
+        "source": "GENERIC",
+        "sensorFormat": "FOUR_THIRDS",
+        "cropFactor": null,
+        "lensMount": "Any",
+        "isoMinimum": 200,
+        "isoMaximum": 6400,
+        "slowestShutterSeconds": 30,
+        "fastestShutterSeconds": 0.00025,
+        "exposureModes": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "WIDE"
+        ],
+        "meteringModes": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED"
+        ],
+        "bodyStabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        },
+        "supportsRaw": true,
+        "supportsBracketing": false
+      },
+      "lens": {
+        "name": "Generic 14–42 mm f/3.5–5.6 kit zoom",
+        "source": "GENERIC",
+        "lensMount": "Any",
+        "focalLengthMinimumMm": 14,
+        "focalLengthMaximumMm": 42,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 5.6,
+        "minimumAperture": 22,
+        "stabilisation": {
+          "presence": "UNKNOWN",
+          "ratedStops": null
+        }
+      }
+    }
+  ]
+}

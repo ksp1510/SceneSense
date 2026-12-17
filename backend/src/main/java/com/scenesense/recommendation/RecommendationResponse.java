@@ -1,0 +1,142 @@
+package com.scenesense.recommendation;
+
+import com.scenesense.photography.equipment.CameraSpec;
+import com.scenesense.photography.equipment.EquipmentProfile;
+import com.scenesense.photography.equipment.LensSpec;
+import com.scenesense.photography.model.Alternative;
+import com.scenesense.photography.model.EvidenceSource;
+import com.scenesense.photography.model.Explanation;
+import com.scenesense.photography.model.MeteredExposure;
+import com.scenesense.photography.model.Notice;
+import com.scenesense.photography.model.Recommendation;
+import com.scenesense.photography.model.SettingRecommendation;
+import com.scenesense.photography.model.ShutterFloor;
+import java.util.List;
+
+/**
+ * The engine's recommendation as sent to clients. Mapped field by field, so the engine's types can
+ * change without changing the API (API-SPECIFICATION.md).
+ */
+public record RecommendationResponse(
+    String sceneAnalysisId,
+    String engineVersion,
+    String intent,
+    int intentVersion,
+    int heuristicsVersion,
+    EquipmentUsed equipment,
+    List<SettingDto> settings,
+    ShutterFloorDto shutterFloor,
+    MeteredExposureDto meteredExposure,
+    List<NoticeDto> warnings,
+    List<NoticeDto> assumptions,
+    List<NoticeDto> equipmentAdvice,
+    List<AlternativeDto> alternatives) {
+
+  /** The equipment the recommendation was calculated for, and where its values came from. */
+  public record EquipmentUsed(
+      String genericProfileId,
+      String cameraName,
+      String cameraSource,
+      String lensName,
+      String lensSource,
+      Double focalLengthMm) {}
+
+  /**
+   * One setting. {@code value} is null when the status is {@code REQUIRES_METERING}: the value
+   * needs the user's meter reading (ADR-0005).
+   */
+  public record SettingDto(
+      String setting,
+      String status,
+      List<String> evidence,
+      String value,
+      String display,
+      String minimum,
+      String maximum,
+      ExplanationDto explanation) {}
+
+  public record ExplanationDto(
+      String reason, String expectedResult, String tradeOffs, String adjustment) {}
+
+  public record ShutterFloorDto(
+      String value,
+      String display,
+      String cause,
+      boolean handheldOnly,
+      String tripodLimit,
+      String explanation) {}
+
+  public record MeteredExposureDto(String aperture, String shutter, String iso, double ev100) {}
+
+  public record NoticeDto(String code, String message) {}
+
+  public record AlternativeDto(
+      String code, String title, String settings, String tradeOff, Double score) {}
+
+  static RecommendationResponse from(
+      String sceneAnalysisId,
+      String genericProfileId,
+      EquipmentProfile equipment,
+      Double focalLengthMm,
+      Recommendation r) {
+    CameraSpec camera = equipment.camera();
+    LensSpec lens = equipment.lens();
+    return new RecommendationResponse(
+        sceneAnalysisId,
+        r.engineVersion(),
+        r.intent().name(),
+        r.intentVersion(),
+        r.heuristicsVersion(),
+        new EquipmentUsed(
+            genericProfileId,
+            camera.name(),
+            camera.source().name(),
+            lens.name(),
+            lens.source().name(),
+            focalLengthMm),
+        r.settings().stream().map(RecommendationResponse::setting).toList(),
+        shutterFloor(r.shutterFloor()),
+        metered(r.meteredExposure()),
+        notices(r.warnings()),
+        notices(r.assumptions()),
+        notices(r.equipmentAdvice()),
+        r.alternatives().stream().map(RecommendationResponse::alternative).toList());
+  }
+
+  private static SettingDto setting(SettingRecommendation s) {
+    Explanation e = s.explanation();
+    return new SettingDto(
+        s.setting().name(),
+        s.status().name(),
+        s.evidence().stream().map(EvidenceSource::name).toList(),
+        s.code(),
+        s.display(),
+        s.minimum(),
+        s.maximum(),
+        new ExplanationDto(e.reason(), e.expectedResult(), e.tradeOffs(), e.adjustment()));
+  }
+
+  private static ShutterFloorDto shutterFloor(ShutterFloor f) {
+    return f == null
+        ? null
+        : new ShutterFloorDto(
+            f.code(),
+            f.display(),
+            f.cause().name(),
+            f.handheldOnly(),
+            f.tripodLimit(),
+            f.explanation());
+  }
+
+  private static MeteredExposureDto metered(MeteredExposure m) {
+    return m == null ? null : new MeteredExposureDto(m.aperture(), m.shutter(), m.iso(), m.ev100());
+  }
+
+  private static List<NoticeDto> notices(List<Notice> notices) {
+    return notices.stream().map(n -> new NoticeDto(n.code(), n.message())).toList();
+  }
+
+  private static AlternativeDto alternative(Alternative a) {
+    return new AlternativeDto(a.code(), a.title(), a.settings(), a.tradeOff(), a.score());
+  }
+}

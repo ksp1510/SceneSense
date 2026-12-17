@@ -5,5 +5,10 @@ public enum EvidenceSource {
   SCENE_INFERENCE,
   EQUIPMENT_SPEC,
   USER_METER_READING,
-  USER_INPUT
+  USER_INPUT,
+  /**
+   * Limited by a generic equipment profile (or test data): conservative values for a class of
+   * equipment, not the specification of the user's own camera or lens.
+   */
+  GENERIC_PROFILE
 }

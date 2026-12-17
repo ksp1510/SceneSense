@@ -249,7 +249,7 @@ public final class PhotographyEngine {
     private final ExposurePlan plan;
     private final ExposureSolution solution;
     private final CameraSpec camera;
-    private final EvidenceSource equipment;
+    private final Set<EvidenceSource> equipment;
     private final List<Notice> warnings = new ArrayList<>();
 
     Builder(
@@ -379,6 +379,13 @@ public final class PhotographyEngine {
       return notes;
     }
 
+    /** {@code first} plus the equipment's evidence. */
+    private Set<EvidenceSource> evidence(EvidenceSource first) {
+      EnumSet<EvidenceSource> all = EnumSet.of(first);
+      all.addAll(equipment);
+      return all;
+    }
+
     /** The subject's own limit, or the overall floor when the subject sets it. */
     private Stop subjectFloor() {
       return plan.motionFloor() != null ? plan.motionFloor() : plan.floor();
@@ -473,7 +480,7 @@ public final class PhotographyEngine {
           Setting.SHOOTING_MODE,
           mode.name(),
           display(mode),
-          EnumSet.of(EvidenceSource.SCENE_INFERENCE, equipment),
+          evidence(EvidenceSource.SCENE_INFERENCE),
           new Explanation(
               reason,
               "Consistent results while you concentrate on the subject.",
@@ -516,7 +523,7 @@ public final class PhotographyEngine {
           Setting.APERTURE,
           aperture.label(),
           aperture.display(),
-          EnumSet.of(EvidenceSource.SCENE_INFERENCE, equipment),
+          evidence(EvidenceSource.SCENE_INFERENCE),
           new Explanation(
               reason,
               wide
@@ -558,7 +565,7 @@ public final class PhotographyEngine {
       return new SettingRecommendation(
           Setting.SHUTTER_SPEED,
           unsupported ? SettingStatus.UNSUPPORTED_BY_EQUIPMENT : SettingStatus.FIXED,
-          EnumSet.of(EvidenceSource.USER_METER_READING, equipment),
+          evidence(EvidenceSource.USER_METER_READING),
           shutter.label(),
           shutter.display(),
           null,
@@ -596,13 +603,13 @@ public final class PhotographyEngine {
               Setting.ISO,
               gear.baseIso().label(),
               gear.baseIso().display(),
-              EnumSet.of(EvidenceSource.SCENE_INFERENCE, equipment),
+              evidence(EvidenceSource.SCENE_INFERENCE),
               explanation);
         }
         return new SettingRecommendation(
             Setting.ISO,
             SettingStatus.RANGE,
-            EnumSet.of(EvidenceSource.SCENE_INFERENCE, equipment),
+            evidence(EvidenceSource.SCENE_INFERENCE),
             null,
             "ISO %s–%s".formatted(gear.baseIso().label(), plan.isoCeiling().label()),
             gear.baseIso().label(),
@@ -614,7 +621,7 @@ public final class PhotographyEngine {
           Setting.ISO,
           iso.label(),
           iso.display(),
-          EnumSet.of(EvidenceSource.USER_METER_READING, equipment),
+          evidence(EvidenceSource.USER_METER_READING),
           new Explanation(
               iso.equals(gear.baseIso())
                   ? "Base ISO: the meter reading allows it without a slow shutter speed."
@@ -646,7 +653,7 @@ public final class PhotographyEngine {
           Setting.FOCUS_MODE,
           mode.name(),
           display(mode),
-          EnumSet.of(EvidenceSource.SCENE_INFERENCE, equipment),
+          evidence(EvidenceSource.SCENE_INFERENCE),
           new Explanation(
               reason,
               "Focus that stays on the subject.",
@@ -695,7 +702,7 @@ public final class PhotographyEngine {
           Setting.FOCUS_AREA,
           area.name(),
           display(area),
-          EnumSet.of(EvidenceSource.SCENE_INFERENCE, equipment),
+          evidence(EvidenceSource.SCENE_INFERENCE),
           new Explanation(
               reason,
               "Focus lands where it matters.",
@@ -735,7 +742,7 @@ public final class PhotographyEngine {
           Setting.METERING,
           mode.name(),
           display(mode),
-          EnumSet.of(EvidenceSource.SCENE_INFERENCE, equipment),
+          evidence(EvidenceSource.SCENE_INFERENCE),
           new Explanation(
               reason,
               "An exposure suited to the subject.",

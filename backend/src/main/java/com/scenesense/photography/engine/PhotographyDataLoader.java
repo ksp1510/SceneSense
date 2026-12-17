@@ -1,5 +1,6 @@
 package com.scenesense.photography.engine;
 
+import com.scenesense.photography.equipment.GenericEquipment;
 import com.scenesense.photography.intent.CreativeIntent;
 import com.scenesense.photography.intent.IntentCatalog;
 import com.scenesense.photography.intent.IntentProfile;
@@ -13,13 +14,15 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Loads the versioned intent and heuristics files from the classpath. Strict: an unknown field, a
- * missing field or an invalid value fails loading, so a bad data file stops the application at
- * startup instead of producing odd recommendations.
+ * Loads the versioned intent, heuristics and generic equipment files from the classpath. Strict: an
+ * unknown field, a missing field or an invalid value fails loading, so a bad data file stops the
+ * application at startup instead of producing odd recommendations.
  */
 public final class PhotographyDataLoader {
 
   public static final String HEURISTICS_RESOURCE = "photography/heuristics.v1.json";
+
+  public static final String GENERIC_EQUIPMENT_RESOURCE = "photography/equipment/generic.v1.json";
 
   /** The configured intents. Others in {@link CreativeIntent} are refused until a file is added. */
   public static final List<String> INTENT_RESOURCES =
@@ -40,6 +43,10 @@ public final class PhotographyDataLoader {
 
   public PhotographyHeuristics heuristics() {
     return read(HEURISTICS_RESOURCE, PhotographyHeuristics.class);
+  }
+
+  public GenericEquipment genericEquipment() {
+    return read(GENERIC_EQUIPMENT_RESOURCE, GenericEquipment.class);
   }
 
   public IntentCatalog intents() {

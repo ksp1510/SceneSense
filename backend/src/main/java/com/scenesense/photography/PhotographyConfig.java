@@ -3,6 +3,7 @@ package com.scenesense.photography;
 import com.scenesense.photography.engine.PhotographyDataLoader;
 import com.scenesense.photography.engine.PhotographyEngine;
 import com.scenesense.photography.engine.PhotographyHeuristics;
+import com.scenesense.photography.equipment.GenericEquipment;
 import com.scenesense.photography.intent.IntentCatalog;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,7 +11,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Wires the photography engine. The engine itself has no Spring dependency; loading its data here
- * means an invalid intent or heuristics file stops the application at startup.
+ * means an invalid intent, heuristics or generic equipment file stops the application at startup.
  */
 @Configuration(proxyBeanMethods = false)
 public class PhotographyConfig {
@@ -28,6 +29,11 @@ public class PhotographyConfig {
   @Bean
   IntentCatalog intentCatalog(PhotographyDataLoader loader) {
     return loader.intents();
+  }
+
+  @Bean
+  GenericEquipment genericEquipment(PhotographyDataLoader loader) {
+    return loader.genericEquipment();
   }
 
   @Bean

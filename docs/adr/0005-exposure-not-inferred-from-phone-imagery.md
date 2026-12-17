@@ -27,9 +27,10 @@ The TDD (§6.2–6.3) and PRD (§6.4) already require that estimates are never p
    | Evidence source | Meaning |
    |---|---|
    | `SCENE_INFERENCE` | Inferred from the scene |
-   | `EQUIPMENT_SPEC` | Taken from the camera or lens specification |
+   | `EQUIPMENT_SPEC` | Taken from the manufacturer's camera or lens specification |
    | `USER_METER_READING` | Computed from the user's meter reading |
    | `USER_INPUT` | Entered by the user |
+   | `GENERIC_PROFILE` | Limited by a generic equipment profile: conservative values for a class of equipment, not the user's own (added 2026-12-17, see Amendment) |
 
    The UI never shows a `REQUIRES_METERING` value as a number.
 3. **Camera-meter loop (Phase 5).**
@@ -42,3 +43,13 @@ The TDD (§6.2–6.3) and PRD (§6.4) already require that estimates are never p
 
 - **First-screen recommendations:** they will often show "meter on your camera" for shutter speed, rather than an invented number. This is the honest result, and the meter loop turns it into exact values.
 - **Data model:** the recommendation schema needs status and evidence fields from Phase 5.
+
+## Amendment (2026-12-17): unverified equipment data
+
+Phase 5 step 2 lets users pick a generic profile or enter their own gear before the verified catalogue (Phase 4) exists. A value limited by such equipment must not read as a manufacturer specification. So:
+
+- `GENERIC_PROFILE` is added for values limited by a generic (or test) profile.
+- A value limited by the equipment carries the evidence of both the camera and the lens, since under the owner's chosen option (generic profiles and user-entered gear) they can come from different sources.
+- `EQUIPMENT_SPEC` is used only for `MANUFACTURER_VERIFIED` data.
+
+See [PHASE-5-PLAN §6](../PHASE-5-PLAN.md#6-step-2-api-and-screens), decisions S1–S2.

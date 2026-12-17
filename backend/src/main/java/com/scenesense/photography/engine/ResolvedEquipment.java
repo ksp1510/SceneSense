@@ -5,6 +5,8 @@ import com.scenesense.photography.equipment.SpecSource;
 import com.scenesense.photography.equipment.Stabilisation;
 import com.scenesense.photography.exposure.Stop;
 import com.scenesense.photography.model.EvidenceSource;
+import java.util.EnumSet;
+import java.util.Set;
 
 /**
  * Equipment limits on the third-stop scale, at the focal length in use. Every recommended value is
@@ -97,11 +99,19 @@ public record ResolvedEquipment(
     return shutter.compareTo(slowestShutter) >= 0 && shutter.compareTo(fastestShutter) <= 0;
   }
 
-  /** Evidence for a value limited by the camera or lens. */
-  public EvidenceSource equipmentEvidence() {
-    return profile.camera().source() == SpecSource.USER_INPUT
-            || profile.lens().source() == SpecSource.USER_INPUT
-        ? EvidenceSource.USER_INPUT
-        : EvidenceSource.EQUIPMENT_SPEC;
+  /**
+   * Evidence for a value limited by the camera or lens: the source of each. Only manufacturer data
+   * counts as {@link EvidenceSource#EQUIPMENT_SPEC}.
+   */
+  public Set<EvidenceSource> equipmentEvidence() {
+    return EnumSet.of(evidenceFor(profile.camera().source()), evidenceFor(profile.lens().source()));
+  }
+
+  static EvidenceSource evidenceFor(SpecSource source) {
+    return switch (source) {
+      case MANUFACTURER_VERIFIED -> EvidenceSource.EQUIPMENT_SPEC;
+      case USER_INPUT -> EvidenceSource.USER_INPUT;
+      case GENERIC, MOCK -> EvidenceSource.GENERIC_PROFILE;
+    };
   }
 }
