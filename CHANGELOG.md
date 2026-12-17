@@ -4,6 +4,40 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 5 step 1 (photography engine, backend domain code)
+
+- **Deterministic settings engine** in `com.scenesense.photography`, with no Spring and no AI in its core ([PHASE-5-PLAN](docs/PHASE-5-PLAN.md)). From scene facts, equipment and an intent, it recommends:
+  - shooting mode, aperture, shutter speed, ISO;
+  - focus mode, focus area, metering, white balance, exposure compensation;
+  - equipment advice and alternatives.
+- **Every setting** carries a status and evidence sources (ADR-0005), and an explanation: reason, expected result, trade-offs and adjustment.
+- **No guessed shutter speed:** without a meter reading, shutter speed is `REQUIRES_METERING`, with the slowest safe speed (the *shutter floor*) given separately.
+- **Camera-meter loop:** from the user's meter reading, exact settings that keep the metered exposure.
+  - ISO rises up to the intent's ceiling.
+  - A tripod at base ISO is recommended when camera shake alone sets the floor.
+  - Some subjects limit the shutter speed even on a tripod, so ISO rises instead: a still person or animal (1/60 s), and stars (500 ÷ focal length × crop factor, so they don't trail).
+  - ISO goes higher, with a warning, when subject motion needs it.
+  - When the equipment can't reach the exposure, the result is `UNSUPPORTED_BY_EQUIPMENT` (ND filter or Bulb mode advice).
+- **Exposure maths** in exact third stops, labelled with the nominal values cameras show.
+- **Intents as versioned data:** `photography/intents/*.json`.
+  - `BALANCED` is the default; its weights follow the Balanced spec.
+  - `MAXIMUM_SHARPNESS`: lens sweet spot capped by diffraction, base ISO, twice the hand-holding margin, tripod advice.
+  - The other seven canonical intents are refused until configured.
+- **Heuristics as versioned data:** `photography/heuristics.v1.json`, each value with its reason. Motion shutter speeds, stabilisation credit, diffraction, sweet spot, aperture targets per scene.
+- **Startup validation:** an invalid data file stops the application.
+- **Decision:** the canonical intent list is the nine intents in PROJECT-INSTRUCTIONS §4 (roadmap decision 1).
+- **Tests:** 5 new test classes (107 tests) against clearly labelled mock equipment:
+  - exposure maths and the third-stop tables;
+  - data loading and validation;
+  - the TDD §6.3 example;
+  - Balanced adapting to landscape, portrait and bird in flight;
+  - Maximum sharpness against Balanced;
+  - uncertain movement;
+  - variable-aperture zooms and stabilisation;
+  - the meter loop;
+  - a still person and the night sky;
+  - an invariant sweep of 1,656 combinations: values within equipment limits; metered exposure kept exactly; any shutter speed below the floor, or below the subject's own limit, always warned about.
+
 ### Added: Phase 3 (AI scene analysis, backend)
 
 - **`POST /api/v1/scene-analyses`** (multipart: `image`, optional `additionalContext`) and **`GET /api/v1/scene-analyses/{id}`**. Only the owner can read an analysis.

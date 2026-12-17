@@ -1,0 +1,24 @@
+{
+  "intentId": "MAXIMUM_SHARPNESS",
+  "version": 1,
+  "name": "Maximum sharpness",
+  "description": "The most detail the camera and lens can resolve: the lens at its sharpest aperture, base ISO and no blur from camera shake.",
+  "isDefault": false,
+  "priorities": {
+    "subjectSharpness": 0.35,
+    "exposurePreservation": 0.15,
+    "depthOfField": 0.25,
+    "noiseControl": 0.20,
+    "naturalColor": 0.05
+  },
+  "adaptiveRules": [
+    { "condition": "MOVING_SUBJECT", "multiply": { "SUBJECT_SHARPNESS": 1.5 }, "reason": "Detail is lost to motion blur before it is lost to noise." },
+    { "condition": "DEPTH_SCENE", "multiply": { "DEPTH_OF_FIELD": 1.3 }, "reason": "Detail across the whole frame needs depth of field." },
+    { "condition": "HIGH_DYNAMIC_RANGE", "multiply": { "EXPOSURE_PRESERVATION": 1.5 }, "reason": "Clipped highlights carry no detail." }
+  ],
+  "apertureStrategy": "LENS_SWEET_SPOT",
+  "shakeMultiplier": 2.0,
+  "iso": { "ceilingStops": 0, "movingSubjectCeilingStops": 3, "lowLightCeilingStops": 0 },
+  "allowApertureOpening": false,
+  "prefersTripod": true
+}

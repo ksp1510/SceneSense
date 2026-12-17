@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "motionShutter": {
+    "SLOW": { "seconds": 0.008, "reason": "1/125 s: a common minimum for a slowly moving subject, such as a strolling person or a swaying branch." },
+    "MODERATE": { "seconds": 0.004, "reason": "1/250 s: a common minimum for walking pace or children playing." },
+    "FAST": { "seconds": 0.001, "reason": "1/1000 s: a common minimum to freeze running, sport or traffic." },
+    "UNPREDICTABLE": { "seconds": 0.001, "reason": "1/1000 s: erratic movement needs the same margin as fast movement." }
+  },
+  "stationaryLivingSubjectShutter": { "seconds": 0.0166667, "reason": "1/60 s: even a still person or animal breathes and shifts slightly, so slower speeds risk blur even on a tripod." },
+  "starTrails": { "fullFrameRule": 500, "reason": "The '500 rule': stars start to trail after about 500 ÷ (focal length × crop factor) seconds. A rough guide; high-resolution sensors may need shorter exposures." },
+  "fastBirdShutter": { "seconds": 0.0005, "reason": "1/2000 s: wingbeats of a bird in flight are faster than most subject movement." },
+  "stabilisation": {
+    "defaultCreditStops": 2,
+    "maximumCreditStops": 3,
+    "reason": "Manufacturer ratings are laboratory (CIPA) results; real hand-held gains are lower, so the credit is capped. A stabilised lens or body with no rating gets a conservative 2 stops. Stabilisation does not freeze subject motion."
+  },
+  "diffraction": {
+    "fullFrameSofteningAperture": 16,
+    "reason": "Diffraction softening becomes visible at about f/16 on full frame, and at proportionally wider apertures on smaller sensors (f/16 divided by the crop factor)."
+  },
+  "sweetSpot": {
+    "stopsBelowMaximum": 2,
+    "movingSubjectStopsBelowMaximum": 1,
+    "reason": "Most lenses are sharpest about two stops narrower than their maximum aperture. For a fast-moving subject, one stop keeps most of the gain without costing as much shutter speed."
+  },
+  "sceneApertureTargets": {
+    "LANDSCAPE": { "fNumber": 8, "wideOpen": false, "reason": "Moderate aperture for front-to-back depth without diffraction (Balanced spec §2.3)." },
+    "CITYSCAPE": { "fNumber": 8, "wideOpen": false, "reason": "Moderate aperture for depth across buildings at different distances." },
+    "ARCHITECTURE": { "fNumber": 8, "wideOpen": false, "reason": "Moderate aperture for overall sharpness (Balanced spec §2.3)." },
+    "INTERIOR": { "fNumber": 5.6, "wideOpen": false, "reason": "Enough depth for a room while keeping shutter speeds hand-holdable in indoor light." },
+    "PORTRAIT": { "fNumber": 2.8, "wideOpen": false, "reason": "Moderately wide aperture for natural background separation, limited by the lens (Balanced spec §2.3)." },
+    "GROUP": { "fNumber": 5.6, "wideOpen": false, "reason": "Narrower aperture so several faces at different distances stay sharp (Balanced spec §2.3)." },
+    "STREET": { "fNumber": 5.6, "wideOpen": false, "reason": "Moderate aperture for flexibility and forgiving focus (Balanced spec §2.3)." },
+    "WILDLIFE": { "fNumber": null, "wideOpen": true, "reason": "Wide aperture when shutter speed matters most (Balanced spec §2.3)." },
+    "PET": { "fNumber": 4, "wideOpen": false, "reason": "Wide enough for faster shutter speeds and separation, with some depth for the animal." },
+    "SPORTS_ACTION": { "fNumber": null, "wideOpen": true, "reason": "The widest aperture gives the fastest shutter speed for action." },
+    "EVENT_PERFORMANCE": { "fNumber": null, "wideOpen": true, "reason": "Stage and event light is usually dim, so the widest aperture keeps ISO down." },
+    "MACRO_CLOSE_UP": { "fNumber": 8, "wideOpen": false, "reason": "Depth of field is very shallow at close range; a moderate aperture helps, and focus stacking may be needed." },
+    "FOOD": { "fNumber": 5.6, "wideOpen": false, "reason": "Enough depth for the dish, with a softer background." },
+    "STILL_LIFE": { "fNumber": 5.6, "wideOpen": false, "reason": "Enough depth for the arrangement, with a softer background." },
+    "NIGHT_SKY": { "fNumber": null, "wideOpen": true, "reason": "Stars need as much light as possible within a short exposure." },
+    "OTHER": { "fNumber": 5.6, "wideOpen": false, "reason": "A moderate default when the scene type is unclear." }
+  }
+}
