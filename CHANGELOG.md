@@ -4,6 +4,18 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: free deployment setup (Phase 1b)
+
+- **Hosting on free plans** ([ADR-0008](docs/adr/0008-free-tier-hosting.md)): Vercel for the web app, Render for the API (`render.yaml`, a Docker web service), MongoDB Atlas M0 for the database. Step-by-step guide, every variable and checks: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- **Same origin kept:** `frontend/vercel.json` forwards `/api/*` to Render and adds a shared secret header. ADR-0002 (first-party refresh cookie, no CORS) holds unchanged.
+- **`TrustedProxyFilter`:** when `PROXY_SHARED_SECRET` is set, `/api` requests without the secret are refused (403 `ACCESS_DENIED`), and per-IP rate limits use the visitor's address from the proxy's header (`PROXY_CLIENT_IP_HEADER`, default `x-real-ip`) instead of the proxy's. Health endpoints stay open. Off by default.
+- **Free-plan settings:**
+  - `OPENAI_TIMEOUT=30s` with 2 retries keeps the worst case (about 110 s) within Vercel's 120 s limit for forwarded requests.
+  - JVM flags for the 512 MB instance, measured at about 225 MB after startup and under 300 MB under load.
+  - The Dockerfile now takes JVM flags from an overridable `JAVA_TOOL_OPTIONS`.
+- **Tests:** `TrustedProxyFilterTest` (15: IP parsing, invalid values, secret length, the secret never shown) and `TrustedProxyIT` (3: refused without the secret, health open, per-IP limits use the forwarded address).
+- **README** status updated (it still said Phases 3–5 hadn't started).
+
 ### Added: Phase 5 step 1 (photography engine, backend domain code)
 
 - **Deterministic settings engine** in `com.scenesense.photography`, with no Spring and no AI in its core ([PHASE-5-PLAN](docs/PHASE-5-PLAN.md)). From scene facts, equipment and an intent, it recommends:

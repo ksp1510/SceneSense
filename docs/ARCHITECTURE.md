@@ -39,7 +39,7 @@ Package by feature under `com.scenesense`:
 |---|---|
 | `config` | Clock, MongoDB auditing, index creation, production safety check |
 | `common.error` | Error-code catalogue, `ApiException`, problem-detail building and writing, global exception handler |
-| `common.web` | Correlation ids, request-body size limit, HTTP settings |
+| `common.web` | Correlation ids, request-body size limit, HTTP settings; `TrustedProxyFilter`: when a reverse proxy on another host forwards `/api` (Vercel → Render, [ADR-0008](adr/0008-free-tier-hosting.md)), it refuses requests without the shared secret and reads the client IP from the proxy's header. Off unless `PROXY_SHARED_SECRET` is set |
 | `security` | Security filter chain, JWT keys, encoder and decoder, access-token issuing, 401/403 handlers, rate limiting |
 | `auth` | Register, login, refresh, logout; refresh-token storage and rotation; password policy |
 | `users` | User document, repository, `/users/me` |
@@ -53,6 +53,7 @@ Later phases add `equipment` (the catalogue), `knowledge`, `history` and `feedba
 ### Request pipeline
 
 1. `CorrelationIdFilter`: assigns or accepts `X-Request-Id` and puts it in the logging MDC as `traceId`.
+1. `TrustedProxyFilter` (only with `PROXY_SHARED_SECRET`): refuses `/api` requests without the proxy's secret header (403), and takes the client IP from `PROXY_CLIENT_IP_HEADER`. `/actuator/*` stays open for the platform's health check.
 2. `RequestBodyLimitFilter`: rejects non-multipart bodies over 64 KB.
 3. Spring Security: stateless; bearer JWT (ES256) for everything except the public auth endpoints and `/actuator/health`, `/actuator/info`.
 4. Controller → service → repository.
