@@ -3,7 +3,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "https://set-your-render-service-url.invalid/api/$1",
+      "dest": "https://scenesense-api.onrender.com/api/$1",
       "transforms": [
         {
           "type": "request.headers",
