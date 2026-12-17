@@ -7,19 +7,14 @@ import { useSession } from "@/features/auth/hooks";
 /** What is coming, by phase. Nothing here pretends to work before its phase ships. */
 const ROADMAP = [
   {
-    phase: "Phase 3",
-    title: "Scene analysis",
-    text: "Subject, lighting, movement and difficult conditions, with confidence.",
-  },
-  {
     phase: "Phase 4",
     title: "My camera equipment",
     text: "Your camera bodies and lenses, from verified specifications.",
   },
   {
     phase: "Phase 5",
-    title: "Settings recommendations",
-    text: "Aperture, shutter, ISO and focus for your camera, and why.",
+    title: "More creative intents",
+    text: "Bokeh, freeze motion, motion blur, low light, landscape, portrait and wildlife.",
   },
   {
     phase: "Phase 6",

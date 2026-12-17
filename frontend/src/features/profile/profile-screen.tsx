@@ -4,6 +4,7 @@ import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { useLogout, useSession } from "@/features/auth/hooks";
+import { EquipmentSettings } from "@/features/recommendations/components/equipment-settings";
 
 const EXPERIENCE_LABELS = {
   BEGINNER: "Beginner",
@@ -41,11 +42,13 @@ export function ProfileScreen() {
         </dl>
       </section>
 
+      <EquipmentSettings />
+
       <section className="grid gap-1 rounded-xl border border-dashed border-border p-5 text-sm">
-        <p className="font-medium">Camera equipment and preferences</p>
+        <p className="font-medium">Camera catalogue and preferences</p>
         <p className="text-muted-foreground">
-          Managing your camera bodies and lenses arrives in Phase 4. Editing preferences comes with
-          it.
+          Choosing your exact camera and lens from verified specifications arrives in Phase 4.
+          Editing preferences comes with it.
         </p>
       </section>
 

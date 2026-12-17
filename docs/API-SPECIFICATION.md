@@ -145,6 +145,77 @@ Returns one analysis in the same shape. Only its owner can read it: anyone else 
 
 Listing and deleting analyses arrive with history (Phase 7).
 
+## Recommendations
+
+Camera settings from the photography engine ([PHASE-5-PLAN §6](PHASE-5-PLAN.md#6-step-2-api-and-screens)). Deterministic: no AI call, and nothing is stored. Every value has a status and evidence ([ADR-0005](adr/0005-exposure-not-inferred-from-phone-imagery.md)).
+
+### POST /recommendations
+
+```json
+{
+  "sceneAnalysisId": "6760a1f2c3b4d5e6f7a8b9c0",
+  "intent": "BALANCED",
+  "focalLengthMm": 35,
+  "meterReading": { "aperture": 8, "shutterSeconds": 0.004, "iso": 100 },
+  "equipment": { "genericProfileId": "aps-c-kit-zoom" }
+}
+```
+
+| Field | Rules |
+|---|---|
+| `sceneAnalysisId` | Required. One of the caller's own analyses; the scene facts are loaded from it, never sent. |
+| `intent` | Optional; default `BALANCED`. Only configured intents (see `GET /intents`); others get 400 on `intent`. |
+| `focalLengthMm` | Optional, 1–2000, within the lens's range. Missing: the lens's long end is assumed (recorded in `assumptions`). |
+| `meterReading` | Optional. What the user's camera meters at 0 compensation: `aperture` (f/0.8–45), `shutterSeconds` (1/16000–30), `iso` (25–409600): the engine's scales, so nothing is clipped. Each is rounded to the nearest third stop. With it, shutter speed becomes an exact value. |
+| `equipment` | Required: either `genericProfileId`, or both `camera` and `lens` (below). |
+
+User-entered `camera`: `sensorFormat` (`MEDIUM_FORMAT`, `FULL_FRAME`, `APS_H`, `APS_C`, `APS_C_CANON`, `FOUR_THIRDS`, `ONE_INCH`), optional `cropFactor` (0.6–6), `isoMinimum` (25–3200), `isoMaximum` (100–819200, at least the minimum), `slowestShutterSeconds` (1–3600), `fastestShutterSeconds` (1/64000–1/30), optional `stabilisation` (`presence`: `YES`, `NO` or `UNKNOWN`; `ratedStops` 0.5–10, only with `YES`), optional `name` (≤ 80), and optional flags `faceEyeDetection`, `animalDetection`, `tracking`, `spotMetering`, `bracketing`. Other capabilities come from the generic base.
+
+User-entered `lens`: `focalLengthMinimumMm` and `focalLengthMaximumMm` (1–2000), `maximumApertureWide` and `maximumApertureTele` (f/0.7–32, tele not wider than wide), `minimumAperture` (f/2–64, narrower than both), optional `stabilisation` and `name`. Camera and lens limits beyond the engine's scales (f/0.8–45, 30 s–1/16000 s, ISO 25–409600) are treated as the end of the scale, which only narrows what is recommended.
+
+Response `200 OK`:
+
+```json
+{
+  "sceneAnalysisId": "6760a1f2c3b4d5e6f7a8b9c0",
+  "engineVersion": "photography-engine.v1",
+  "intent": "BALANCED",
+  "intentVersion": 1,
+  "heuristicsVersion": 1,
+  "equipment": { "genericProfileId": "aps-c-kit-zoom", "cameraName": "Generic APS-C body", "cameraSource": "GENERIC", "lensName": "Generic 18–55 mm f/3.5–5.6 kit zoom", "lensSource": "GENERIC", "focalLengthMm": null },
+  "settings": [
+    { "setting": "APERTURE", "status": "FIXED", "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"], "value": "…", "display": "f/8", "minimum": null, "maximum": null,
+      "explanation": { "reason": "…", "expectedResult": "…", "tradeOffs": "…", "adjustment": "…" } },
+    { "setting": "SHUTTER_SPEED", "status": "REQUIRES_METERING", "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"], "value": null, "display": "…", "minimum": null, "maximum": null, "explanation": { "reason": "…" } }
+  ],
+  "shutterFloor": { "value": "…", "display": "1/80 s", "cause": "CAMERA_SHAKE", "handheldOnly": true, "tripodLimit": null, "explanation": "…" },
+  "meteredExposure": null,
+  "warnings": [],
+  "assumptions": [{ "code": "GENERIC_EQUIPMENT", "message": "…" }],
+  "equipmentAdvice": [],
+  "alternatives": []
+}
+```
+
+- `settings`: one entry each for `SHOOTING_MODE`, `APERTURE`, `SHUTTER_SPEED`, `ISO`, `FOCUS_MODE`, `FOCUS_AREA`, `METERING`, `WHITE_BALANCE`, `EXPOSURE_COMPENSATION`. `status`: `FIXED`, `RANGE` (`minimum` and `maximum` set), `REQUIRES_METERING` (`value` null and no number in `display`), `UNSUPPORTED_BY_EQUIPMENT`.
+- `evidence`: `SCENE_INFERENCE`, `EQUIPMENT_SPEC` (manufacturer data only), `USER_METER_READING`, `USER_INPUT`, `GENERIC_PROFILE`.
+- `cameraSource`, `lensSource`: `MANUFACTURER_VERIFIED`, `USER_INPUT`, `GENERIC`.
+- `meteredExposure`: the reading as rounded, with its EV₁₀₀; null without a reading.
+
+| Status | Code | When |
+|---|---|---|
+| 400 | `VALIDATION_FAILED` | A field above is missing or out of range, the equipment is neither or both kinds, the generic profile is unknown, the focal length is outside the lens, or the intent isn't configured |
+| 400 | `MALFORMED_REQUEST` | Not valid JSON, or an unknown enum value |
+| 404 | `RESOURCE_NOT_FOUND` | No such analysis for this user |
+
+### GET /intents
+
+The configured creative intents, default first: `[{ "id": "BALANCED", "name": "Balanced", "description": "…", "isDefault": true }, …]`.
+
+### GET /equipment/generic-profiles
+
+The generic profiles (PHASE-5-PLAN S1): `id`, `name`, `description`, and the `camera` and `lens` values (conservative floors for the class, not any product's specification), so the web app can show them and pre-fill a user's own gear.
+
 ## Health (public)
 
 | Endpoint | 200 | 503 |

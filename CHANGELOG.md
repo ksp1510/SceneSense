@@ -4,6 +4,18 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 5 step 2 (camera settings in the app)
+
+- **Camera settings on the results screen:** after a scene analysis, choose the equipment and creative intent (Balanced or Maximum sharpness) and get the engine's settings. Each shows its status and what it's based on, with the reason, expected result, trade-offs and how to adjust it, plus the slowest safe shutter speed, alternatives, warnings and assumptions.
+- **Camera-meter loop in the app:** enter what your camera meters, and shutter speed and ISO become exact values. Without it, shutter speed is never shown as a number (ADR-0005).
+- **Equipment, both ways** ([PHASE-5-PLAN §6](docs/PHASE-5-PLAN.md#6-step-2-api-and-screens)):
+  - six generic profiles (full frame, APS-C, Micro Four Thirds with typical lenses), with conservative floor values recorded with their reasons in `photography/equipment/generic.v1.json`;
+  - your own camera and lens on Profile → My equipment, starting from a generic profile; saved in this browser.
+- **API:** `POST /api/v1/recommendations`, `GET /api/v1/intents`, `GET /api/v1/equipment/generic-profiles`. Scene facts are loaded from the caller's own analysis, never sent; nothing is stored.
+- **New evidence value `GENERIC_PROFILE`** (ADR-0005 amended): values limited by generic data no longer read as manufacturer specifications; a value limited by the equipment shows the source of both camera and lens.
+- **Meter readings limited to the engine's scales** (f/0.8–45, 30 s–1/16000 s, ISO 25–409600), so a reading is never clipped and the exposure changed.
+- **Tests:** `GenericEquipmentTest` (6), `EngineEdgeCasesTest` (a sweep of over 10,000 runs at the API's limits: nothing throws, every fixed value within the equipment), `RecommendationIT` (6); web app: equipment, forms, API, panel and equipment-screen tests (22), real backend responses checked against the schemas (7), results-screen test updated.
+
 ### Added: free deployment setup (Phase 1b)
 
 - **Hosting on free plans** ([ADR-0008](docs/adr/0008-free-tier-hosting.md)): Vercel for the web app, Render for the API (`render.yaml`, a Docker web service), MongoDB Atlas M0 for the database. Step-by-step guide, every variable and checks: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

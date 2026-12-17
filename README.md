@@ -4,8 +4,8 @@ An AI-powered photography assistant. The phone camera observes a scene; SceneSen
 
 **Status:**
 - **Done:** Phases 1–3. That's accounts, sessions, error handling and health checks; the Scene Analyzer's live camera and still-frame capture; and AI scene analysis.
-- **Phase 5 step 1** (the deterministic settings engine) is built but not yet exposed in the app.
-- **Deployment:** a free setup on Vercel, Render and MongoDB Atlas is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- **Phase 5, steps 1–2:** the deterministic settings engine, with camera settings on the results screen for the Balanced and Maximum sharpness intents, a generic equipment profile or your own camera and lens, and exact values from your camera's meter reading. The other intents are still to come.
+- **Deployment:** running on free plans (Vercel, Render, MongoDB Atlas); setup in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 See the [roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 

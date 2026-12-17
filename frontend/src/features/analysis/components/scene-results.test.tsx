@@ -1,14 +1,17 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-import { testSceneAnalysis } from "@/test/fixtures";
+import { http, HttpResponse } from "msw";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { testGenericProfiles, testIntents, testSceneAnalysis } from "@/test/fixtures";
+import { server } from "@/test/msw-server";
+import { renderWithClient } from "@/test/render";
 import type { SceneAnalysis } from "../schemas";
 import { SceneResults } from "./scene-results";
 
 function renderResults(analysis: SceneAnalysis = testSceneAnalysis) {
   const onRetake = vi.fn();
   const onDone = vi.fn();
-  render(
+  renderWithClient(
     <SceneResults analysis={analysis} imageUrl="blob:frame" onRetake={onRetake} onDone={onDone} />,
   );
   return { onRetake, onDone };
@@ -17,6 +20,13 @@ function renderResults(analysis: SceneAnalysis = testSceneAnalysis) {
 function panel(name: string) {
   return screen.getByRole("region", { name: new RegExp(`^${name}`) });
 }
+
+beforeEach(() => {
+  server.use(
+    http.get("*/api/v1/intents", () => HttpResponse.json(testIntents)),
+    http.get("*/api/v1/equipment/generic-profiles", () => HttpResponse.json(testGenericProfiles)),
+  );
+});
 
 describe("SceneResults", () => {
   it("shows the scene, subject, lighting and movement as readouts", () => {
@@ -77,10 +87,12 @@ describe("SceneResults", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows no camera settings, and says which phase brings them", () => {
+  it("offers camera settings for this analysis, with no values until asked", async () => {
     renderResults();
     expect(screen.getByRole("heading", { level: 2, name: "Camera settings" })).toBeInTheDocument();
-    expect(screen.getByText(/Not available yet · Phase 5/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Get camera settings" })).toBeInTheDocument();
+    expect(await screen.findByRole("radio", { name: /Balanced/ })).toBeInTheDocument();
+    expect(screen.queryByText(/Not available yet/)).toBeNull();
     expect(screen.queryByText(/f\/\d/)).toBeNull();
     expect(screen.queryByText(/ISO \d/)).toBeNull();
   });

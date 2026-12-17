@@ -1,0 +1,183 @@
+{
+  "sceneAnalysisId": "6b241248a20c85a4886487b6",
+  "engineVersion": "photography-engine.v1",
+  "intent": "BALANCED",
+  "intentVersion": 1,
+  "heuristicsVersion": 1,
+  "equipment": {
+    "genericProfileId": "aps-c-telephoto-zoom",
+    "cameraName": "Generic APS-C body",
+    "cameraSource": "GENERIC",
+    "lensName": "Generic 55–210 mm f/4.5–6.3 telephoto zoom",
+    "lensSource": "GENERIC",
+    "focalLengthMm": null
+  },
+  "settings": [
+    {
+      "setting": "SHOOTING_MODE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "SHUTTER_PRIORITY",
+      "display": "Shutter priority",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The subject is moving fast, so the shutter speed matters most. You set it, and the camera chooses the aperture.",
+        "expectedResult": "Consistent results while you concentrate on the subject.",
+        "tradeOffs": "The camera's meter can be fooled by very bright or dark scenes.",
+        "adjustment": "Check the exposure on the histogram after the first shot."
+      }
+    },
+    {
+      "setting": "APERTURE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "6.3",
+      "display": "f/6.3",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Wide aperture when shutter speed matters most (Balanced spec §2.3).",
+        "expectedResult": "Good depth of field across the subject and much of the scene.",
+        "tradeOffs": "Less light reaches the sensor, so the shutter speed is slower or ISO higher.",
+        "adjustment": "For more depth, close the aperture; for a blurrier background or more light, open it towards f/6.3."
+      }
+    },
+    {
+      "setting": "SHUTTER_SPEED",
+      "status": "REQUIRES_METERING",
+      "evidence": ["SCENE_INFERENCE"],
+      "value": null,
+      "display": "Set from your camera's meter",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "A phone image can't measure the light your camera will receive, so SceneSense doesn't guess a shutter speed. It does know the slowest speed that avoids blur (the shutter floor).",
+        "expectedResult": "A correctly exposed photograph once you meter on your camera.",
+        "tradeOffs": "If the meter asks for a speed slower than the floor, ISO must rise or a tripod is needed.",
+        "adjustment": "Enter your camera's meter reading to get exact settings."
+      }
+    },
+    {
+      "setting": "ISO",
+      "status": "RANGE",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": null,
+      "display": "ISO 200–3200",
+      "minimum": "200",
+      "maximum": "3200",
+      "explanation": {
+        "reason": "Start at the base ISO and raise it only if the shutter speed would fall below 1/2000 s.",
+        "expectedResult": "Clean images with good dynamic range.",
+        "tradeOffs": "Higher ISO allows faster shutter speeds but adds noise.",
+        "adjustment": "Go up to ISO 3200 before accepting a slower shutter speed."
+      }
+    },
+    {
+      "setting": "FOCUS_MODE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "CONTINUOUS",
+      "display": "Continuous",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The subject is moving, so the camera keeps adjusting focus while you half-press the shutter.",
+        "expectedResult": "Focus that stays on the subject.",
+        "tradeOffs": "The camera may hunt if the subject is low in contrast.",
+        "adjustment": "Switch to single focus for a still subject."
+      }
+    },
+    {
+      "setting": "FOCUS_AREA",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "SINGLE_POINT",
+      "display": "Single point",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "A single point lets you choose exactly what is sharp.",
+        "expectedResult": "Focus lands where it matters.",
+        "tradeOffs": "Automatic areas can pick the wrong subject in a busy scene.",
+        "adjustment": "Move the point to the part of the scene that must be sharpest."
+      }
+    },
+    {
+      "setting": "METERING",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "EVALUATIVE",
+      "display": "Evaluative",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The scene's light is even enough for the camera to meter the whole frame.",
+        "expectedResult": "An exposure suited to the subject.",
+        "tradeOffs": "No metering mode is right for every frame.",
+        "adjustment": "Check the histogram; adjust exposure compensation if needed."
+      }
+    },
+    {
+      "setting": "WHITE_BALANCE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE"],
+      "value": "CLOUDY",
+      "display": "Cloudy",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Cloudy warms the cool light of an overcast sky slightly.",
+        "expectedResult": "Natural-looking colour.",
+        "tradeOffs": "A preset can look wrong if the light changes.",
+        "adjustment": "Shoot RAW to correct white balance afterwards without loss."
+      }
+    },
+    {
+      "setting": "EXPOSURE_COMPENSATION",
+      "status": "REQUIRES_METERING",
+      "evidence": ["SCENE_INFERENCE"],
+      "value": null,
+      "display": "Start with none; adjust only if the histogram shows clipping.",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The meter should handle this scene without correction. How much depends on your camera's meter, which a phone image can't predict.",
+        "expectedResult": "Highlights and subject both well exposed.",
+        "tradeOffs": "Adding compensation risks clipping highlights; reducing it adds noise in the shadows.",
+        "adjustment": "Start with none; adjust only if the histogram shows clipping."
+      }
+    }
+  ],
+  "shutterFloor": {
+    "value": "1/2000",
+    "display": "1/2000 s",
+    "cause": "SUBJECT_MOTION",
+    "handheldOnly": false,
+    "tripodLimit": null,
+    "explanation": "The subject is moving (fast), so slower than 1/2000 s risks motion blur. Stabilisation doesn't help with subject movement."
+  },
+  "meteredExposure": null,
+  "warnings": [],
+  "assumptions": [
+    {
+      "code": "FOCAL_LENGTH_ASSUMED",
+      "message": "No focal length was given, so 210 mm (the lens's longest) is assumed: the hardest case for hand-holding and, on a variable-aperture zoom, the narrowest maximum aperture. Tell SceneSense the focal length you'll use for a closer recommendation."
+    },
+    {
+      "code": "STABILISATION_UNKNOWN",
+      "message": "It isn't known whether this camera or lens is stabilised, so no stabilisation is assumed."
+    },
+    {
+      "code": "GENERIC_EQUIPMENT",
+      "message": "These settings use a generic equipment profile. Check the limits against your own camera and lens."
+    }
+  ],
+  "equipmentAdvice": [
+    {
+      "code": "RAW",
+      "message": "Shoot RAW for the most detail and latitude in editing."
+    }
+  ],
+  "alternatives": []
+}

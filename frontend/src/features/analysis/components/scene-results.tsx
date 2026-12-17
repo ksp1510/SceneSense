@@ -2,8 +2,8 @@
 
 import { AlertTriangle, Eye, HelpCircle, Lightbulb, RotateCcw, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { PhasePlaceholder } from "@/components/common/phase-placeholder";
 import { Button } from "@/components/ui/button";
+import { RecommendationPanel } from "@/features/recommendations/components/recommendation-panel";
 import {
   brightnessLabels,
   challengeLabels,
@@ -56,7 +56,7 @@ export function SceneResults({
           Scene analysis
         </h1>
         <p className="text-sm text-muted-foreground">
-          What the AI sees in your frame. Settings for your camera follow in a later update.
+          What the AI sees in your frame, then settings for your own camera.
         </p>
       </div>
 
@@ -175,12 +175,7 @@ export function SceneResults({
         </p>
       ) : null}
 
-      <PhasePlaceholder
-        title="Camera settings"
-        headingLevel={2}
-        phase="Phase 5"
-        description="Recommended aperture, shutter speed, ISO, focus and metering for your own camera and lens, calculated from this scene by the photography engine."
-      />
+      <RecommendationPanel sceneAnalysisId={analysis.id} />
 
       <div className="flex gap-3">
         <Button className="h-11 flex-1" onClick={onRetake}>

@@ -1,0 +1,215 @@
+{
+  "sceneAnalysisId": "6b241248a20c85a4886487b6",
+  "engineVersion": "photography-engine.v1",
+  "intent": "BALANCED",
+  "intentVersion": 1,
+  "heuristicsVersion": 1,
+  "equipment": {
+    "genericProfileId": "aps-c-telephoto-zoom",
+    "cameraName": "Generic APS-C body",
+    "cameraSource": "GENERIC",
+    "lensName": "Generic 55–210 mm f/4.5–6.3 telephoto zoom",
+    "lensSource": "GENERIC",
+    "focalLengthMm": null
+  },
+  "settings": [
+    {
+      "setting": "SHOOTING_MODE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "SHUTTER_PRIORITY",
+      "display": "Shutter priority",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The subject is moving fast, so the shutter speed matters most. You set it, and the camera chooses the aperture.",
+        "expectedResult": "Consistent results while you concentrate on the subject.",
+        "tradeOffs": "The camera's meter can be fooled by very bright or dark scenes.",
+        "adjustment": "Check the exposure on the histogram after the first shot."
+      }
+    },
+    {
+      "setting": "APERTURE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "6.3",
+      "display": "f/6.3",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Wide aperture when shutter speed matters most (Balanced spec §2.3).",
+        "expectedResult": "Good depth of field across the subject and much of the scene.",
+        "tradeOffs": "Less light reaches the sensor, so the shutter speed is slower or ISO higher.",
+        "adjustment": "For more depth, close the aperture; for a blurrier background or more light, open it towards f/6.3."
+      }
+    },
+    {
+      "setting": "SHUTTER_SPEED",
+      "status": "FIXED",
+      "evidence": ["USER_METER_READING", "GENERIC_PROFILE"],
+      "value": "1/500",
+      "display": "1/500 s",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Solved from your meter reading so the exposure matches it, at no slower than 1/2000 s.",
+        "expectedResult": "The moving subject is frozen.",
+        "tradeOffs": "A faster shutter speed would need a wider aperture or a higher ISO.",
+        "adjustment": "If the photograph is blurred, choose a faster shutter speed and raise ISO by the same number of stops."
+      }
+    },
+    {
+      "setting": "ISO",
+      "status": "FIXED",
+      "evidence": ["USER_METER_READING", "GENERIC_PROFILE"],
+      "value": "6400",
+      "display": "ISO 6400",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Raised from base ISO so the shutter speed stays at 1/2000 s or faster.",
+        "expectedResult": "Some noise, in exchange for a sharp photograph.",
+        "tradeOffs": "Each stop of ISO above base adds noise and costs some dynamic range.",
+        "adjustment": "If there's light to spare, lower ISO and use a slower shutter speed, staying at or above 1/2000 s."
+      }
+    },
+    {
+      "setting": "FOCUS_MODE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "CONTINUOUS",
+      "display": "Continuous",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The subject is moving, so the camera keeps adjusting focus while you half-press the shutter.",
+        "expectedResult": "Focus that stays on the subject.",
+        "tradeOffs": "The camera may hunt if the subject is low in contrast.",
+        "adjustment": "Switch to single focus for a still subject."
+      }
+    },
+    {
+      "setting": "FOCUS_AREA",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "SINGLE_POINT",
+      "display": "Single point",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "A single point lets you choose exactly what is sharp.",
+        "expectedResult": "Focus lands where it matters.",
+        "tradeOffs": "Automatic areas can pick the wrong subject in a busy scene.",
+        "adjustment": "Move the point to the part of the scene that must be sharpest."
+      }
+    },
+    {
+      "setting": "METERING",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"],
+      "value": "EVALUATIVE",
+      "display": "Evaluative",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The scene's light is even enough for the camera to meter the whole frame.",
+        "expectedResult": "An exposure suited to the subject.",
+        "tradeOffs": "No metering mode is right for every frame.",
+        "adjustment": "Check the histogram; adjust exposure compensation if needed."
+      }
+    },
+    {
+      "setting": "WHITE_BALANCE",
+      "status": "FIXED",
+      "evidence": ["SCENE_INFERENCE"],
+      "value": "CLOUDY",
+      "display": "Cloudy",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "Cloudy warms the cool light of an overcast sky slightly.",
+        "expectedResult": "Natural-looking colour.",
+        "tradeOffs": "A preset can look wrong if the light changes.",
+        "adjustment": "Shoot RAW to correct white balance afterwards without loss."
+      }
+    },
+    {
+      "setting": "EXPOSURE_COMPENSATION",
+      "status": "FIXED",
+      "evidence": ["USER_METER_READING"],
+      "value": "0",
+      "display": "0 EV (as metered)",
+      "minimum": null,
+      "maximum": null,
+      "explanation": {
+        "reason": "The meter should handle this scene without correction. How much depends on your camera's meter, which a phone image can't predict.",
+        "expectedResult": "Highlights and subject both well exposed.",
+        "tradeOffs": "Adding compensation risks clipping highlights; reducing it adds noise in the shadows.",
+        "adjustment": "Start with none; adjust only if the histogram shows clipping."
+      }
+    }
+  ],
+  "shutterFloor": {
+    "value": "1/2000",
+    "display": "1/2000 s",
+    "cause": "SUBJECT_MOTION",
+    "handheldOnly": false,
+    "tripodLimit": null,
+    "explanation": "The subject is moving (fast), so slower than 1/2000 s risks motion blur. Stabilisation doesn't help with subject movement."
+  },
+  "meteredExposure": {
+    "aperture": "6.3",
+    "shutter": "1/60",
+    "iso": "800",
+    "ev100": 8.33
+  },
+  "warnings": [
+    {
+      "code": "MOTION_BLUR_LIKELY",
+      "message": "Even at the widest aperture and the highest ISO, the shutter speed (1/500 s) is slower than the 1/2000 s the subject needs. Expect motion blur, or add light."
+    }
+  ],
+  "assumptions": [
+    {
+      "code": "FOCAL_LENGTH_ASSUMED",
+      "message": "No focal length was given, so 210 mm (the lens's longest) is assumed: the hardest case for hand-holding and, on a variable-aperture zoom, the narrowest maximum aperture. Tell SceneSense the focal length you'll use for a closer recommendation."
+    },
+    {
+      "code": "STABILISATION_UNKNOWN",
+      "message": "It isn't known whether this camera or lens is stabilised, so no stabilisation is assumed."
+    },
+    {
+      "code": "GENERIC_EQUIPMENT",
+      "message": "These settings use a generic equipment profile. Check the limits against your own camera and lens."
+    }
+  ],
+  "equipmentAdvice": [
+    {
+      "code": "RAW",
+      "message": "Shoot RAW for the most detail and latitude in editing."
+    }
+  ],
+  "alternatives": [
+    {
+      "code": "RANKED_EQUIVALENT",
+      "title": "Equivalent exposure",
+      "settings": "f/9 · 1/8 s · ISO 200",
+      "tradeOff": "More depth of field, less noise, slower than the 1/2000 s the subject needs.",
+      "score": 0.43
+    },
+    {
+      "code": "RANKED_EQUIVALENT",
+      "title": "Equivalent exposure",
+      "settings": "f/13 · 1/4 s · ISO 200",
+      "tradeOff": "More depth of field, less noise, some softening from diffraction, slower than the 1/2000 s the subject needs.",
+      "score": 0.31
+    },
+    {
+      "code": "RANKED_EQUIVALENT",
+      "title": "Equivalent exposure",
+      "settings": "f/18 · 0.5 s · ISO 200",
+      "tradeOff": "More depth of field, less noise, some softening from diffraction, slower than the 1/2000 s the subject needs.",
+      "score": 0.31
+    }
+  ]
+}

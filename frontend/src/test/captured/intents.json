@@ -1,0 +1,14 @@
+[
+  {
+    "id": "BALANCED",
+    "name": "Balanced",
+    "description": "A well-rounded photograph with good sharpness, exposure, detail and natural colour.",
+    "isDefault": true
+  },
+  {
+    "id": "MAXIMUM_SHARPNESS",
+    "name": "Maximum sharpness",
+    "description": "The most detail the camera and lens can resolve: the lens at its sharpest aperture, base ISO and no blur from camera shake.",
+    "isDefault": false
+  }
+]
