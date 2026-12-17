@@ -40,6 +40,7 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `PhotographyDataLoaderTest` | Balanced is the default with the spec's weights; Maximum sharpness is stricter; the seven unconfigured intents are refused; heuristics cover every motion level and scene; unknown fields, bad weights, missing files, no default and duplicates are rejected |
 | `PhotographyEngineTest` | The TDD §6.3 example; shutter speed never invented without a meter reading; shutter floor; compensation as a direction; explanations match the chosen value; Maximum sharpness against Balanced (sweet spot, diffraction cap, base ISO, stricter floor, tripod, still respects motion); Balanced adapting to landscape, portrait and bird in flight; uncertain movement; variable-aperture zooms; stabilisation; subject limits on a tripod (still person, star trails); unusable frames; determinism. Mock equipment only |
 | `MeterLoopTest` | Worked meter readings (sunny, dim, too bright, birds in good, dull and very dull light, a still person indoors, the night sky); tripod at base ISO when only shake limits; ranked alternatives a stop apart, never past the diffraction cap for Maximum sharpness; an invariant sweep of 1,656 combinations: values within equipment limits, metered exposure kept exactly, any shutter speed below the floor or the subject's own limit warned about |
+| `TrustedProxyFilterTest` | Client IP from the proxy header: first address, IPv4 and IPv6 literals; host names and malformed values ignored; the secret must be 32+ characters and is never shown |
 | `SceneFactsAdapterTest` | Uncertain movement planned one level faster; unknown movement planned as slow; a repeated challenge tolerated |
 
 ### Integration tests (full application + MongoDB, MockMvc)
@@ -53,6 +54,7 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `HealthIT` | Liveness and readiness UP; details hidden; build info; non-public actuator endpoints need authentication; required indexes exist |
 | `ReadinessWithoutDatabaseIT` | MongoDB unreachable → readiness 503, liveness 200 |
 | `SceneAnalysisIT` | Provider mocked: 201 with `Location`; stored analysis and usage record; provider internals not returned; owner-only reads; authentication; invalid uploads never reach the provider; every provider failure → its documented code and a usage record |
+| `TrustedProxyIT` | With `PROXY_SHARED_SECRET` set: `/api` refused without or with a wrong secret (403); health open; per-IP rate limits keyed by the forwarded client address, so visitors behind one proxy are independent |
 | `SceneAnalysisRateLimitIT` | Per-user hourly allowance; users are independent |
 | `SceneAnalysisNotConfiguredIT` | No API key → 503 `ANALYSIS_UNAVAILABLE`, no usage record |
 | `SceneAnalysisUploadLimitIT` | Real Tomcat on a random port: an upload over the multipart limit → 413 problem detail |

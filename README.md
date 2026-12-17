@@ -2,7 +2,12 @@
 
 An AI-powered photography assistant. The phone camera observes a scene; SceneSense recommends settings for the user's separate DSLR or mirrorless camera and explains why.
 
-**Status:** Phases 1 and 2 are complete. Phase 1 covers accounts, sessions, error handling, health checks and the app shell; Phase 2 adds the Scene Analyzer's live camera and still-frame capture. Scene analysis and recommendations arrive in Phases 3–5 ([roadmap](docs/IMPLEMENTATION-ROADMAP.md)).
+**Status:**
+- **Done:** Phases 1–3. That's accounts, sessions, error handling and health checks; the Scene Analyzer's live camera and still-frame capture; and AI scene analysis.
+- **Phase 5 step 1** (the deterministic settings engine) is built but not yet exposed in the app.
+- **Deployment:** a free setup on Vercel, Render and MongoDB Atlas is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+See the [roadmap](docs/IMPLEMENTATION-ROADMAP.md).
 
 ## Stack
 
@@ -11,7 +16,9 @@ An AI-powered photography assistant. The phone camera observes a scene; SceneSen
 | Frontend | Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · TanStack Query · React Hook Form · Zod |
 | Backend | Java 21 · Spring Boot 4.1 · Spring Security (OAuth2 Resource Server, ES256 JWT) · Spring Data MongoDB |
 | Data | MongoDB (Atlas; `mongodb-atlas-local` for development) |
-| Later phases | OpenAI Responses API (vision, structured outputs), RAG on Atlas Vector Search, AWS |
+| AI | OpenAI Responses API (vision, Structured Outputs) |
+| Hosting | Vercel, Render and MongoDB Atlas free plans ([ADR-0008](docs/adr/0008-free-tier-hosting.md)); AWS later |
+| Later phases | RAG on Atlas Vector Search |
 
 ## Run it locally
 

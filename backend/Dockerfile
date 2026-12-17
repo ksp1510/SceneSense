@@ -14,4 +14,7 @@ WORKDIR /app
 COPY --from=build /src/app.jar app.jar
 USER app
 EXPOSE 8080
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
+# JVM flags live in JAVA_TOOL_OPTIONS so a platform can replace them without a new image; the
+# free Render instance (512 MB) sets smaller ones in render.yaml.
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

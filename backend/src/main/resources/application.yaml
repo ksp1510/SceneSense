@@ -54,6 +54,11 @@ scenesense:
     max-json-body-size: 64KB
     cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:}
     hsts-enabled: false
+    # A reverse proxy on another host (Vercel → Render, ADR-0008). Empty secret: disabled.
+    trusted-proxy:
+      secret: ${PROXY_SHARED_SECRET:}
+      secret-header: x-scenesense-proxy-secret
+      client-ip-header: ${PROXY_CLIENT_IP_HEADER:x-real-ip}
   analysis:
     max-image-size: 2MB
     max-long-edge: 2048

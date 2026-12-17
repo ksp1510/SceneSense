@@ -1,0 +1,59 @@
+# Render Blueprint for the SceneSense API on Render's free plan (ADR-0008).
+# Setup steps and every variable: docs/DEPLOYMENT.md.
+#
+# Values marked `sync: false` are secrets: Render asks for them when the Blueprint is first
+# applied, and they are never stored in this file.
+services:
+  - type: web
+    name: scenesense-api
+    runtime: docker
+    plan: free
+    # Render can't change a region after the service is created. Singapore is Render's nearest
+    # region to India; keep the Atlas cluster in the same area (docs/DEPLOYMENT.md §1).
+    region: singapore
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    # Liveness only: a bad MONGODB_URI already stops startup (index creation), so a deploy can't
+    # go live without the database, and a brief Atlas blip doesn't restart the service.
+    healthCheckPath: /actuator/health/liveness
+    # Deploy only after GitHub CI passes on the commit.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - backend/**
+        - render.yaml
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      # Render's docs don't say whether it sets PORT; the API reads it (default 8080).
+      - key: PORT
+        value: "8080"
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: scenesense
+      # ES256 key pair from `make jwt-keys`, each pasted as one line with \n for line breaks.
+      - key: JWT_PRIVATE_KEY
+        sync: false
+      - key: JWT_PUBLIC_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      # Vercel gives a proxied request 120 s to start answering. 3 attempts × 30 s plus at most
+      # 2 × 10 s of back-off is about 110 s. A typical analysis takes 10–20 s.
+      - key: OPENAI_TIMEOUT
+        value: 30s
+      - key: OPENAI_MAX_RETRIES
+        value: "2"
+      # Shared with Vercel (ORIGIN_SECRET there): only requests forwarded by Vercel reach /api.
+      # Render generates it; copy the value into the Vercel project.
+      - key: PROXY_SHARED_SECRET
+        generateValue: true
+      # Fits the free instance's 512 MB: measured about 225 MB after startup and under 300 MB
+      # under load. Explicit sizes rather than percentages, in case the JVM can't see the limit.
+      - key: JAVA_TOOL_OPTIONS
+        value: >-
+          -Xmx256m -XX:+UseSerialGC -XX:MaxMetaspaceSize=150m -XX:ReservedCodeCacheSize=48m
+          -XX:TieredStopAtLevel=1 -Xss512k
