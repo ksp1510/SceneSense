@@ -42,6 +42,9 @@ Amber was chosen because it reads as an "active / in focus" signal in camera int
   - Camera controls are 48 px round buttons on `black/60`. A toggled control shows `aria-pressed` and turns amber.
   - The preview is never cropped: what you see, including the grid, is what is captured.
 
+- **Captured frame:** the frame, its size, then the optional description and Analyze scene (the screen's primary action), a line saying where the frame goes, and Retake / Discard. While analysing, the form is replaced by a status with Cancel; after a failure, by the error with Try again where it can help.
+- **Scene analysis results:** heading (focused on arrival), an unusable-frame warning if any, then a thumbnail with the scene category. Facts sit in cards with readouts (label above, Geist Mono value) and a confidence badge: amber "Confident", grey "Likely", red "Uncertain". Then challenges as amber chips, and four lists: composition, what the AI saw, what it assumed, what it couldn't tell. Camera settings show as a `PhasePlaceholder` until Phase 5.
+
 ## Components
 
 - **Primitives:** shadcn/ui (`base-nova` style, Base UI primitives) in `components/ui`. Add more with `npx shadcn add <name>`. Do not edit generated primitives for one-off styling; wrap them instead.

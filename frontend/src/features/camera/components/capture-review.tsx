@@ -1,24 +1,27 @@
 "use client";
 
-import { Construction, RotateCcw, Trash2 } from "lucide-react";
+import { RotateCcw, Trash2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { formatBytes, type CapturedFrame } from "../capture";
 
 /**
- * The captured frame, held only in this page's memory. Scene analysis (Phase 3) will start from
- * here; until then the screen says so instead of offering an action that does nothing.
+ * The captured frame, held only in this page's memory, with whatever comes next (the analysis
+ * form, its progress or an error) passed in as children. Retake and Discard are always available.
  */
 export function CaptureReview({
   frame,
   imageUrl,
   onRetake,
   onDiscard,
+  children,
 }: {
   frame: CapturedFrame;
   /** A blob URL for frame.blob, owned (and revoked) by the caller. */
   imageUrl: string;
   onRetake: () => void;
   onDiscard: () => void;
+  children?: ReactNode;
 }) {
   return (
     <section aria-labelledby="capture-title" className="grid gap-4">
@@ -32,25 +35,22 @@ export function CaptureReview({
         alt="The frame you captured"
         width={frame.width}
         height={frame.height}
-        className="max-h-[60dvh] w-full rounded-xl bg-black object-contain"
+        className="max-h-[50dvh] w-full rounded-xl bg-black object-contain"
       />
       <p className="font-mono text-xs text-muted-foreground" data-testid="capture-details">
         {frame.width} × {frame.height} · {formatBytes(frame.blob.size)} · JPEG
       </p>
 
-      <div className="grid gap-2 rounded-xl border border-dashed border-border bg-card p-4">
-        <p className="flex items-center gap-2 text-sm font-medium text-primary">
-          <Construction className="size-4" aria-hidden />
-          Scene analysis · Phase 3
-        </p>
-        <p className="text-sm text-muted-foreground">
-          Analysing this frame arrives in Phase 3. The frame stays on this device and is discarded
-          when you retake, discard or leave this screen.
-        </p>
-      </div>
+      {children}
+
+      <p className="text-xs text-muted-foreground">
+        To analyse it, the frame is sent to SceneSense and its AI provider. Neither stores it, and
+        it leaves this device only when you tap Analyze. Retake, Discard or leaving this screen
+        drops it.
+      </p>
 
       <div className="flex gap-3">
-        <Button className="h-11 flex-1" onClick={onRetake}>
+        <Button variant="outline" className="h-11 flex-1" onClick={onRetake}>
           <RotateCcw aria-hidden />
           Retake
         </Button>

@@ -12,7 +12,9 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.core.io.ClassPathResource;
@@ -21,6 +23,7 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
 /**
@@ -114,8 +117,10 @@ public class OpenAiSceneAnalysisProvider implements SceneAnalysisProvider {
 
   private SceneFacts parse(String text, Call call) {
     SceneFacts facts;
+    List<String> overLength = new ArrayList<>();
     try {
-      facts = factsMapper.readValue(text, SceneFacts.class);
+      JsonNode tree = normalise(factsMapper.readTree(text), "$", overLength);
+      facts = factsMapper.treeToValue(tree, SceneFacts.class);
     } catch (JacksonException e) {
       throw new SceneAnalysisException(
           Failure.INVALID_OUTPUT,
@@ -133,10 +138,47 @@ public class OpenAiSceneAnalysisProvider implements SceneAnalysisProvider {
               .map(v -> v.getPropertyPath() + " " + v.getMessage())
               .sorted()
               .collect(Collectors.joining("; "));
+      // Lengths only, never the text: enough to tell padding from genuinely long output.
+      String lengths =
+          overLength.isEmpty()
+              ? ""
+              : " (raw → normalised lengths: " + String.join(", ", overLength) + ")";
       throw new SceneAnalysisException(
-          Failure.INVALID_OUTPUT, "Invalid facts in " + call.responseId() + ": " + detail, call);
+          Failure.INVALID_OUTPUT,
+          "Invalid facts in " + call.responseId() + ": " + detail + lengths,
+          call);
     }
     return facts;
+  }
+
+  /**
+   * Trims every string and collapses runs of whitespace to one space, before validation. Models
+   * sometimes pad the last item of a list with whitespace, occasionally past the length limit,
+   * which would otherwise fail an otherwise good answer. Content is never shortened: text that is
+   * still too long after this is rejected as before.
+   */
+  private static JsonNode normalise(JsonNode node, String path, List<String> overLength) {
+    if (node instanceof ObjectNode object) {
+      for (String name : List.copyOf(object.propertyNames())) {
+        object.set(name, normalise(object.get(name), path + "." + name, overLength));
+      }
+      return object;
+    }
+    if (node instanceof ArrayNode array) {
+      for (int i = 0; i < array.size(); i++) {
+        array.set(i, normalise(array.get(i), path + "[" + i + "]", overLength));
+      }
+      return array;
+    }
+    if (node.isString()) {
+      String raw = node.asString();
+      String clean = raw.strip().replaceAll("\\s+", " ");
+      if (raw.length() > SceneFacts.MAX_TEXT) {
+        overLength.add(path + " " + raw.length() + " → " + clean.length());
+      }
+      return clean.equals(raw) ? node : JsonNodeFactory.instance.stringNode(clean);
+    }
+    return node;
   }
 
   ObjectNode request(SceneImage image, String additionalContext) {

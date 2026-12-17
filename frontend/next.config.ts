@@ -19,6 +19,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  experimental: {
+    // The local /api rewrite gives up after 30 s by default. A scene analysis is usually done in
+    // 10–20 s, but the API allows up to 3 OpenAI attempts of 60 s each (docs/AI-PROMPTS.md).
+    // In AWS this rewrite is off; CloudFront and the load balancer timeouts need the same
+    // headroom (Phase 1b).
+    proxyTimeout: 200_000,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

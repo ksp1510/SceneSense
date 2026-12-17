@@ -222,6 +222,41 @@ class OpenAiSceneAnalysisProviderTest {
   }
 
   @Test
+  void whitespacePaddingIsTrimmedRatherThanFailingTheAnswer() {
+    ObjectNode facts = (ObjectNode) mapper.readTree(validFacts());
+    // Seen from the real model: the last list item padded with whitespace, past the limit.
+    facts
+        .putArray("observations")
+        .add("Bright sky above trees")
+        .add("Calm   water\nbelow the peaks." + " ".repeat(300) + "\n\n\t" + " ".repeat(200));
+    ((ObjectNode) facts.get("primarySubject")).put("description", "  Snow-capped peaks  ");
+    respond(body("completed", text(facts.toString())));
+
+    var result = provider().analyse(IMAGE, null);
+
+    assertThat(result.facts().observations())
+        .containsExactly("Bright sky above trees", "Calm water below the peaks.");
+    assertThat(result.facts().primarySubject().description()).isEqualTo("Snow-capped peaks");
+    assertThat(result.facts().movement().description()).isEqualTo("Ripples on the lake");
+  }
+
+  @Test
+  void textStillTooLongAfterTrimmingIsInvalidAndItsLengthsAreReported() {
+    ObjectNode facts = (ObjectNode) mapper.readTree(validFacts());
+    facts.putArray("observations").add("word ".repeat(100) + "   ");
+    respond(body("completed", text(facts.toString())));
+
+    assertThatThrownBy(() -> provider().analyse(IMAGE, null))
+        .isInstanceOfSatisfying(
+            SceneAnalysisException.class,
+            e -> {
+              assertThat(e.failure()).isEqualTo(Failure.INVALID_OUTPUT);
+              assertThat(e.getMessage()).contains("$.observations[0] 503 → 499");
+              assertThat(e.getMessage()).doesNotContain("word word");
+            });
+  }
+
+  @Test
   void tooManyListItemsAreInvalid() {
     ObjectNode facts = (ObjectNode) mapper.readTree(validFacts());
     ArrayNode challenges = facts.putArray("challenges");

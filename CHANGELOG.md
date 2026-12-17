@@ -25,10 +25,25 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
   - end-to-end API tests, including ownership, rate limiting, unconfigured analysis, and Tomcat's upload limit.
 - **Docs:** API specification, database schema, AI prompts, architecture, roadmap.
 
-### Not done yet in Phase 3
+### Added: Phase 3 (AI scene analysis, web app)
 
-- No call has been made to the real OpenAI API: there is no key in this environment, and tests use a local stub server or a mocked provider.
-- Frontend: the Analyze screen doesn't upload yet, and there is no results view.
+- **Analyze:** the captured-frame screen gains an optional scene description (500 characters, counted as the server counts them) and an Analyze scene button. Nothing is uploaded until it's tapped, and the screen says where the frame goes and that it isn't stored.
+- **Progress:** an "Analysing the scene…" status with Cancel. Cancel, Retake, Discard and leaving the screen all abort the upload.
+- **Results:** scene, primary subject, lighting, movement, challenges and composition, laid out as readouts.
+  - Each rated fact shows its confidence; low confidence reads "Uncertain".
+  - What the AI saw, assumed and couldn't tell are listed separately.
+  - Brightness is labelled as an estimate from the phone's frame, not a measurement.
+  - An unusable frame gets a warning first.
+  - Camera settings show as not available until Phase 5.
+- **Errors:** each `ANALYSIS_*` code and the rate limit get their own message and actions. Refused frames offer only Retake; others offer Try again with the same frame and description, and say how long to wait when the server does.
+- **API client:** multipart uploads; abort detection that works across realms (a cancelled request was reported as "no connection" outside the browser).
+- **Local proxy:** the `/api` rewrite timeout raised from Next.js's 30 s default to 200 s, so slow analyses reach the browser as API responses.
+- **Tests:** 38 new Vitest tests (schema drift against the backend's JSON Schema, error mapping, multipart upload, results view, the full analyse flow including aborts) and 2 Playwright tests (real canvas JPEG uploaded as multipart; error and retry).
+- **Verified** against the real OpenAI API through the Next.js proxy.
+
+### Fixed
+
+- **A padded list item could fail a whole analysis.** In 1 of 3 real calls, the model returned an observation over the 400-character limit, and the analysis failed with `ANALYSIS_FAILED`. The successful answers ended their last observation with stray whitespace, so padding is the likely cause. The provider now trims every text value and collapses whitespace runs before validating; content is never shortened, and text still too long fails as before, now with its raw and normalised lengths in the log (never the text). After the fix, 5 of 5 real calls succeeded. Those calls can't show whether trimming was needed, so the cause remains likely rather than proven.
 
 ### Added: Phase 2 (camera integration)
 
