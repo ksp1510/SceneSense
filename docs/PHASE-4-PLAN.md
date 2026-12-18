@@ -170,7 +170,7 @@ Model *names* only; no specification is entered until it has been fetched from t
 | Nikon | Z50 II, Z6III, D7500 (DSLR) | kit lenses |
 | Fujifilm | X-S20, X-T5; X100VI (compact) | kit lenses; built-in lens |
 | Panasonic | LUMIX G9II, LUMIX S5II; FZ1000 II (bridge) | kit lenses |
-| OM System | OM-5, OM-1 Mark II | kit lenses |
+| OM System | OM-5 Mark II (replaced the OM-5, 2026-12-18), OM-1 Mark II | kit lenses |
 | Ricoh | GR III, GR IIIx (compacts); PENTAX K-3 Mark III (DSLR) | built-in lenses; DSLR kit lens |
 
 **How each entry is made:**
@@ -246,7 +246,7 @@ The frontend's response schemas accept the new evidence and source values. No sc
 
 **Panasonic (2026-12-18), all `UNVERIFIED`:** from Panasonic North America's spec sheets (help.na.panasonic.com) and, for the FZ1000 II's ISO, modes and focus (missing from the US sheet), Panasonic Japan's spec page. Entries: the Micro Four Thirds and L mounts; LUMIX G9II, S5II, FZ1000 II (with its built-in lens); LEICA DG 12-60mm F2.8-4.0 and LUMIX S 20-60mm F3.5-5.6. Points to check include: the S5II sheet mentions APS-C lenses but gives no crop factor, so no automatic crop is recorded; the S 20-60mm sheet doesn't state full-frame coverage.
 
-**OM System (2026-12-18), all `UNVERIFIED`:** the OM-1 Mark II from OM SYSTEM's spec-sheet PDF (text extracted locally) and its online manual, and the M.Zuiko Digital ED 12-40mm F2.8 PRO II from OM SYSTEM's US product page. **The OM-5 waits:** its product pages redirect to OM SYSTEM's US shop, which no longer lists it (the OM-5 Mark II has replaced it), its spec PDF is refused (HTTP 403) and its manual exceeds the fetch size limit. The owner may choose to replace it with the OM-5 Mark II in §7.
+**OM System (2026-12-18), all `UNVERIFIED`:** the OM-1 Mark II from OM SYSTEM's spec-sheet PDF (text extracted locally) and its online manual, and the M.Zuiko Digital ED 12-40mm F2.8 PRO II from OM SYSTEM's US product page. **The OM-5 was replaced by the OM-5 Mark II** at the owner's request (2026-12-18): the OM-5's pages redirect to a US shop that no longer lists it and its spec PDF was refused. The OM-5 Mark II is drafted from its online instruction manual; its stabilisation rating is not stated there, and no animal detection is described.
 
 **Ricoh (2026-12-18), all `UNVERIFIED`:** from Ricoh Imaging's global spec pages. Entries: the PENTAX K mount; GR III and GR IIIx (with their built-in lenses), PENTAX K-3 Mark III; HD PENTAX-DA★16-50mmF2.8ED PLM AW. Points to check include: the GR III's fastest shutter depends on aperture (1/2500 recorded); single-shot AF isn't named as a GR mode, so only continuous and manual are recorded; the K-3 Mark III states one ISO range (100 to 1,600,000) without a native/extended split, so its native maximum is left empty.
 
