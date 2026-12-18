@@ -258,3 +258,51 @@ The frontend's response schemas accept the new evidence and source values. No sc
 
 **How to verify an entry:** open each cited source, check every value in the groups that cite it, and resolve the points in `verification.notes`. Then set `status` to `VERIFIED` with `verifiedBy` and `verifiedOn`, and clear or update the notes. The tests check that only verified entries are offered in production, that no source is test data, and that every unverified entry says what to check.
 
+
+## 14. Step 3 plan: saved equipment (proposed)
+
+Step 3 delivers §6: kits saved to the account, recommendations by saved kit or catalogue id, and the screens that use them. It is split into two pull requests: **3a**, the backend, then **3b**, the screens.
+
+### 14.1 Decisions
+
+| # | Decision | Proposal |
+|---|---|---|
+| S1 | What a kit holds | One camera and one or more lenses, as in §6.1. Each is a catalogue reference or user-entered values. User-entered values take the same fields and validation as `POST /recommendations` today (`CameraInput`, `LensInput`). A camera with a built-in lens is saved with that lens only. |
+| S2 | Limits | At most 10 kits per user and 10 lenses per kit. Nickname 1–40 characters, unique per user. Saving or changing kits shares the existing per-user rate limiter. |
+| S3 | Compatibility at save | A catalogue lens must fit a catalogue body: same mount, and a coverage the mount accepts (§4.1, crop mode per §4.2). User-entered parts aren't checked against each other beyond today's rules, since there's no mount to compare. |
+| S4 | Unverified entries | A kit can refer to a catalogue entry only when the server shows that entry, so `UNVERIFIED` entries only where `showUnverified` is on (dev and preview). If a kit refers to an entry the server doesn't show, the kit still loads, but that part reads "not available" and can't be used for recommendations. Entries are retired, never deleted, so a verified entry always resolves. |
+| S5 | Empty production catalogue | Production has no verified entries until the owner verifies them, so every catalogue screen offers the existing alternatives: "Not listed? Enter your own camera and lens" and the generic profiles. Neither screen is hidden or presented as finished when the list is empty. |
+| S6 | Default kit | At most one per user, enforced in the service. The first kit saved becomes the default. Deleting the default leaves none; the user picks another. |
+| S7 | Recommendations | `equipment` gains two options: `{ "savedEquipmentId", "lensId" }` and `{ "cameraId", "lensId" }`. `lensId` names a catalogue lens or, for a saved kit, the kit's lens index. A saved kit is loaded with ownership in the lookup, so another user's kit is "not found". The response's equipment block gains `savedEquipmentId`, `cameraId`, `lensId` and each part's verification status. |
+| S8 | Which kit the results screen uses | The browser remembers the last choice: generic, custom, or saved kit and lens. With no choice, the account's default kit is used, then the generic profile. |
+| S9 | Moving browser gear (§6.3) | After sign-in, if this browser holds custom gear from Phase 5 and the account has no kits, the app offers to save it as a kit named "My camera". Saved → the browser copy is removed. Declined → the browser copy keeps working, and the offer isn't repeated in this browser. A generic choice holds nothing to move. |
+| S10 | Deleting a kit | Permanent, after a confirmation that names the kit. A kit holds no images or personal data beyond the gear. |
+
+### 14.2 Step 3a: backend
+
+- **`user_equipment` collection** (§6.1), indexed on `userId`. It stores catalogue ids and user-entered values, never copied catalogue values, so corrections reach saved kits. `catalogueVersionAtSave` is kept for support.
+- **`/equipment` API** (§6.2): list, create, read, replace, delete and set default. Repository lookups include `userId`, as `SceneAnalysisRepository` does.
+- **Recommendations by id** (S7): resolving a saved kit or catalogue pair goes through the step 1 catalogue mapper. A catalogue body's evidence and notices (`UNVERIFIED_EQUIPMENT`, `EQUIPMENT_VALUES_FILLED`, `CROP_MODE`, `ELECTRONIC_SHUTTER_ONLY`) come through unchanged.
+- **Tests:**
+  - unit tests for kit validation, compatibility and the default rule;
+  - integration tests for every endpoint, another user's kit giving 404, the limits, unverified entries with the flag on and off, and recommendations by saved kit and by catalogue pair.
+- **Docs:** DATABASE-SCHEMA (`user_equipment`), API-SPECIFICATION, ARCHITECTURE, TESTING-STRATEGY, CHANGELOG.
+
+### 14.3 Step 3b: screens
+
+- **Onboarding** (manufacturer → body → lenses → nickname): offered after registration and from Home while the account has no kits; skippable. The body list filters by type and searches by name. The lens list shows only lenses that fit the body, and a built-in lens is chosen for the user. Each entry shows its verification badge with a link to its source.
+- **Profile → My equipment:** replaces the "arrives in Phase 4" placeholder and the browser-only equipment settings. It lists kits, marks the default, and lets the user add, edit and delete them; adding uses the same flow as onboarding. Entering one's own camera and lens stays available, saved as a kit.
+- **Picker on the results screen:** choose a kit and lens, a generic profile, or one's own gear; the recommendation reruns. The equipment summary shows each part's verification status.
+- **Browser-to-account move** (S9).
+- **Business logic** (kit choice, compatibility, request building) stays in `features/equipment`, outside components.
+- **Tests:**
+  - component tests for onboarding, My equipment, the picker and the move offer, including an empty catalogue and API errors;
+  - a Playwright run from onboarding to a recommendation with a catalogue body (the preview's `showUnverified`, with entries labelled unverified).
+- **Docs:** UI-DESIGN-GUIDE (the new screens), README, roadmap, CHANGELOG.
+
+### 14.4 Not in step 3
+
+- Verifying entries (step 2, the owner).
+- Manufacturer mode names (step 4).
+- Editing preferences: the Profile placeholder mentions them, but no plan covers them yet. The placeholder text will say so instead of promising Phase 4.
+- Choosing a focal length per lens in a kit: the existing focal-length control stays as it is.
