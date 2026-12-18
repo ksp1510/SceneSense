@@ -386,10 +386,120 @@ Step 4 delivered §15. These details differ from the plan:
 
 Notes for verification:
 
-- **Canon:** focus mode names are given for the EOS R50 only. EOS DSLRs such as the 90D call continuous focus "AI Servo AF", but no source read here confirms it, so the 90D shows the neutral term.
+- **Canon:** focus mode names are given for the EOS R50 only. EOS DSLRs such as the 90D call continuous focus "AI Servo AF", but no source read here confirms it, so the 90D shows the neutral term. Its spec-sheet PDF could confirm it if downloaded and read locally, as in step 2.
 - **Ricoh:** GR and PENTAX bodies name shooting and focus modes differently ("Program AE" against "Program", "Continuous AF" against "AF.C"), so those are given per body; metering names are the same on both pages.
 - **Applied across bodies:** each manufacturer's usual names were read from one body's page and apply to its other catalogue bodies. Each record's `notes` says which; verification should confirm them per body, adding body names where a manual differs.
 - Every name is `UNVERIFIED`, so production shows none until verified.
 
 Tests: `ManufacturerNamesTest` (11), name assertions in `EquipmentIT` and `RecommendationIT`, a results-screen component test, the refreshed captured response in the contract test, and the Playwright onboarding test now checks "On your camera: Av".
 
+### 16.1 Checklist for the names
+
+For each manufacturer: open each cited page, check each name where shown, check the record's `notes`, then set `verification` to `VERIFIED` with `verifiedBy` and `verifiedOn`. **Verifying a record verifies its names for all of that maker's catalogue bodies**, though most were read from one body's page: once Canon's record is verified, an EOS 90D card shows “Av” from the EOS R50 guide as verified. Confirm the names apply to each body, or add a body name where its manual differs.
+
+**CANON**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | the guide's contents list |
+| Shooting mode | APERTURE_PRIORITY → “Av” | the guide's contents list |
+| Shooting mode | SHUTTER_PRIORITY → “Tv” | the guide's contents list |
+| Shooting mode | MANUAL → “M” | the guide's contents list |
+| Metering | EVALUATIVE → “Evaluative metering” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Metering | SPOT → “Spot metering” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted average” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Focus mode (canon-eos-r50) | SINGLE → “One-Shot AF” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Focus mode (canon-eos-r50) | CONTINUOUS → “Servo AF” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+
+**NIKON**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Shooting mode | MANUAL → “M” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Focus mode | SINGLE → “AF-S” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Focus mode | CONTINUOUS → “AF-C” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | EVALUATIVE → “Matrix metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | SPOT → “Spot metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight-weighted metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+
+**SONY**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | MANUAL → “M” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Focus mode | SINGLE → “AF-S” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Focus mode | CONTINUOUS → “AF-C” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | EVALUATIVE → “Multi-segment” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | SPOT → “Spot” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+
+**FUJIFILM**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Shooting mode | MANUAL → “M” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Focus mode | SINGLE → “Single AF” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Focus mode | CONTINUOUS → “Continuous AF” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Metering | EVALUATIVE → “Multi” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Metering | SPOT → “Spot” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Metering | CENTRE_WEIGHTED → “Center Weighted” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+
+**PANASONIC**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | MANUAL → “M” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Focus mode | SINGLE → “AFS” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Focus mode | CONTINUOUS → “AFC” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | EVALUATIVE → “Multiple” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center Weighted” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | SPOT → “Spot” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight Weighted” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+
+**OM_SYSTEM**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | the page's list of shooting modes |
+| Shooting mode | APERTURE_PRIORITY → “A” | the page's list of shooting modes |
+| Shooting mode | SHUTTER_PRIORITY → “S” | the page's list of shooting modes |
+| Shooting mode | MANUAL → “M” | the page's list of shooting modes |
+| Focus mode | SINGLE → “S-AF” | the S-AF and C-AF headings |
+| Focus mode | CONTINUOUS → “C-AF” | the S-AF and C-AF headings |
+| Metering | EVALUATIVE → “Digital ESP metering” | “Exposure control → Metering system” row |
+| Metering | CENTRE_WEIGHTED → “Center weighted averaging metering” | “Exposure control → Metering system” row |
+| Metering | SPOT → “Spot metering” | “Exposure control → Metering system” row |
+
+**RICOH**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Metering | EVALUATIVE → “Multi-segment” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Metering | SPOT → “Spot” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight-weighted” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | PROGRAM → “Program AE” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | APERTURE_PRIORITY → “Aperture Priority AE” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | SHUTTER_PRIORITY → “Shutter Priority AE” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | MANUAL → “Manual Exposure” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Focus mode (ricoh-gr-iii, ricoh-gr-iiix) | CONTINUOUS → “Continuous AF” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (pentax-k-3-mark-iii) | PROGRAM → “Program” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Shooting mode (pentax-k-3-mark-iii) | APERTURE_PRIORITY → “Aperture Priority” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Shooting mode (pentax-k-3-mark-iii) | SHUTTER_PRIORITY → “Shutter Priority” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Shooting mode (pentax-k-3-mark-iii) | MANUAL → “Manual” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Focus mode (pentax-k-3-mark-iii) | SINGLE → “AF.S” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Focus mode (pentax-k-3-mark-iii) | CONTINUOUS → “AF.C” | “Exposure Mode”, “AF mode” and “Metering” rows |
