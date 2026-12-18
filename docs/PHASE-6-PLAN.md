@@ -1,0 +1,175 @@
+# SceneSense: Phase 6 plan (knowledge base and Learning Centre)
+
+**Status:** proposed on 2026-12-18; awaiting the owner's approval of K1–K10.
+**Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3.B (photography knowledge engine), §6 (Learn, screen 11), §8 (knowledge base), §10 (interfaces for knowledge providers); [PRD](PRD.md) §3.E (Learning Centre), FR-07, §6.3; [TDD](TDD.md) §5 step 5, §8, §10 (knowledge endpoints); [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md); [ADR-0004](adr/0004-atlas-local-for-development.md).
+
+## 1. Goal and scope
+
+SceneSense has two of its three intelligence layers: scene analysis (Phase 3) and the deterministic settings engine (Phase 5). Each setting already carries a templated explanation from the engine's versioned data. The third layer, the photography knowledge engine, doesn't exist yet. The Learn tab is a placeholder, and no explanation cites a source.
+
+Phase 6 builds that third layer. It gives SceneSense **a reviewed, versioned body of photography knowledge with sources**, and **retrieval that finds the right passages for a question, a setting or a scene**. Users meet it in three places:
+
+- the **Learning Centre**;
+- **"Learn more" links** under each recommended setting;
+- **related reading** for the scene on the results screen.
+
+**The knowledge engine never sets or changes a camera setting.** It explains; the engine calculates (PROJECT-INSTRUCTIONS §3, "keep these systems independent").
+
+**In scope**
+
+- A source registry with licence and permission status for each source. Nothing is ingested without permission (TDD §8.5).
+- SceneSense guides for the PRD §3.E topics, written for SceneSense and reviewed by the owner.
+- Ingestion:
+  - parse the guides;
+  - chunk them by section;
+  - tag each chunk with topic, setting, intent, scene and challenge;
+  - embed the chunks with OpenAI;
+  - store them with a content hash, so unchanged chunks are never embedded again.
+- Retrieval behind a `KnowledgeRetriever` interface:
+  - semantic similarity plus keyword search, fused into one ranking;
+  - filters by topic, manufacturer and model;
+  - official documentation ranked first for model-specific questions.
+- Source attribution on every passage shown.
+- Learning Centre screens: topics, a guide, search.
+- "Learn more" on each setting, and related reading for the scene.
+- Embedding usage and cost tracked in `ai_usage`.
+
+**Not in Phase 6**
+
+| Item | Where |
+|---|---|
+| Ingesting the *Digital Photography & Camera Master Handbook* | Only after written permission (K1). The pipeline accepts it without code changes. |
+| Copying manufacturer manuals into the database | Not planned (K1): manuals are linked with page references. Model-specific names already come from the catalogue (Phase 4 step 4). |
+| Generated answers to free-text questions ("Ask SceneSense") | Optional step 6e, only if the owner chooses it (K8) |
+| Changing settings from retrieved text | Never (§1) |
+| Personal learning plans (PRD §8) | Future |
+
+## 2. Decisions
+
+| # | Decision | Proposed | Why |
+|---|---|---|---|
+| K1 | Sources for Phase 6 | (1) **SceneSense guides:** Markdown files written for SceneSense, owned by the project. (2) **The Handbook:** registered, but **not ingested until the owner confirms in writing that SceneSense may use it**; recorded in the source registry. (3) **Manufacturer manuals:** **references only** (title, URL, page or section), shown as "In your camera's manual", with no manual text stored. | We hold the rights to our own guides. The Handbook's rights are unconfirmed (roadmap decision 3). Manuals are copyrighted and often restricted; TDD §8.5 says to prefer links over redistribution. |
+| K2 | Who writes the guides, and their status | Claude drafts them from general photography knowledge in the house style. Each starts as **`DRAFT`**, and the owner (or an expert they choose) reviews it before it becomes **`REVIEWED`**. A guide cites public references where it states a technical fact. | Matches how the catalogue was drafted and verified (Phase 4). "Never present mock content as production." |
+| K3 | Showing drafts | **Shown, with a visible "Not yet reviewed" label.** A setting `scenesense.knowledge.show-drafts` (true by default) can hide them. | Educational text carries less risk than equipment specifications, which are hidden in production when unverified. An empty Learn tab until review would block testing. The owner can switch drafts off for launch. |
+| K4 | Where guides live | **Versioned Markdown files in the repo** (`backend/src/main/resources/knowledge/guides/*.md`) with front matter: slug, title, topic, tags, sources, status, version. A build test checks them, like `CatalogueDataTest`. | Reviewed through pull requests with history, like the catalogue (ADR-0009). Nothing to edit in production. |
+| K5 | Chunking | **One chunk per section** (each `##` heading), split at about 400 tokens on paragraph boundaries. Each chunk keeps the guide, heading, anchor, tags and source. | Guides are written in sections that each answer one question, so a section is the natural unit to cite and link to. |
+| K6 | Embeddings | **OpenAI embeddings through the existing OpenAI client** (ADR-0007). The model is configurable (`OPENAI_EMBEDDING_MODEL`, default `text-embedding-3-small`, 1,536 dimensions). Chunks are embedded at ingestion only when their content hash or the model changes. Each call is recorded in `ai_usage` (new operation `EMBEDDING`). | At $0.02 per million tokens, about 40,000 tokens of guides cost under $0.01 to embed. Hashing makes redeploys free. |
+| K7 | Retrieval and where vectors are searched | A `KnowledgeRetriever` interface with two implementations:<br>(a) **In-memory:** cosine similarity over the loaded chunks plus keyword scoring, fused by reciprocal rank. Used in local development, tests and the free deployment.<br>(b) **Atlas Vector Search** (`$vectorSearch` plus `$search`, same fusion), selected with `KNOWLEDGE_RETRIEVER=atlas` once the index exists.<br>A new ADR records this; it amends ADR-0004 for machines without Docker. | Hundreds of chunks fit easily in memory (about 2 MB of vectors). This machine runs MongoDB 7.0 without Docker, so the Atlas local image isn't available, and the free Atlas tier allows only three search or vector indexes in total. The interface keeps Atlas a configuration switch when the corpus grows. |
+| K8 | Generated answers ("Ask SceneSense") | **Not in the core of Phase 6. Optional step 6e**, if the owner wants it: a typed question is answered by the Responses API **only from retrieved passages, with citations**, refusing when they don't cover it. Rate-limited, with cost tracked. | Retrieval with attribution delivers FR-07 without a paid model call per question. Generation adds cost and the risk of unsupported claims, so it should be a deliberate choice. |
+| K9 | Linking knowledge to recommendations | **Deterministic tags, not a model.** Each setting in a recommendation gets up to two `learnMore` links, chosen from guide sections tagged with that setting and, where tagged, the intent or scene challenge. Related reading for a scene uses retrieval with a query built from the scene facts and intent (TDD §5 step 5). | Free, fast and reviewable: the same scene and intent always give the same links. The response field is optional and defaulted, so saved snapshots from Phase 7 still parse. |
+| K10 | Limits | Search: per-user allowance (`KNOWLEDGE_SEARCH_PER_USER_PER_HOUR`, default 120), queries ≤ 200 characters, 10 results. Searches fall back to keyword only when embeddings aren't configured or OpenAI fails. | Each semantic search embeds the query, which is a tiny but real paid call. The keyword fallback keeps Learn working offline and in tests. |
+
+## 3. Data
+
+### 3.1 Source registry (`knowledge/sources.v1.json`, in the repo)
+
+| Field | Notes |
+|---|---|
+| `id` | e.g. `scenesense-guides`, `master-handbook`, `canon-eos-r50-manual` |
+| `title`, `publisher` | |
+| `type` | `SCENESENSE_GUIDE`, `HANDBOOK`, `MANUFACTURER_MANUAL`, `MANUFACTURER_PAGE`, `REFERENCE` |
+| `url`, `version`, `published` | Where available |
+| `licence` | `OWNED`, `PERMISSION_GRANTED`, `LINK_ONLY`, `PERMISSION_PENDING` |
+| `ingest` | true only for `OWNED` or `PERMISSION_GRANTED`; checked by the build test |
+| `manufacturer`, `cameraModels` | For model-specific sources |
+| `verification` | `DRAFT` / `REVIEWED` (guides), `UNVERIFIED` / `VERIFIED` (references) |
+
+### 3.2 `knowledge_chunks` (new collection)
+
+| Field | Type | Notes |
+|---|---|---|
+| `_id` | string | `guideSlug#anchor#n`, stable across ingestions |
+| `sourceId`, `guideSlug`, `guideVersion` | string | |
+| `heading`, `anchor` | string | For links to the section |
+| `text` | string | The section text, as shown |
+| `tags` | object | `topics`, `settings`, `intents`, `sceneCategories`, `challenges`, `manufacturer`, `cameraModels` |
+| `verification` | string | From the guide |
+| `contentHash` | string | SHA-256 of the text and heading |
+| `embedding` | double[] \| null | Null until embedded |
+| `embeddingModel` | string \| null | |
+| `ingestedAt` | date | |
+
+| Index | Keys |
+|---|---|
+| `ix_knowledge_chunks_guide` | `{ guideSlug: 1 }` |
+| Atlas only (6d) | Vector index on `embedding` with filters on `tags.topics`, `tags.manufacturer`, `verification`; search index on `text` and `heading` |
+
+Ingestion runs at startup (`scenesense.knowledge.ingest-on-startup`, default true):
+- it upserts changed chunks, deletes chunks of removed sections, and embeds those without a current embedding;
+- if OpenAI isn't configured, chunks are stored without embeddings and retrieval uses keywords only.
+
+`ai_usage` gains the operation `EMBEDDING` with no `analysisId`.
+
+### 3.3 Recommendation response (optional field)
+
+`settings[].learnMore`: `[{ guideSlug, anchor, title, heading }]`, defaulted to `[]` (K9). No change to any value or explanation.
+
+## 4. API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/knowledge/topics` | The PRD §3.E topics with their guides: slug, title, summary, status |
+| GET | `/knowledge/guides/{slug}` | One guide: sections (heading, anchor, text), sources with links, status, version |
+| GET | `/knowledge/search?q=…&topic=…` | Up to 10 passages: guide, heading, anchor, excerpt, source, status, and whether the match was semantic or keyword only |
+| GET | `/knowledge/related?sceneAnalysisId=…&intent=…` | Up to 3 sections for the user's scene (owner only, like analyses) |
+| GET | `/knowledge/sources/{id}` | Source metadata, licence and verification (TDD §10) |
+
+All are signed in. Topics and guides are cacheable; search and related are rate-limited (K10). `POST /recommendations` and saved snapshots gain `learnMore` (§3.3).
+
+## 5. Screens
+
+- **Learn** (`/learn`): a search box and the topics as cards (exposure triangle, aperture, shutter speed, ISO, focus, metering, white balance, composition, lighting, landscape, portrait, wildlife, night, macro, workflows). Draft guides carry "Not yet reviewed".
+- **Guide** (`/learn/guide?slug=…`): sections with anchors, a sources list at the end, the status and version, and "Related settings" links back to the Analyzer.
+- **Search results:** passages with their guide and section, and the source. A note appears when only keyword matching was available.
+- **Results screen** (Analyzer, History, saved settings): "Learn more" under each setting's explanation, opening the guide at that section; "Related reading" (up to three sections) under the settings.
+- **Manufacturer references:** where a catalogue camera has a manual reference, "In your camera's manual: section, page" links out (K1).
+
+## 6. Steps
+
+| Step | Delivers | Depends on |
+|---|---|---|
+| 6a. Knowledge backend | Source registry; guide format, loader and build test; chunker; embedding client and usage tracking; startup ingestion with hashing; in-memory retriever (vector plus keyword, fused); `/knowledge` topics, guides, search, sources; the ADR | Phases 1 and 3 (OpenAI client) |
+| 6b. Guides | Drafts for the PRD topics, all `DRAFT`, with sources where facts are stated; the owner's review checklist | Guide format from 6a (can run alongside) |
+| 6c. Learning Centre and links | Learn, guide and search screens; `learnMore` on settings; related reading; manufacturer manual references | 6a, 6b |
+| 6d. Atlas Vector Search | The Atlas retriever, index definitions, deployment steps; checked against the owner's Atlas cluster | 6a; the owner's Atlas access |
+| 6e. Ask SceneSense (optional, K8) | Grounded answers with citations, refusal when not covered, rate limit, cost tracking | 6a–6c; the owner's decision |
+
+## 7. Tests
+
+- **Backend unit:**
+  - chunker splits and anchors;
+  - tag parsing and the guide build test (front matter, sources exist, nothing ingested without permission);
+  - fusion ranking;
+  - in-memory retriever recall on a fixture set of questions;
+  - keyword fallback;
+  - deterministic `learnMore` choice.
+- **Backend integration:**
+  - ingestion is idempotent and re-embeds only changed chunks (embedding client mocked);
+  - usage is recorded;
+  - endpoints are signed-in only, and related reading is owner-only;
+  - search limits and rate limit;
+  - OpenAI failure falls back to keyword results.
+- **Retrieval evaluation:** a versioned set of about 40 questions with the sections that should come back, run in CI against stored embeddings, reporting recall@3. It starts Phase 8's evaluation set.
+- **Frontend:** Learn, guide and search states (loading, empty, error, keyword-only note, draft label); Learn more and related reading on the results screen.
+- **Playwright:** Learn → search → open a guide at a section; results → Learn more, with the API mocked from captured responses.
+
+## 8. Documents to update
+
+KNOWLEDGE-BASE-DESIGN (replace the stub), the new ADR, API-SPECIFICATION, DATABASE-SCHEMA, AI-PROMPTS (embeddings; 6e's prompt if chosen), ARCHITECTURE, TESTING-STRATEGY, `.env.example`, DEPLOYMENT (6d), CHANGELOG, README and the roadmap. Add "as built" notes to this plan after each step.
+
+## 9. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Drafted guides contain a wrong technical claim | `DRAFT` label, owner review before `REVIEWED`, sources for stated facts, `show-drafts` switch (K2, K3) |
+| Copyright: manuals or the Handbook used without permission | Registry with `ingest` checked by the build test; manuals link-only (K1) |
+| Retrieval returns weak passages | Evaluation set with recall@3 in CI; tags as a deterministic backstop for Learn more (K9) |
+| Embedding calls fail or the key is missing | Keyword fallback; ingestion stores chunks without vectors and embeds them later (K6, K10) |
+| Free Atlas allows only three search or vector indexes | In-memory retrieval until it's needed; 6d uses two indexes (K7) |
+| Knowledge text drifts from the engine's explanations | Guides explain principles; values come only from the engine; Learn more links sit under the engine's own explanation |
+
+## 10. Owner decisions needed before 6a
+
+1. Approve K1–K10, or change any of them.
+2. **The Handbook:** do you have written permission to use it? Until you confirm, it is registered as `PERMISSION_PENDING` and not ingested.
+3. **Step 6e (Ask SceneSense):** include it at the end of Phase 6, or leave it out for now?

@@ -1,6 +1,6 @@
 # SceneSense Knowledge Base Design
 
-**Status:** Stub. Designed in Phase 6.
+**Status:** Stub. The proposed design is in [PHASE-6-PLAN](PHASE-6-PLAN.md); this page is written from it as Phase 6 is built.
 
 To be documented here:
 
