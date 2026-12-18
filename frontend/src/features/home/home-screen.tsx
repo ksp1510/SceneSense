@@ -19,11 +19,6 @@ const ROADMAP = [
     title: "Learning Centre",
     text: "Photography fundamentals linked to each recommendation.",
   },
-  {
-    phase: "Phase 7",
-    title: "Compare saved settings",
-    text: "Two saved recommendations for one scene, side by side.",
-  },
 ] as const;
 
 export function HomeScreen() {

@@ -142,4 +142,23 @@ describe("AnalysisScreen", () => {
     renderWithClient(<AnalysisScreen id="" />);
     expect(screen.getByRole("alert")).toHaveTextContent(/isn't in your history/);
   });
+
+  it("offers to compare two saved settings once there are two", async () => {
+    const user = userEvent.setup();
+    const newer = { ...saved, id: "saved-2", intent: "BOKEH", createdAt: "2026-12-17T12:10:00Z" };
+    analysis = { ...analysis, savedRecommendations: [newer, saved] };
+    renderWithClient(<AnalysisScreen id="analysis-1" />);
+    const compare = await screen.findByRole("link", { name: "Compare" });
+    expect(compare).toHaveAttribute("href", "/history/compare?a=saved-1&b=saved-2");
+
+    await user.selectOptions(screen.getByLabelText("With B"), "saved-1");
+    expect(screen.getByText("Choose two different saved settings.")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Compare" })).not.toBeInTheDocument();
+  });
+
+  it("doesn't offer comparison with a single saved setting", async () => {
+    renderWithClient(<AnalysisScreen id="analysis-1" />);
+    await screen.findByRole("link", { name: /Balanced/ });
+    expect(screen.queryByRole("link", { name: "Compare" })).not.toBeInTheDocument();
+  });
 });

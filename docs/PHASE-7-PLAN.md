@@ -1,6 +1,6 @@
 # SceneSense: Phase 7 plan (history and feedback)
 
-**Status:** approved by the owner on 2026-12-18, including H1–H9. Steps 7a (history backend) and 7b (screens) implemented on 2026-12-18; see §10 and §11.
+**Status:** approved by the owner on 2026-12-18, including H1–H9. Steps 7a (history backend), 7b (screens) and 7c (compare) implemented on 2026-12-18; see §10–§12.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §6 (History, screen 12) and §9 (camera privacy); [PRD](PRD.md) §3.F, FR-08, FR-09; [TDD](TDD.md) §10 (endpoints), §14 (data privacy), Phase 7; [DATABASE-SCHEMA](DATABASE-SCHEMA.md) (`scene_analyses`, `ai_usage`).
 
 ## 1. Goal and scope
@@ -169,4 +169,19 @@ Checks:
 - Frontend: 224 Vitest tests and 11 Playwright tests pass. Playwright checks that Chrome makes a real thumbnail within the limits.
 - Real local API, with test analyses inserted directly because analysis needs OpenAI: every history endpoint, the thumbnail bytes round trip, and the deletion cascade. The built web app driven against it: Home's recent scenes, the list thumbnail, the analysis screen, note, Save, star, feedback, the Favourites filter and delete all.
 - Not checked against the real API: uploading a frame with a thumbnail, which needs an OpenAI call. `SceneAnalysisIT` covers it with the provider mocked, and Playwright covers the request the browser sends.
+
+## 12. Step 7c as built
+
+- **Picker:** the analysis screen offers Compare once a scene has two saved settings. Two selects default to the newest two (older as A), and choosing the same one twice is refused.
+- **Compare screen (`/history/compare?a=…&b=…`):** a table of setting, A and B with these rows:
+  - camera, lens, focal length and metered exposure;
+  - every setting in the results screen's order, showing its value and its status when that isn't a plain value;
+  - slowest shutter speed, the blur target and the warnings.
+
+  A row that differs is tinted and labelled "Differs" in words. The screen counts the differences, has a "Show only differences" filter, and notes when the two were saved with different engine versions. Saved settings from different scenes, or the same one twice, are refused.
+- **What is compared:** the logic is a pure function, `features/history/compare.ts`, that compares what the engine returned and recalculates nothing. Explanations aren't compared; each column links to its saved settings for those.
+
+Checks:
+- `compare.test.ts` (5) and `compare-screen.test.tsx` (5) pass, plus two picker tests on the analysis screen. All 237 Vitest tests and 12 Playwright tests pass.
+- Built app against the real local API, at a 390 px phone width: Balanced and Bokeh saved for the same test analysis with the generic APS-C kit zoom showed two differences, aperture (f/8 against f/5.6) and ISO (200–800 against 200–400). The page didn't scroll sideways.
 

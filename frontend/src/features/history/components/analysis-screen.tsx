@@ -1,9 +1,11 @@
 "use client";
 
-import { ArrowLeft, Bookmark, MessageSquare, Star } from "lucide-react";
+import { ArrowLeft, Bookmark, Columns2, MessageSquare, Star } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useId, useState } from "react";
 import { ConfirmDelete } from "@/components/common/confirm-delete";
+import { SelectField } from "@/components/common/select-field";
 import { FormAlert } from "@/components/common/form-alert";
 import { SceneFactsView } from "@/features/analysis/components/scene-facts-view";
 import type { SavedSummary } from "@/features/analysis/schemas";
@@ -143,6 +145,50 @@ function SavedList({ saved }: { saved: SavedSummary[] }) {
           ))}
         </ul>
       )}
+      {saved.length >= 2 ? <ComparePicker saved={saved} /> : null}
     </section>
+  );
+}
+
+/** Choose two saved settings of this scene to compare; the newest two to start with. */
+function ComparePicker({ saved }: { saved: SavedSummary[] }) {
+  const ids = useId();
+  const intentName = useIntentName();
+  const [a, setA] = useState(saved[1].id);
+  const [b, setB] = useState(saved[0].id);
+  const options = saved.map((s) => ({
+    value: s.id,
+    label: `${intentName(s.intent)} · ${formatWhen(s.createdAt)}`,
+  }));
+  const same = a === b;
+  return (
+    <div className="grid gap-3 rounded-xl border border-border bg-card p-4">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <SelectField
+          id={`${ids}-a`}
+          label="Compare A"
+          options={options}
+          value={a}
+          onChange={(e) => setA(e.target.value)}
+        />
+        <SelectField
+          id={`${ids}-b`}
+          label="With B"
+          options={options}
+          value={b}
+          onChange={(e) => setB(e.target.value)}
+          error={same ? "Choose two different saved settings." : undefined}
+        />
+      </div>
+      {same ? null : (
+        <Link
+          href={`/history/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`}
+          className="inline-flex h-9 items-center gap-1.5 justify-self-start rounded-lg border border-border px-3 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <Columns2 className="size-4" aria-hidden />
+          Compare
+        </Link>
+      )}
+    </div>
   );
 }

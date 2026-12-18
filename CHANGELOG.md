@@ -4,6 +4,10 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 7 step 7c, compare saved settings
+
+- Compare two saved settings of one scene side by side, setting by setting, with the differences marked, counted and filterable. Offered on the analysis screen once a scene has two saved settings.
+
 ### Added: Phase 7 step 7b, history screens
 
 - History: your analyses newest first, with thumbnails, notes and saved and starred counts; Favourites; Load more; delete all after a confirmation naming the count.
