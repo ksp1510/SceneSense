@@ -302,7 +302,8 @@ class HistoryIT extends IntegrationTest {
             .getStatus();
     assertThat(status).isIn(201, 400);
     for (SavedRecommendation stored : mongo.findAll(SavedRecommendation.class)) {
-      assertThat(mapper.valueToTree(stored.response())).isEqualTo(mapper.readTree(live));
+      tools.jackson.databind.JsonNode snapshotTree = mapper.valueToTree(stored.response());
+      assertThat(snapshotTree).isEqualTo(mapper.readTree(live));
       assertThat(stored.request().keySet())
           .containsExactlyInAnyOrder(
               "sceneAnalysisId", "intent", "focalLengthMm", "meterReading", "equipment");
