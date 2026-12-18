@@ -18,11 +18,11 @@ export function AnalyzeForm({
   onAnalyze,
 }: {
   defaultContext?: string;
-  onAnalyze: (additionalContext: string) => void;
+  onAnalyze: (additionalContext: string, keepThumbnail: boolean) => void;
 }) {
   const form = useForm<AnalyzeFormValues>({
     resolver: zodResolver(analyzeFormSchema),
-    defaultValues: { additionalContext: defaultContext },
+    defaultValues: { additionalContext: defaultContext, keepThumbnail: false },
   });
   const context = useWatch({ control: form.control, name: "additionalContext" }) ?? "";
   const error = form.formState.errors.additionalContext?.message;
@@ -33,7 +33,9 @@ export function AnalyzeForm({
       noValidate
       aria-label="Analyse this frame"
       className="grid gap-3"
-      onSubmit={form.handleSubmit((values) => onAnalyze(values.additionalContext.trim()))}
+      onSubmit={form.handleSubmit((values) =>
+        onAnalyze(values.additionalContext.trim(), values.keepThumbnail),
+      )}
     >
       <div className="grid gap-1.5">
         <Label htmlFor="additionalContext">Describe the scene (optional)</Label>
@@ -62,6 +64,21 @@ export function AnalyzeForm({
           </p>
         )}
       </div>
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="mt-0.5 size-4 accent-primary"
+          aria-describedby="keepThumbnail-hint"
+          {...form.register("keepThumbnail")}
+        />
+        <span className="grid gap-0.5">
+          <span>Keep a small thumbnail in my history</span>
+          <span id="keepThumbnail-hint" className="text-xs text-muted-foreground">
+            A 320-pixel copy, kept with this analysis until you delete it. The full frame is never
+            kept.
+          </span>
+        </span>
+      </label>
       <Button type="submit" className="h-11">
         <ScanSearch aria-hidden />
         Analyze scene

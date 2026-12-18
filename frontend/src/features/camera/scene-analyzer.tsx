@@ -6,7 +6,7 @@ import { AnalysisProgress } from "@/features/analysis/components/analysis-progre
 import { AnalyzeForm } from "@/features/analysis/components/analyze-form";
 import { SceneResults } from "@/features/analysis/components/scene-results";
 import { useAnalyzeFrame } from "@/features/analysis/hooks";
-import { CaptureError, captureFrame, type CapturedFrame } from "./capture";
+import { CaptureError, captureFrame, makeThumbnail, type CapturedFrame } from "./capture";
 import { CameraStart } from "./components/camera-start";
 import { CameraView } from "./components/camera-view";
 import { CaptureReview } from "./components/capture-review";
@@ -26,6 +26,8 @@ export function SceneAnalyzer() {
   const reviewRef = useRef(review);
   const [capturing, setCapturing] = useState(false);
   const [captureError, setCaptureError] = useState<string | null>(null);
+  const [preparing, setPreparing] = useState(false);
+  const [thumbnailFailed, setThumbnailFailed] = useState(false);
   const analysis = useAnalyzeFrame();
   const { reset: resetAnalysis } = analysis;
 
@@ -98,10 +100,25 @@ export function SceneAnalyzer() {
   // first start stays on the start panel, which shows progress during the permission prompt.
   const showView = status === "live" || (status === "starting" && camera.restarting);
 
-  const analyze = (additionalContext: string) => {
-    if (review) {
-      analysis.analyze({ image: review.frame.blob, additionalContext });
+  const analyze = async (additionalContext: string, keepThumbnail: boolean) => {
+    if (!review) {
+      return;
     }
+    const frame = review.frame;
+    let thumbnail: Blob | undefined;
+    setThumbnailFailed(false);
+    if (keepThumbnail) {
+      setPreparing(true);
+      // Made only with consent, from the frame already in memory. If it can't be made, the
+      // analysis goes ahead without one (and without asking the server to keep one).
+      thumbnail = (await makeThumbnail(frame.blob)) ?? undefined;
+      setPreparing(false);
+      setThumbnailFailed(thumbnail === undefined);
+      if (reviewRef.current?.frame !== frame) {
+        return; // Retaken or discarded meanwhile.
+      }
+    }
+    analysis.analyze({ image: frame.blob, additionalContext, thumbnail });
   };
   const retry = () => {
     if (analysis.lastInput) {
@@ -115,6 +132,7 @@ export function SceneAnalyzer() {
         <SceneResults
           analysis={analysis.result}
           imageUrl={review.url}
+          thumbnailFailed={thumbnailFailed}
           onRetake={startCamera}
           onDone={() => showReview(null)}
         />
@@ -125,12 +143,12 @@ export function SceneAnalyzer() {
           onRetake={startCamera}
           onDiscard={() => showReview(null)}
         >
-          {analysis.pending ? (
+          {analysis.pending || preparing ? (
             <AnalysisProgress onCancel={analysis.cancel} />
           ) : analysis.error ? (
             <AnalysisError error={analysis.error} onRetry={retry} />
           ) : (
-            <AnalyzeForm onAnalyze={analyze} />
+            <AnalyzeForm onAnalyze={(context, keep) => void analyze(context, keep)} />
           )}
         </CaptureReview>
       ) : (

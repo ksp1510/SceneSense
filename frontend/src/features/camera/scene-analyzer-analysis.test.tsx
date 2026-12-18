@@ -6,12 +6,13 @@ import { installFakeMedia, stubVideoElement, uninstallFakeMedia } from "@/test/f
 import { problem, testSceneAnalysis } from "@/test/fixtures";
 import { server } from "@/test/msw-server";
 import { renderWithClient } from "@/test/render";
-import { captureFrame, type CapturedFrame } from "./capture";
+import { captureFrame, makeThumbnail, type CapturedFrame } from "./capture";
 import { SceneAnalyzer } from "./scene-analyzer";
 
 vi.mock("./capture", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./capture")>()),
   captureFrame: vi.fn(),
+  makeThumbnail: vi.fn(),
 }));
 
 const frame: CapturedFrame = {
@@ -27,6 +28,8 @@ const frame: CapturedFrame = {
 interface Upload {
   size: number;
   additionalContext: FormDataEntryValue | null;
+  thumbnail: FormDataEntryValue | null;
+  keepThumbnail: FormDataEntryValue | null;
 }
 
 /** Answers the analysis endpoint with the given responses in turn, recording each upload. */
@@ -39,6 +42,8 @@ function mockAnalysis(...responses: (() => Response | Promise<Response>)[]) {
       uploads.push({
         size: (form.get("image") as Blob).size,
         additionalContext: form.get("additionalContext"),
+        thumbnail: form.get("thumbnail"),
+        keepThumbnail: form.get("keepThumbnail"),
       });
       const respond = responses[Math.min(call, responses.length - 1)];
       call += 1;
@@ -49,12 +54,14 @@ function mockAnalysis(...responses: (() => Response | Promise<Response>)[]) {
 }
 
 const ok = () => HttpResponse.json(testSceneAnalysis, { status: 201 });
+const thumb = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3])], { type: "image/jpeg" });
 
 beforeEach(() => {
   stubVideoElement();
   vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:frame");
   vi.spyOn(URL, "revokeObjectURL").mockReturnValue(undefined);
   vi.mocked(captureFrame).mockResolvedValue(frame);
+  vi.mocked(makeThumbnail).mockResolvedValue(thumb);
 });
 afterEach(uninstallFakeMedia);
 
@@ -98,7 +105,12 @@ describe("Scene Analyzer: analysis", () => {
       "blob:frame",
     );
     expect(uploads).toEqual([
-      { size: frame.blob.size, additionalContext: "Mountain lake at sunset" },
+      {
+        size: frame.blob.size,
+        additionalContext: "Mountain lake at sunset",
+        thumbnail: null,
+        keepThumbnail: null,
+      },
     ]);
   });
 
@@ -242,5 +254,60 @@ describe("Scene Analyzer: analysis", () => {
     await user.click(screen.getByRole("button", { name: "Done" }));
     expect(screen.getByRole("heading", { name: "Scene Analyzer" })).toBeInTheDocument();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:frame");
+  });
+
+  it("keeps no thumbnail unless the user ticks the box, unticked for each frame", async () => {
+    const uploads = mockAnalysis(() =>
+      HttpResponse.json({ ...testSceneAnalysis, hasThumbnail: true }, { status: 201 }),
+    );
+    const { user } = await captureAFrame();
+    const box = screen.getByRole("checkbox", { name: /Keep a small thumbnail/ });
+    expect(box).not.toBeChecked();
+
+    await user.click(screen.getByRole("button", { name: "Analyze scene" }));
+    await screen.findByRole("heading", { name: "Scene analysis" });
+    expect(uploads[0]).toMatchObject({ thumbnail: null, keepThumbnail: null });
+    expect(makeThumbnail).not.toHaveBeenCalled();
+    expect(screen.getByText(/Saved to your/)).toBeInTheDocument();
+  });
+
+  it("sends a thumbnail with consent", async () => {
+    const uploads = mockAnalysis(() =>
+      HttpResponse.json({ ...testSceneAnalysis, hasThumbnail: true }, { status: 201 }),
+    );
+    const { user } = await captureAFrame();
+    await user.click(screen.getByRole("checkbox", { name: /Keep a small thumbnail/ }));
+    await user.click(screen.getByRole("button", { name: "Analyze scene" }));
+    await screen.findByText(/with a small thumbnail/);
+    expect(makeThumbnail).toHaveBeenCalledWith(frame.blob);
+    expect(uploads[0].keepThumbnail).toBe("true");
+    expect((uploads[0].thumbnail as Blob).size).toBe(thumb.size);
+  });
+
+  it("analyses without a thumbnail, and says so, when one can't be made", async () => {
+    vi.mocked(makeThumbnail).mockResolvedValue(null);
+    const uploads = mockAnalysis(ok);
+    const { user } = await captureAFrame();
+    await user.click(screen.getByRole("checkbox", { name: /Keep a small thumbnail/ }));
+    await user.click(screen.getByRole("button", { name: "Analyze scene" }));
+    await screen.findByText(/couldn't make a thumbnail/);
+    expect(uploads[0]).toMatchObject({ thumbnail: null, keepThumbnail: null });
+  });
+
+  it("deletes the new analysis from history and leaves the results", async () => {
+    mockAnalysis(ok);
+    let deleted = "";
+    server.use(
+      http.delete("*/api/v1/scene-analyses/:id", ({ params }) => {
+        deleted = params.id as string;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const { user } = await captureAFrame();
+    await user.click(screen.getByRole("button", { name: "Analyze scene" }));
+    await user.click(await screen.findByRole("button", { name: "Delete from history" }));
+    await user.click(screen.getByRole("button", { name: "Delete permanently" }));
+    await screen.findByRole("heading", { name: "Scene Analyzer" });
+    expect(deleted).toBe(testSceneAnalysis.id);
   });
 });

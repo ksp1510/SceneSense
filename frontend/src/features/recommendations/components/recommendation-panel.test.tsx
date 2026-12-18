@@ -8,6 +8,7 @@ import {
   testIntents,
   testKit,
   testRecommendation,
+  testSavedRecommendation,
 } from "@/test/fixtures";
 import { server } from "@/test/msw-server";
 import { renderWithClient } from "@/test/render";
@@ -270,5 +271,42 @@ describe("RecommendationPanel", () => {
     await user.click(await screen.findByRole("button", { name: "Get camera settings" }));
     expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Recommended settings" })).toBeNull();
+  });
+});
+
+describe("RecommendationPanel: saving", () => {
+  it("saves the request that produced the settings on screen and links to it", async () => {
+    const user = userEvent.setup();
+    const saves: Record<string, unknown>[] = [];
+    server.use(
+      http.post("*/api/v1/saved-recommendations", async ({ request }) => {
+        saves.push((await request.json()) as Record<string, unknown>);
+        return HttpResponse.json(testSavedRecommendation, { status: 201 });
+      }),
+    );
+    saveEquipmentChoice({ kind: "generic", profileId: "aps-c-kit-zoom" });
+    renderPanel();
+    await user.click(await screen.findByRole("button", { name: "Get camera settings" }));
+    await user.click(await screen.findByRole("button", { name: "Save these settings" }));
+
+    expect(await screen.findByRole("link", { name: "View saved settings" })).toHaveAttribute(
+      "href",
+      "/history/saved?id=saved-1",
+    );
+    expect(saves).toEqual([requests[0]]);
+  });
+
+  it("shows the server's reason when saving is refused", async () => {
+    const user = userEvent.setup();
+    server.use(
+      http.post("*/api/v1/saved-recommendations", () =>
+        problem(409, "CONFLICT", "This scene already has 50 saved recommendations."),
+      ),
+    );
+    saveEquipmentChoice({ kind: "generic", profileId: "aps-c-kit-zoom" });
+    renderPanel();
+    await user.click(await screen.findByRole("button", { name: "Get camera settings" }));
+    await user.click(await screen.findByRole("button", { name: "Save these settings" }));
+    expect(await screen.findByText(/already has 50 saved/)).toBeInTheDocument();
   });
 });

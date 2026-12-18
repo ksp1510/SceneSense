@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSession } from "@/features/auth/hooks";
 import { MoveBrowserGear } from "@/features/equipment/components/move-browser-gear";
 import { useKits } from "@/features/equipment/hooks";
+import { RecentAnalyses } from "@/features/history/components/recent-analyses";
 
 /** What is coming, by phase. Nothing here pretends to work before its phase ships. */
 const ROADMAP = [
@@ -18,7 +19,11 @@ const ROADMAP = [
     title: "Learning Centre",
     text: "Photography fundamentals linked to each recommendation.",
   },
-  { phase: "Phase 7", title: "History", text: "Saved analyses, notes and feedback." },
+  {
+    phase: "Phase 7",
+    title: "Compare saved settings",
+    text: "Two saved recommendations for one scene, side by side.",
+  },
 ] as const;
 
 export function HomeScreen() {
@@ -51,6 +56,7 @@ export function HomeScreen() {
 
       <MoveBrowserGear />
       <AddEquipmentPrompt />
+      <RecentAnalyses />
 
       <section aria-labelledby="coming-next" className="grid gap-3">
         <h2 id="coming-next" className="text-sm font-medium">

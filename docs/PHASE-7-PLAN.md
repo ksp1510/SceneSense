@@ -1,6 +1,6 @@
 # SceneSense: Phase 7 plan (history and feedback)
 
-**Status:** approved by the owner on 2026-12-18, including H1–H9. Step 7a (history backend) implemented on 2026-12-18; see §10.
+**Status:** approved by the owner on 2026-12-18, including H1–H9. Steps 7a (history backend) and 7b (screens) implemented on 2026-12-18; see §10 and §11.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §6 (History, screen 12) and §9 (camera privacy); [PRD](PRD.md) §3.F, FR-08, FR-09; [TDD](TDD.md) §10 (endpoints), §14 (data privacy), Phase 7; [DATABASE-SCHEMA](DATABASE-SCHEMA.md) (`scene_analyses`, `ai_usage`).
 
 ## 1. Goal and scope
@@ -150,4 +150,23 @@ Step 7a delivered §3 and §4. These details differ from the plan or add to it:
 The thumbnail is checked like the frame (JPEG signature, full decode) with its own limits: at most 40 KB, at most 320 px on the long edge, at least 16 px on the short edge. Because it needs the bearer token, the web app will fetch it and show it from a blob URL (step 7b).
 
 Tests: `HistoryIT` (10), `HistoryLimitsIT` (1), two new thumbnail tests in `SceneAnalysisIT`, the new indexes in `HealthIT`. Full backend run: 284 unit and 84 integration tests pass.
+
+## 11. Step 7b as built
+
+Step 7b delivered the §5 screens except Compare (step 7c). Differences and additions:
+
+| Plan | As built | Why |
+|---|---|---|
+| Saved recommendation screen, route not named | `/history/saved?id=…` | Static route with a query parameter, like `/history/analysis` |
+| "Settings may differ… when the engine version has changed" | The API adds `currentEngineVersion` to each saved recommendation; the screen compares it with the saved `engineVersion` | The web app has no other way to know the running engine version, and hardcoding it would go stale at the next release |
+| Thumbnail creation in the browser | Made from the captured frame when Analyze is tapped, only if the box is ticked: 320 px on the long edge, JPEG quality lowered until ≤ 40 KB. If it can't be made, the analysis goes ahead without a thumbnail (and without `keepThumbnail`) and says so | A failed thumbnail mustn't cost the user the analysis |
+| "Saved to your history · Delete" | Also links to the analysis in History, and Delete leaves the results | Saving settings against a deleted analysis would fail |
+| Home: three most recent analyses | Hidden until there is one; the Phase 7 card on Home now names Compare | Nothing to show before the first analysis |
+
+Thumbnails need the bearer token, so the web app fetches them as Blobs and shows them through object URLs revoked with the image. The recommendation schema is used to read saved snapshots, so fields added to it later must be optional or defaulted (noted on the schema).
+
+Checks:
+- Frontend: 224 Vitest tests and 11 Playwright tests pass. Playwright checks that Chrome makes a real thumbnail within the limits.
+- Real local API, with test analyses inserted directly because analysis needs OpenAI: every history endpoint, the thumbnail bytes round trip, and the deletion cascade. The built web app driven against it: Home's recent scenes, the list thumbnail, the analysis screen, note, Save, star, feedback, the Favourites filter and delete all.
+- Not checked against the real API: uploading a frame with a thumbnail, which needs an OpenAI call. `SceneAnalysisIT` covers it with the provider mocked, and Playwright covers the request the browser sends.
 

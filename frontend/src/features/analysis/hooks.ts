@@ -18,7 +18,7 @@ function isAbort(error: unknown): boolean {
 export function useAnalyzeFrame() {
   const controller = useRef<AbortController | null>(null);
   const mutation = useMutation({
-    mutationFn: (input: { image: Blob; additionalContext?: string }) => {
+    mutationFn: (input: { image: Blob; additionalContext?: string; thumbnail?: Blob }) => {
       controller.current?.abort();
       const next = new AbortController();
       controller.current = next;

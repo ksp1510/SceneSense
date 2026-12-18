@@ -10,6 +10,23 @@ import { getAccessToken, onSessionEnded, setAccessToken } from "./token-store";
 const okSchema = z.object({ ok: z.literal(true) });
 
 describe("apiRequest", () => {
+  it("returns an image as a Blob, refreshing an expired token first", async () => {
+    setAccessToken("expired");
+    server.use(
+      http.post("*/api/v1/auth/refresh", () => HttpResponse.json(authResponse("fresh"))),
+      http.get("*/api/v1/picture", ({ request }) =>
+        request.headers.get("Authorization") === "Bearer fresh"
+          ? HttpResponse.arrayBuffer(new Uint8Array([1, 2, 3]).buffer, {
+              headers: { "Content-Type": "image/jpeg" },
+            })
+          : problem(401, "TOKEN_EXPIRED", "Expired"),
+      ),
+    );
+    const blob = await apiRequest<Blob>("/picture", { blob: true });
+    expect(blob.size).toBe(3);
+    expect(blob.type).toBe("image/jpeg");
+  });
+
   it("sends the access token as a bearer token", async () => {
     setAccessToken("token-a");
     server.use(

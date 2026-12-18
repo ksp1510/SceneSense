@@ -151,6 +151,8 @@ frontend/src/
 
 `features/equipment` holds the catalogue and kit screens. Specifications come from the backend's catalogue; the app only shows them.
 
+`features/history` holds History (Phase 7): the list (`/history`, cursor paging with TanStack Query's infinite queries), an analysis (`/history/analysis?id=`) and a saved recommendation (`/history/saved?id=`); notes, stars, feedback and deletion; Save on the results screen; and Home's recent scenes. Both detail routes take a query parameter so they stay static. Thumbnails need the bearer token, so `apiRequest` can return a Blob and `BlobImage` shows it through an object URL that lives as long as the image element. The thumbnail itself is made in the browser (`makeThumbnail` in `features/camera/capture.ts`) from the frame already in memory, only when the user ticks the box. The scene facts layout (`SceneFactsView`) is shared by the Analyzer's results and the analysis screen.
+
 - `schemas.ts`, `api.ts`, `hooks.ts`: manufacturers, cameras, lenses that fit a body, entry details (sources and verification), and the user's kits, with Zod-validated responses. A kit's user-entered values are normalised from the server's nullable shape to the app's own. Kits are per account; sign-out clears the query cache.
 - `kit.ts`: a kit being edited (draft), what's missing, the request body, a saved kit back to a draft, and where a save error belongs.
 - `choice.ts`: which equipment the results screen uses (the remembered choice if still usable, else the default kit's first usable lens), the picker's values, and recognising a saved choice that has gone stale (then forgotten).

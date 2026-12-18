@@ -4,6 +4,15 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 7 step 7b, history screens
+
+- History: your analyses newest first, with thumbnails, notes and saved and starred counts; Favourites; Load more; delete all after a confirmation naming the count.
+- An analysis from history: the scene facts, a note, its saved settings, settings again, and deleting the thumbnail or the analysis.
+- Saved settings: the recommendation exactly as saved, with when and for which equipment, a star, "How did it turn out?" feedback, and delete. A notice appears when the settings engine has changed since (`currentEngineVersion` in the API).
+- "Save these settings" under every recommendation.
+- Analyzer: "Keep a small thumbnail in my history", unticked for every frame; the thumbnail is made in the browser. After analysis: "Saved to your history", with Delete.
+- Home: your three most recent scenes.
+
 ### Added: Phase 7 step 7a, history (backend)
 
 - `GET /scene-analyses`: the user's analyses, newest first, with cursor paging, a favourites filter and saved counts. `GET /scene-analyses/{id}` adds the note, whether a thumbnail was kept and the saved recommendations.

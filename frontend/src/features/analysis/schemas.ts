@@ -142,6 +142,17 @@ export const sceneFactsSchema = z.object({
   uncertainties: z.array(text),
 });
 
+/** A saved recommendation as listed with its analysis (history, PHASE-7-PLAN §4). */
+export const savedSummarySchema = z.object({
+  id: z.string(),
+  createdAt: z.string(),
+  intent: z.string(),
+  equipmentLabel: z.string(),
+  engineVersion: z.string(),
+  favourite: z.boolean(),
+  hasFeedback: z.boolean(),
+});
+
 export const sceneAnalysisSchema = z.object({
   id: z.string(),
   createdAt: z.string(),
@@ -149,11 +160,16 @@ export const sceneAnalysisSchema = z.object({
   facts: sceneFactsSchema,
   additionalContext: z.string().nullable(),
   image: z.object({ width: z.number().int(), height: z.number().int() }),
+  // History (Phase 7). Defaulted so a response without them still parses.
+  note: z.string().nullable().default(null),
+  hasThumbnail: z.boolean().default(false),
+  savedRecommendations: z.array(savedSummarySchema).default([]),
 });
 
 export type Confidence = (typeof CONFIDENCE)[number];
 export type SceneFacts = z.infer<typeof sceneFactsSchema>;
 export type SceneAnalysis = z.infer<typeof sceneAnalysisSchema>;
+export type SavedSummary = z.infer<typeof savedSummarySchema>;
 
 /** Same limit as the API (scenesense.analysis.max-context-length), counted in characters. */
 export const MAX_CONTEXT_LENGTH = 500;
@@ -164,6 +180,8 @@ export function characterCount(value: string): number {
 }
 
 export const analyzeFormSchema = z.object({
+  /** Consent for this analysis only (PHASE-7-PLAN H4): never remembered, unticked each time. */
+  keepThumbnail: z.boolean(),
   additionalContext: z
     .string()
     .refine((value) => characterCount(value.trim()) <= MAX_CONTEXT_LENGTH, {

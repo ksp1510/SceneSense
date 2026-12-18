@@ -45,6 +45,9 @@ export const testSceneAnalysis: SceneAnalysis = {
   schemaVersion: "scene-facts.v1",
   additionalContext: null,
   image: { width: 1536, height: 864 },
+  note: null,
+  hasThumbnail: false,
+  savedRecommendations: [],
   facts: {
     imageQuality: { usable: true, issues: [] },
     sceneCategory: "LANDSCAPE",
@@ -377,3 +380,39 @@ export function testCatalogueDetail(id: string, title: string) {
     verification: mockUnverified,
   };
 }
+
+/** Mock history data (Phase 7), shaped as the API returns it. */
+export function testHistoryItem(id: string, overrides: Record<string, unknown> = {}) {
+  return {
+    id,
+    createdAt: "2026-12-17T12:00:00Z",
+    sceneCategory: "LANDSCAPE",
+    primarySubject: "Snow-capped mountain range",
+    hasThumbnail: false,
+    noteExcerpt: null,
+    savedCount: 0,
+    favouriteCount: 0,
+    ...overrides,
+  };
+}
+
+export const testSavedRecommendation = {
+  id: "saved-1",
+  sceneAnalysisId: "analysis-1",
+  createdAt: "2026-12-17T12:05:00Z",
+  updatedAt: "2026-12-17T12:05:00Z",
+  favourite: false,
+  intent: "BALANCED",
+  equipmentLabel: "Generic APS-C body with Generic 18–55 mm f/3.5–5.6 kit zoom",
+  engineVersion: "photography-engine.v1",
+  currentEngineVersion: "photography-engine.v1",
+  request: {
+    sceneAnalysisId: "analysis-1",
+    intent: "BALANCED",
+    focalLengthMm: null,
+    meterReading: null,
+    equipment: { genericProfileId: "aps-c-kit-zoom" },
+  },
+  recommendation: testRecommendation,
+  feedback: null as null | { outcomes: string[]; comment: string | null; updatedAt: string },
+};

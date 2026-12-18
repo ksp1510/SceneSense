@@ -1,0 +1,57 @@
+{
+  "id": "6b25687c3b983611a42c6351",
+  "createdAt": "2026-12-18T10:00:00Z",
+  "schemaVersion": "scene-facts.v1",
+  "facts": {
+    "imageQuality": {
+      "usable": true,
+      "issues": []
+    },
+    "sceneCategory": "LANDSCAPE",
+    "sceneCategoryConfidence": "HIGH",
+    "environment": "OUTDOOR",
+    "primarySubject": {
+      "description": "Snow-capped mountain range",
+      "kind": "LANDSCAPE_FEATURE",
+      "approximateDistance": "VERY_FAR",
+      "confidence": "HIGH"
+    },
+    "secondarySubjects": ["Lake", "Pine trees"],
+    "lighting": {
+      "source": "DIRECT_SUN",
+      "quality": "HARD",
+      "direction": "SIDE",
+      "apparentBrightness": "BRIGHT",
+      "contrast": "HIGH",
+      "confidence": "MEDIUM"
+    },
+    "movement": {
+      "primarySubject": "STATIONARY",
+      "description": "Ripples on the lake",
+      "confidence": "HIGH"
+    },
+    "challenges": ["HIGH_DYNAMIC_RANGE"],
+    "compositionSuggestions": ["Place the horizon on the lower third to give the peaks room"],
+    "observations": ["Bright sky above shaded foreground trees"],
+    "assumptions": ["The sun is to the left of the frame"],
+    "uncertainties": ["Actual scene brightness can't be measured from a phone frame"]
+  },
+  "additionalContext": null,
+  "image": {
+    "width": 1536,
+    "height": 1152
+  },
+  "note": "Golden hour on the ridge; next time bring the tripod.",
+  "hasThumbnail": true,
+  "savedRecommendations": [
+    {
+      "id": "6b256885e6ac32601ba54552",
+      "createdAt": "2026-12-18T17:08:21.864Z",
+      "intent": "BALANCED",
+      "equipmentLabel": "Generic APS-C body with Generic 18–55 mm f/3.5–5.6 kit zoom",
+      "engineVersion": "photography-engine.v1",
+      "favourite": true,
+      "hasFeedback": true
+    }
+  ]
+}

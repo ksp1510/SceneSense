@@ -57,6 +57,11 @@ export type StabilisationPresence = (typeof STABILISATION_PRESENCE)[number];
 
 const notice = z.object({ code: z.string(), message: z.string() });
 
+/**
+ * Saved recommendations (Phase 7) keep the response exactly as it was, and are parsed with this
+ * schema years later. A field added here must be optional or defaulted, never required, or older
+ * saves stop opening.
+ */
 export const recommendationSchema = z.object({
   sceneAnalysisId: z.string(),
   engineVersion: z.string(),

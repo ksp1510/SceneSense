@@ -10,6 +10,7 @@ import { isApiError, userMessage } from "@/lib/api/errors";
 import type { MeterReadingInput } from "../api";
 import { effectiveChoice, isStaleSavedChoice, savedLensRanges } from "@/features/equipment/choice";
 import { EquipmentPicker } from "@/features/equipment/components/equipment-picker";
+import { SaveRecommendation } from "@/features/history/components/save-recommendation";
 import { useKits } from "@/features/equipment/hooks";
 import { clearEquipmentChoice, focalRange, toEquipmentRequest } from "../equipment";
 import { parseFocalLength } from "../forms";
@@ -139,6 +140,10 @@ export function RecommendationPanel({ sceneAnalysisId }: { sceneAnalysisId: stri
       {recommendation.data ? (
         <>
           <RecommendationView recommendation={recommendation.data} />
+          {recommendation.variables ? (
+            // Keyed by request, so a new recommendation starts unsaved.
+            <SaveRecommendation key={recommendation.submittedAt} input={recommendation.variables} />
+          ) : null}
           {recommendation.data.meteredExposure ? (
             <p className="text-sm text-muted-foreground">
               Calculated from your meter reading: {recommendation.data.meteredExposure.aperture},{" "}

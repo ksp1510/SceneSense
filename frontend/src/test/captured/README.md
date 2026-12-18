@@ -22,3 +22,11 @@ Captured on 2026-12-18 from the API with the real catalogue and unverified entri
 | `saved-kit-no-meter.json`                      | `POST /recommendations` for the first kit's first lens, Balanced, no meter reading                                                                              |
 
 `equipment-list.json` and `saved-kit-no-meter.json` were captured again on 2026-12-18 after Phase 4 step 4, so the recommendation includes `manufacturerTerm` from the drafted (unverified) manufacturer names.
+
+Captured on 2026-12-18 after Phase 7 step 7b from a local API with a test account and two test analyses (inserted directly, one with a 320 × 240 test-gradient thumbnail), for `features/history/captured-responses.test.ts` and `e2e/history.spec.ts`:
+
+| File                        | Request                                                                                                    |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `history-list.json`         | `GET /scene-analyses` after a note, one saved recommendation (generic APS-C kit zoom, Balanced) and a star |
+| `analysis-detail.json`      | `GET /scene-analyses/{id}` for the analysis with the thumbnail                                             |
+| `saved-recommendation.json` | `PUT /saved-recommendations/{id}/feedback` with Too dark and Too much noise and a comment                  |

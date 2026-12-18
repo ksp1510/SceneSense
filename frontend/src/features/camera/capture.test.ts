@@ -1,5 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { CAPTURE_CONFIG, CaptureError, captureFrame, fitWithin, formatBytes } from "./capture";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  CAPTURE_CONFIG,
+  CaptureError,
+  captureFrame,
+  fitWithin,
+  formatBytes,
+  makeThumbnail,
+} from "./capture";
 
 describe("fitWithin", () => {
   it.each([
@@ -114,5 +121,72 @@ describe("captureFrame", () => {
     blobs = [jpeg(10)];
     await captureFrame(fakeVideo());
     expect(canvases[0]).toMatchObject({ width: 0, height: 0 });
+  });
+});
+
+describe("makeThumbnail", () => {
+  const drawImage = vi.fn();
+  const close = vi.fn();
+  let blobs: (Blob | null)[];
+  let qualities: number[];
+  const jpeg = (bytes: number) => new Blob([new Uint8Array(bytes)], { type: "image/jpeg" });
+  const frame = jpeg(500_000);
+
+  beforeEach(() => {
+    blobs = [];
+    qualities = [];
+    drawImage.mockReset();
+    close.mockReset();
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn(async () => ({ width: 1536, height: 1152, close })),
+    );
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage,
+      imageSmoothingQuality: "low",
+    } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation(
+      function (callback, _type, quality) {
+        qualities.push(quality as number);
+        callback(blobs.shift() ?? null);
+      },
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("scales the frame to 320 px on the long edge", async () => {
+    blobs = [jpeg(20_000)];
+    const thumbnail = await makeThumbnail(frame);
+    expect(thumbnail?.size).toBe(20_000);
+    expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 320, 240);
+    expect(close).toHaveBeenCalled();
+  });
+
+  it("lowers the quality until it fits within 40 KB", async () => {
+    blobs = [jpeg(60_000), jpeg(45_000), jpeg(39_000)];
+    const thumbnail = await makeThumbnail(frame);
+    expect(thumbnail?.size).toBe(39_000);
+    expect(qualities).toEqual([0.8, 0.7, 0.6]);
+  });
+
+  it("gives up rather than send something the API would refuse", async () => {
+    blobs = [jpeg(90_000), jpeg(80_000), jpeg(70_000), jpeg(60_000)];
+    expect(await makeThumbnail(frame)).toBeNull();
+    blobs = [new Blob([new Uint8Array(10)], { type: "image/png" })];
+    expect(await makeThumbnail(frame)).toBeNull();
+  });
+
+  it("gives up when the frame can't be decoded or the browser can't decode at all", async () => {
+    vi.stubGlobal(
+      "createImageBitmap",
+      vi.fn(async () => Promise.reject(new Error("bad"))),
+    );
+    expect(await makeThumbnail(frame)).toBeNull();
+    vi.stubGlobal("createImageBitmap", undefined);
+    expect(await makeThumbnail(frame)).toBeNull();
   });
 });
