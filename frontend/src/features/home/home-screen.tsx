@@ -1,20 +1,17 @@
 "use client";
 
-import { Aperture } from "lucide-react";
+import { Aperture, Camera } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "@/features/auth/hooks";
+import { MoveBrowserGear } from "@/features/equipment/components/move-browser-gear";
+import { useKits } from "@/features/equipment/hooks";
 
 /** What is coming, by phase. Nothing here pretends to work before its phase ships. */
 const ROADMAP = [
   {
     phase: "Phase 4",
-    title: "My camera equipment",
-    text: "Your camera bodies and lenses, from verified specifications.",
-  },
-  {
-    phase: "Phase 5",
-    title: "More creative intents",
-    text: "Bokeh, freeze motion, motion blur, low light, landscape, portrait and wildlife.",
+    title: "Verified camera specifications",
+    text: "Catalogue cameras and lenses checked against their manufacturers' documents.",
   },
   {
     phase: "Phase 6",
@@ -52,6 +49,9 @@ export function HomeScreen() {
         </span>
       </Link>
 
+      <MoveBrowserGear />
+      <AddEquipmentPrompt />
+
       <section aria-labelledby="coming-next" className="grid gap-3">
         <h2 id="coming-next" className="text-sm font-medium">
           Being built
@@ -67,5 +67,27 @@ export function HomeScreen() {
         </ul>
       </section>
     </div>
+  );
+}
+
+/** Shown while the account has no saved equipment (PHASE-4-PLAN §14.3). */
+function AddEquipmentPrompt() {
+  const kits = useKits();
+  if (!kits.data || kits.data.length > 0) {
+    return null;
+  }
+  return (
+    <Link
+      href="/equipment/new"
+      className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      <Camera className="size-8 shrink-0 text-primary" aria-hidden />
+      <span className="grid gap-0.5">
+        <span className="font-medium">Add your camera</span>
+        <span className="text-sm text-muted-foreground">
+          Settings fit your own camera and lenses better than a generic profile.
+        </span>
+      </span>
+    </Link>
   );
 }

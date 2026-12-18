@@ -2,7 +2,13 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { problem, testGenericProfiles, testIntents, testRecommendation } from "@/test/fixtures";
+import {
+  problem,
+  testGenericProfiles,
+  testIntents,
+  testKit,
+  testRecommendation,
+} from "@/test/fixtures";
 import { server } from "@/test/msw-server";
 import { renderWithClient } from "@/test/render";
 import { saveEquipmentChoice } from "../equipment";
@@ -15,6 +21,7 @@ beforeEach(() => {
   server.use(
     http.get("*/api/v1/intents", () => HttpResponse.json(testIntents)),
     http.get("*/api/v1/equipment/generic-profiles", () => HttpResponse.json(testGenericProfiles)),
+    http.get("*/api/v1/equipment", () => HttpResponse.json([])),
     http.post("*/api/v1/recommendations", async ({ request }) => {
       const body = (await request.json()) as Record<string, unknown>;
       requests.push(body);
@@ -36,6 +43,70 @@ function renderPanel() {
   return renderWithClient(<RecommendationPanel sceneAnalysisId="analysis-1" />);
 }
 
+describe("RecommendationPanel with saved equipment", () => {
+  it("uses the default kit when nothing is chosen, with its lens's focal range", async () => {
+    const user = userEvent.setup();
+    server.use(http.get("*/api/v1/equipment", () => HttpResponse.json([testKit])));
+    renderPanel();
+
+    const picker = await screen.findByLabelText("Your equipment");
+    await waitFor(() => expect(picker).toHaveValue("saved:kit-1:0"));
+    expect(picker).toHaveAccessibleDescription(
+      "Camera: Verified specification. Lens: Unverified specification.",
+    );
+    const focal = screen.getByLabelText("Focal length (mm, optional)");
+    expect(focal).toHaveAccessibleDescription(expect.stringContaining("24–105 mm"));
+    await user.type(focal, "35");
+    await user.click(screen.getByRole("button", { name: "Get camera settings" }));
+    await waitFor(() =>
+      expect(requests[0]).toMatchObject({
+        equipment: { savedEquipmentId: "kit-1", lensIndex: 0 },
+        focalLengthMm: 35,
+      }),
+    );
+
+    // Another lens of the kit: a prime, so no focal-length field.
+    await user.selectOptions(picker, "saved:kit-1:1");
+    expect(screen.queryByLabelText("Focal length (mm, optional)")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Get camera settings" }));
+    await waitFor(() =>
+      expect(requests[1]?.equipment).toEqual({ savedEquipmentId: "kit-1", lensIndex: 1 }),
+    );
+  });
+
+  it("offers only usable lenses", async () => {
+    const broken = {
+      ...testKit,
+      lenses: [
+        { ...testKit.lenses[0], available: false, name: null, source: null },
+        testKit.lenses[1],
+      ],
+    };
+    server.use(http.get("*/api/v1/equipment", () => HttpResponse.json([broken])));
+    renderPanel();
+    await waitFor(() =>
+      expect(screen.getByLabelText("Your equipment")).toHaveValue("saved:kit-1:1"),
+    );
+    expect(screen.queryByRole("option", { name: /24-105/ })).toBeNull();
+  });
+
+  it("forgets a saved kit that is gone, and shows the error", async () => {
+    const user = userEvent.setup();
+    saveEquipmentChoice({ kind: "saved", equipmentId: "gone", lensIndex: 0 });
+    server.use(
+      // The kit list failed to load, so the remembered kit is tried.
+      http.get("*/api/v1/equipment", () => problem(503, "SERVICE_UNAVAILABLE", "Down.")),
+      http.post("*/api/v1/recommendations", () =>
+        problem(404, "RESOURCE_NOT_FOUND", "Saved equipment not found."),
+      ),
+    );
+    renderPanel();
+    await user.click(await screen.findByRole("button", { name: "Get camera settings" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Saved equipment not found.");
+    await waitFor(() => expect(window.localStorage.getItem("scenesense.equipment.v1")).toBeNull());
+  });
+});
+
 describe("RecommendationPanel", () => {
   it("asks for the equipment first, then gets settings for the default intent", async () => {
     const user = userEvent.setup();
@@ -43,13 +114,13 @@ describe("RecommendationPanel", () => {
 
     const button = screen.getByRole("button", { name: "Get camera settings" });
     expect(button).toBeDisabled();
-    expect(screen.getByRole("link", { name: "Or enter your own camera and lens" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Manage my equipment" })).toHaveAttribute(
       "href",
       "/profile#equipment",
     );
 
     await screen.findByRole("option", { name: "APS-C camera, kit zoom" });
-    await user.selectOptions(screen.getByLabelText("Your equipment"), "aps-c-kit-zoom");
+    await user.selectOptions(screen.getByLabelText("Your equipment"), "generic:aps-c-kit-zoom");
     expect(await screen.findByText("APS-C camera, kit zoom")).toBeInTheDocument();
     const intent = await screen.findByRole("combobox", { name: "Creative intent" });
     expect(intent).toHaveValue("BALANCED");

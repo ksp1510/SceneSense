@@ -4,7 +4,8 @@ import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { useLogout, useSession } from "@/features/auth/hooks";
-import { EquipmentSettings } from "@/features/recommendations/components/equipment-settings";
+import { MoveBrowserGear } from "@/features/equipment/components/move-browser-gear";
+import { MyEquipment } from "@/features/equipment/components/my-equipment";
 
 const EXPERIENCE_LABELS = {
   BEGINNER: "Beginner",
@@ -42,13 +43,13 @@ export function ProfileScreen() {
         </dl>
       </section>
 
-      <EquipmentSettings />
+      <MoveBrowserGear />
+      <MyEquipment />
 
       <section className="grid gap-1 rounded-xl border border-dashed border-border p-5 text-sm">
-        <p className="font-medium">Camera catalogue and preferences</p>
+        <p className="font-medium">Preferences</p>
         <p className="text-muted-foreground">
-          Choosing your exact camera and lens from verified specifications arrives in Phase 4.
-          Editing preferences comes with it.
+          Editing your preferences isn&apos;t available yet; no phase plans it so far.
         </p>
       </section>
 

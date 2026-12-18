@@ -1,0 +1,48 @@
+{
+  "id": "canon-rf24-105mm-f4-7-1-is-stm",
+  "manufacturer": "CANON",
+  "manufacturerName": "Canon",
+  "model": "RF24-105mm F4-7.1 IS STM",
+  "lensMount": "CANON_RF",
+  "coverage": "FULL_FRAME",
+  "optics": {
+    "focalLengthMinimumMm": 24.0,
+    "focalLengthMaximumMm": 105.0,
+    "maximumApertureWide": 4.0,
+    "maximumApertureTele": 7.1,
+    "source": "spec"
+  },
+  "minimumAperture": {
+    "wide": 22.0,
+    "tele": 40.0,
+    "source": "museum"
+  },
+  "stabilisation": {
+    "presence": "YES",
+    "ratedStops": 5.0,
+    "source": "spec"
+  },
+  "sources": [
+    {
+      "key": "museum",
+      "url": "https://global.canon/en/c-museum/product/rf490.html",
+      "title": "RF24-105mm F4-7.1 IS STM - Canon Camera Museum",
+      "documentVersion": null,
+      "region": null,
+      "retrievedOn": "2026-12-18"
+    },
+    {
+      "key": "spec",
+      "url": "https://downloads.canon.com/nw/camera/products/lenses/rf-24-105mm-f4-7-1-is-stm/specs/rf24-105-is-stm-specifications.pdf",
+      "title": "RF24-105mm F4-7.1 IS STM specifications (Canon USA PDF)",
+      "documentVersion": null,
+      "region": "US",
+      "retrievedOn": "2026-12-18"
+    }
+  ],
+  "verification": {
+    "status": "UNVERIFIED",
+    "verifiedOn": null,
+    "retired": false
+  }
+}
