@@ -57,6 +57,19 @@ public class SceneAnalysisService {
   }
 
   public SceneAnalysis create(String userId, MultipartFile file, String additionalContext) {
+    return create(userId, file, additionalContext, null, false);
+  }
+
+  /**
+   * @param thumbnailFile a small thumbnail, kept only when {@code keepThumbnail} is true: the
+   *     user's consent for this analysis (PHASE-7-PLAN H4)
+   */
+  public SceneAnalysis create(
+      String userId,
+      MultipartFile file,
+      String additionalContext,
+      MultipartFile thumbnailFile,
+      boolean keepThumbnail) {
     users.requireActive(userId);
     RateLimiter.Decision decision =
         rateLimiter.tryAcquire(properties.perUser(), "analysis:user:" + userId);
@@ -69,6 +82,7 @@ public class SceneAnalysisService {
     }
     String context = normaliseContext(additionalContext);
     SceneImage image = imageValidator.validate(file);
+    SceneAnalysis.Thumbnail thumbnail = thumbnail(thumbnailFile, keepThumbnail);
 
     Instant started = clock.instant();
     SceneAnalysisProvider.Result result;
@@ -96,7 +110,10 @@ public class SceneAnalysisService {
                 result.call().model(),
                 SceneFactsVersions.PROMPT,
                 SceneFactsVersions.SCHEMA,
-                result.call().responseId()));
+                result.call().responseId(),
+                null,
+                thumbnail,
+                null));
     record(userId, Outcome.SUCCESS, result.call(), started, saved.id());
     return saved;
   }
@@ -107,6 +124,25 @@ public class SceneAnalysisService {
         .findByIdAndUserId(id, userId)
         .orElseThrow(
             () -> new ApiException(ErrorCode.RESOURCE_NOT_FOUND, "Scene analysis not found."));
+  }
+
+  /** Checked before the paid model call, so a bad thumbnail costs nothing. */
+  private SceneAnalysis.Thumbnail thumbnail(MultipartFile file, boolean keep) {
+    boolean sent = file != null && !file.isEmpty();
+    if (sent && !keep) {
+      throw ApiException.validation(
+          "thumbnail", "A thumbnail is only kept when you choose to keep one.");
+    }
+    if (keep && !sent) {
+      throw ApiException.validation(
+          "thumbnail", "Choosing to keep a thumbnail needs the thumbnail.");
+    }
+    if (!sent) {
+      return null;
+    }
+    SceneImage image = imageValidator.validateThumbnail(file);
+    return new SceneAnalysis.Thumbnail(
+        image.mimeType(), image.width(), image.height(), image.bytes().length, image.bytes());
   }
 
   private String normaliseContext(String raw) {

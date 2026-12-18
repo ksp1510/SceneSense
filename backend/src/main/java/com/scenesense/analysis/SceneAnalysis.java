@@ -6,8 +6,9 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
- * A completed scene analysis. The image itself is never stored (PROJECT-INSTRUCTIONS §9); only its
- * dimensions and size are kept. Indexes are declared in {@code IndexInitializer}.
+ * A completed scene analysis. The captured frame is never stored (PROJECT-INSTRUCTIONS §9); only
+ * its dimensions and size are kept, plus a small thumbnail when the user asked to keep one for this
+ * analysis (PHASE-7-PLAN H4). Indexes are declared in {@code IndexInitializer}.
  *
  * @param model the model the provider reports having used
  * @param promptVersion see {@link com.scenesense.analysis.scene.SceneFactsVersions}
@@ -24,7 +25,17 @@ public record SceneAnalysis(
     String model,
     String promptVersion,
     String schemaVersion,
-    String providerResponseId) {
+    String providerResponseId,
+    String note,
+    Thumbnail thumbnail,
+    Instant updatedAt) {
 
   public record ImageInfo(String mimeType, int width, int height, long bytes) {}
+
+  /** A thumbnail kept with the user's consent; {@code data} is left out of list queries. */
+  public record Thumbnail(String mimeType, int width, int height, long bytes, byte[] data) {}
+
+  public boolean hasThumbnail() {
+    return thumbnail != null;
+  }
 }

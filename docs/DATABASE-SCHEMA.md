@@ -58,7 +58,7 @@ One document per issued refresh token. The token itself is never stored.
 
 ## scene_analyses
 
-One document per successful analysis (Phase 3). **The image is never stored**: only its type, dimensions and size.
+One document per successful analysis (Phase 3). **The captured frame is never stored**: only its type, dimensions and size, plus a small thumbnail when the user chose to keep one for that analysis (Phase 7, PHASE-7-PLAN H4).
 
 | Field | Type | Notes |
 |---|---|---|
@@ -75,12 +75,40 @@ One document per successful analysis (Phase 3). **The image is never stored**: o
 | `promptVersion` | string | e.g. `scene-analysis.v1` |
 | `schemaVersion` | string | e.g. `scene-facts.v1` |
 | `providerResponseId` | string \| null | OpenAI response id, for support. Never returned to clients. |
+| `note` | string \| null | The user's note, ≤ 1,000 characters (Phase 7) |
+| `thumbnail` | object \| null | Only with consent: `{ mimeType: "image/jpeg", width, height, bytes, data: BinData }`, ≤ 320 px and 40 KB. Left out of list queries. |
+| `updatedAt` | date \| null | Last note or thumbnail change |
 
 | Index | Keys | Options |
 |---|---|---|
 | `ix_scene_analyses_user_created` | `{ userId: 1, createdAt: -1 }` | |
 
-Deletion controls and a retention policy arrive with history (Phase 7).
+Kept until the user deletes it (PHASE-7-PLAN H7). Deleting an analysis removes it with its `saved_recommendations`; its `ai_usage` records stay with `analysisId` set to null. "Delete all history" does the same for every analysis of the user.
+
+## saved_recommendations
+
+Recommendations the user chose to keep (Phase 7, PHASE-7-PLAN H2). Request and response are stored as plain documents, exactly as sent and returned, so later API changes can't alter them.
+
+| Field | Type | Notes |
+|---|---|---|
+| `_id` | ObjectId | |
+| `userId` | string | Owner. Every read and write is filtered by it. |
+| `sceneAnalysisId` | string | The analysis it belongs to (same owner) |
+| `request` | object | The `POST /recommendations` body as sent |
+| `response` | object | The engine's response when saved |
+| `intent`, `engineVersion` | string | From the response |
+| `intentVersion`, `heuristicsVersion` | int | From the response |
+| `equipmentLabel` | string | "camera with lens", from the response |
+| `favourite` | bool | |
+| `feedback` | object \| null | `{ outcomes: [string], comment: string \| null, updatedAt }`; stored for review only |
+| `createdAt`, `updatedAt` | date | |
+
+| Index | Keys | Options |
+|---|---|---|
+| `ix_saved_recommendations_user_analysis` | `{ userId: 1, sceneAnalysisId: 1, createdAt: -1 }` | |
+| `ix_saved_recommendations_user_favourite` | `{ userId: 1, favourite: 1, createdAt: -1 }` | |
+
+At most 50 per analysis. No images; no personal data beyond the gear the user entered.
 
 ## user_equipment
 

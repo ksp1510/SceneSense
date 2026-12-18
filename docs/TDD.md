@@ -1020,6 +1020,8 @@ Users must be informed:
 
 Review OpenAI API data handling and retention settings before production deployment.
 
+> **As built (Phase 7 step 7a):** the captured frame is sent to OpenAI for the analysis and never stored. Each analysis's scene facts and optional description are kept in the user's history until the user deletes them; a small thumbnail (≤ 320 px, ≤ 40 KB) is kept only when the user chooses to for that analysis. Saved recommendations keep the request and the response as shown. Deleting an analysis removes it with its saved recommendations, note, feedback and thumbnail; cost records stay without a link to it. Nothing expires automatically ([PHASE-7-PLAN](PHASE-7-PLAN.md) H4, H6, H7). The in-app wording comes with step 7b.
+
 ---
 
 ## 15. Performance and Cost Optimisation

@@ -12,6 +12,7 @@ import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
 import javax.imageio.stream.MemoryCacheImageInputStream;
 import org.springframework.stereotype.Component;
+import org.springframework.util.unit.DataSize;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
@@ -34,25 +35,51 @@ public class ImageValidator {
     this.properties = properties;
   }
 
+  /** Limits for one kind of upload: the captured frame or its optional thumbnail. */
+  private record Limits(String field, DataSize maxSize, int maxLongEdge, int minShortEdge) {}
+
+  private Limits frame() {
+    return new Limits(
+        "image", properties.maxImageSize(), properties.maxLongEdge(), properties.minShortEdge());
+  }
+
+  private Limits thumbnail() {
+    return new Limits(
+        "thumbnail", properties.thumbnailMaxSize(), properties.thumbnailMaxLongEdge(), 16);
+  }
+
   public SceneImage validate(MultipartFile file) {
+    return validate(file, frame());
+  }
+
+  /** The thumbnail kept with the user's consent (PHASE-7-PLAN H4), checked like the frame. */
+  public SceneImage validateThumbnail(MultipartFile file) {
+    return validate(file, thumbnail());
+  }
+
+  private SceneImage validate(MultipartFile file, Limits limits) {
     if (file == null || file.isEmpty()) {
-      throw ApiException.validation("image", "An image is required.");
+      throw ApiException.validation(limits.field(), "An image is required.");
     }
-    if (file.getSize() > properties.maxImageSize().toBytes()) {
-      throw tooLarge();
+    if (file.getSize() > limits.maxSize().toBytes()) {
+      throw tooLarge(limits);
     }
     byte[] bytes;
     try {
       bytes = file.getBytes();
     } catch (IOException e) {
-      throw ApiException.validation("image", "The image could not be read.");
+      throw ApiException.validation(limits.field(), "The image could not be read.");
     }
-    return validate(bytes);
+    return validate(bytes, limits);
   }
 
   SceneImage validate(byte[] bytes) {
-    if (bytes.length > properties.maxImageSize().toBytes()) {
-      throw tooLarge();
+    return validate(bytes, frame());
+  }
+
+  private SceneImage validate(byte[] bytes, Limits limits) {
+    if (bytes.length > limits.maxSize().toBytes()) {
+      throw tooLarge(limits);
     }
     if (!isJpeg(bytes)) {
       throw new ApiException(ErrorCode.UNSUPPORTED_MEDIA_TYPE, "Only JPEG images are accepted.");
@@ -67,7 +94,7 @@ public class ImageValidator {
       reader.setInput(in, true, true);
       int width = reader.getWidth(0);
       int height = reader.getHeight(0);
-      checkDimensions(width, height);
+      checkDimensions(width, height, limits);
       // The JDK decoder reports a truncated or corrupt stream as a warning and returns a partly
       // grey image; treat any warning as a failed decode.
       reader.addIIOReadWarningListener((source, warning) -> {
@@ -79,33 +106,33 @@ public class ImageValidator {
       if (e instanceof ApiException apiException) {
         throw apiException;
       }
-      throw ApiException.validation("image", "The image could not be decoded.");
+      throw ApiException.validation(limits.field(), "The image could not be decoded.");
     } finally {
       reader.dispose();
     }
   }
 
-  private void checkDimensions(int width, int height) {
+  private static void checkDimensions(int width, int height, Limits limits) {
     int longEdge = Math.max(width, height);
     int shortEdge = Math.min(width, height);
-    if (longEdge > properties.maxLongEdge()) {
+    if (longEdge > limits.maxLongEdge()) {
       throw ApiException.validation(
-          "image",
+          limits.field(),
           "The image is too large: at most %d pixels on the longest side."
-              .formatted(properties.maxLongEdge()));
+              .formatted(limits.maxLongEdge()));
     }
-    if (shortEdge < properties.minShortEdge()) {
+    if (shortEdge < limits.minShortEdge()) {
       throw ApiException.validation(
-          "image",
+          limits.field(),
           "The image is too small: at least %d pixels on the shortest side."
-              .formatted(properties.minShortEdge()));
+              .formatted(limits.minShortEdge()));
     }
   }
 
-  private ApiException tooLarge() {
+  private static ApiException tooLarge(Limits limits) {
     return new ApiException(
         ErrorCode.PAYLOAD_TOO_LARGE,
-        "The image exceeds %s.".formatted(properties.maxImageSize()),
+        "The image exceeds %s.".formatted(limits.maxSize()),
         List.of(),
         null);
   }

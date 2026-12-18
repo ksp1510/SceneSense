@@ -122,6 +122,87 @@ class SceneAnalysisIT extends IntegrationTest {
         });
   }
 
+  static MockMultipartFile thumbnail(byte[] bytes) {
+    return new MockMultipartFile("thumbnail", "thumb.jpg", "image/jpeg", bytes);
+  }
+
+  @Test
+  void keepsAThumbnailOnlyWithConsent() throws Exception {
+    when(provider.analyse(any(), any()))
+        .thenReturn(new SceneAnalysisProvider.Result(validFacts(), CALL));
+    byte[] thumb = TestImages.jpeg(320, 240);
+
+    String body =
+        mvc.perform(
+                multipart("/api/v1/scene-analyses")
+                    .file(jpeg())
+                    .file(thumbnail(thumb))
+                    .param("keepThumbnail", "true")
+                    .header(HttpHeaders.AUTHORIZATION, session.bearer()))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.hasThumbnail").value(true))
+            .andExpect(jsonPath("$.savedRecommendations").isEmpty())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    SceneAnalysis stored = mongo.findById(JsonPath.read(body, "$.id"), SceneAnalysis.class);
+    assertThat(stored.thumbnail().data()).isEqualTo(thumb);
+    assertThat(stored.thumbnail().width()).isEqualTo(320);
+
+    // Without consent nothing is kept: no thumbnail field, and the frame is never stored.
+    String plain =
+        mvc.perform(
+                multipart("/api/v1/scene-analyses")
+                    .file(jpeg())
+                    .header(HttpHeaders.AUTHORIZATION, session.bearer()))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.hasThumbnail").value(false))
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    assertThat(mongo.findById(JsonPath.read(plain, "$.id"), SceneAnalysis.class).thumbnail())
+        .isNull();
+  }
+
+  @Test
+  void refusesABadOrUnconsentedThumbnailBeforeCallingTheModel() throws Exception {
+    // Sent without consent.
+    mvc.perform(
+            multipart("/api/v1/scene-analyses")
+                .file(jpeg())
+                .file(thumbnail(TestImages.jpeg(320, 240)))
+                .header(HttpHeaders.AUTHORIZATION, session.bearer()))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.details[0].field").value("thumbnail"));
+    // Consent without a thumbnail.
+    mvc.perform(
+            multipart("/api/v1/scene-analyses")
+                .file(jpeg())
+                .param("keepThumbnail", "true")
+                .header(HttpHeaders.AUTHORIZATION, session.bearer()))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.details[0].field").value("thumbnail"));
+    // Bigger than a thumbnail.
+    mvc.perform(
+            multipart("/api/v1/scene-analyses")
+                .file(jpeg())
+                .file(thumbnail(TestImages.jpeg(640, 480)))
+                .param("keepThumbnail", "true")
+                .header(HttpHeaders.AUTHORIZATION, session.bearer()))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.details[0].field").value("thumbnail"));
+    // Not a JPEG.
+    mvc.perform(
+            multipart("/api/v1/scene-analyses")
+                .file(jpeg())
+                .file(thumbnail(TestImages.png(320, 240)))
+                .param("keepThumbnail", "true")
+                .header(HttpHeaders.AUTHORIZATION, session.bearer()))
+        .andExpect(status().isUnsupportedMediaType());
+    verifyNoInteractions(provider);
+    assertThat(mongo.findAll(SceneAnalysis.class)).isEmpty();
+  }
+
   @Test
   void anotherUsersAnalysisIsNotFound() throws Exception {
     when(provider.analyse(any(), any()))

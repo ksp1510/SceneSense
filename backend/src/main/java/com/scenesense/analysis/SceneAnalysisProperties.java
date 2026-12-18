@@ -19,6 +19,8 @@ import org.springframework.validation.annotation.Validated;
  * @param minShortEdge smallest accepted width or height, in pixels
  * @param maxContextLength longest optional scene description, in characters
  * @param perUser analyses allowed per user per period
+ * @param thumbnailMaxSize largest thumbnail kept with the user's consent (PHASE-7-PLAN H4)
+ * @param thumbnailMaxLongEdge largest thumbnail width or height, in pixels
  */
 @Validated
 @ConfigurationProperties("scenesense.analysis")
@@ -27,4 +29,6 @@ public record SceneAnalysisProperties(
     @Min(256) @Max(8192) int maxLongEdge,
     @Min(32) int minShortEdge,
     @Min(0) @Max(2000) int maxContextLength,
-    @Valid @NotNull RateLimitPolicy perUser) {}
+    @Valid @NotNull RateLimitPolicy perUser,
+    @NotNull DataSize thumbnailMaxSize,
+    @Min(64) @Max(1024) int thumbnailMaxLongEdge) {}
