@@ -1,0 +1,34 @@
+{
+  "intentId": "FREEZE_MOTION",
+  "version": 1,
+  "name": "Freeze motion",
+  "description": "A moving subject frozen sharp: a shutter speed one stop faster than usual, continuous focus and tracking.",
+  "isDefault": false,
+  "priorities": {
+    "subjectSharpness": 0.45,
+    "exposurePreservation": 0.20,
+    "depthOfField": 0.10,
+    "noiseControl": 0.15,
+    "naturalColor": 0.10
+  },
+  "adaptiveRules": [
+    { "condition": "LOW_LIGHT", "multiply": { "SUBJECT_SHARPNESS": 1.2 }, "reason": "In low light the temptation is a slower shutter speed; this intent prefers noise to blur." }
+  ],
+  "apertureStrategy": "SCENE_TARGET",
+  "apertureTarget": null,
+  "apertureReason": null,
+  "shakeMultiplier": 1.0,
+  "motionFloorMultiplier": 2.0,
+  "assumedMinimumMotion": "MODERATE",
+  "iso": { "ceilingStops": 2, "movingSubjectCeilingStops": 5, "lowLightCeilingStops": 5 },
+  "allowApertureOpening": true,
+  "prefersTripod": false,
+  "preferences": { "exposureMode": "SHUTTER_PRIORITY", "focusMode": "CONTINUOUS", "focusAreas": ["TRACKING", "ZONE"] },
+  "whenTooBright": "STOP_DOWN",
+  "blurTargets": null,
+  "sceneFit": { "anyOf": ["MOVING_SUBJECT"], "notice": "Nothing in the frame was seen moving. The settings guard against sudden movement, at least walking pace, which costs some ISO." },
+  "advice": [
+    { "code": "BURST", "message": "Use continuous (burst) shooting and pick the sharpest frame." },
+    { "code": "PREFOCUS", "message": "If you know where the action will be, focus there in advance and wait for the subject." }
+  ]
+}

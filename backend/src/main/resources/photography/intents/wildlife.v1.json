@@ -1,0 +1,34 @@
+{
+  "intentId": "WILDLIFE",
+  "version": 1,
+  "name": "Wildlife",
+  "description": "An animal or bird, sharp at the eye, often far away and unpredictable: the widest aperture, a fast shutter speed and animal detection.",
+  "isDefault": false,
+  "priorities": {
+    "subjectSharpness": 0.40,
+    "exposurePreservation": 0.20,
+    "depthOfField": 0.10,
+    "noiseControl": 0.20,
+    "naturalColor": 0.10
+  },
+  "adaptiveRules": [
+    { "condition": "LOW_LIGHT", "multiply": { "SUBJECT_SHARPNESS": 1.2 }, "reason": "Animals are most active at dawn and dusk; a sharp animal is worth some noise." }
+  ],
+  "apertureStrategy": "WIDE_OPEN",
+  "apertureTarget": null,
+  "apertureReason": "Long lenses gather little light, and animals rarely stay still, so the widest aperture buys the fastest shutter speed.",
+  "shakeMultiplier": 1.0,
+  "motionFloorMultiplier": 1.0,
+  "assumedMinimumMotion": "SLOW",
+  "iso": { "ceilingStops": 2, "movingSubjectCeilingStops": 5, "lowLightCeilingStops": 5 },
+  "allowApertureOpening": true,
+  "prefersTripod": false,
+  "preferences": { "exposureMode": null, "focusMode": "CONTINUOUS", "focusAreas": ["TRACKING", "ZONE"] },
+  "whenTooBright": "STOP_DOWN",
+  "blurTargets": null,
+  "sceneFit": { "anyOf": ["ANIMAL_SUBJECT"], "notice": "No animal or bird was detected, so the main subject is treated as wildlife that may move at any moment." },
+  "advice": [
+    { "code": "BURST", "message": "Use continuous (burst) shooting and pick the frame where the eye is sharpest." },
+    { "code": "KEEP_DISTANCE", "message": "Use your longest focal length and keep your distance; a relaxed animal moves less." }
+  ]
+}

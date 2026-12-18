@@ -91,7 +91,9 @@ describe("SceneResults", () => {
     renderResults();
     expect(screen.getByRole("heading", { level: 2, name: "Camera settings" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Get camera settings" })).toBeInTheDocument();
-    expect(await screen.findByRole("radio", { name: /Balanced/ })).toBeInTheDocument();
+    expect(await screen.findByRole("combobox", { name: "Creative intent" })).toHaveValue(
+      "BALANCED",
+    );
     expect(screen.queryByText(/Not available yet/)).toBeNull();
     expect(screen.queryByText(/f\/\d/)).toBeNull();
     expect(screen.queryByText(/ISO \d/)).toBeNull();

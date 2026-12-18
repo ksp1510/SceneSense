@@ -26,6 +26,7 @@ public record RecommendationResponse(
     EquipmentUsed equipment,
     List<SettingDto> settings,
     ShutterFloorDto shutterFloor,
+    ShutterTargetDto shutterTarget,
     MeteredExposureDto meteredExposure,
     List<NoticeDto> warnings,
     List<NoticeDto> assumptions,
@@ -66,6 +67,9 @@ public record RecommendationResponse(
       String tripodLimit,
       String explanation) {}
 
+  /** A blur intent's target shutter speed: a guideline, never the shutter speed itself. */
+  public record ShutterTargetDto(String value, String display, String kind, String explanation) {}
+
   public record MeteredExposureDto(String aperture, String shutter, String iso, double ev100) {}
 
   public record NoticeDto(String code, String message) {}
@@ -96,6 +100,13 @@ public record RecommendationResponse(
             focalLengthMm),
         r.settings().stream().map(RecommendationResponse::setting).toList(),
         shutterFloor(r.shutterFloor()),
+        r.shutterTarget() == null
+            ? null
+            : new ShutterTargetDto(
+                r.shutterTarget().code(),
+                r.shutterTarget().display(),
+                r.shutterTarget().kind().name(),
+                r.shutterTarget().explanation()),
         metered(r.meteredExposure()),
         notices(r.warnings()),
         notices(r.assumptions()),

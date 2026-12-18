@@ -1,0 +1,33 @@
+{
+  "intentId": "LOW_LIGHT",
+  "version": 1,
+  "name": "Low light",
+  "description": "A usable, sharp photograph when light is scarce, without flash: the widest aperture, a higher ISO and a steady camera.",
+  "isDefault": false,
+  "priorities": {
+    "subjectSharpness": 0.35,
+    "exposurePreservation": 0.20,
+    "depthOfField": 0.10,
+    "noiseControl": 0.25,
+    "naturalColor": 0.10
+  },
+  "adaptiveRules": [
+    { "condition": "MOVING_SUBJECT", "multiply": { "SUBJECT_SHARPNESS": 1.3 }, "reason": "A moving subject needs the shutter speed more than the image needs low noise." }
+  ],
+  "apertureStrategy": "WIDE_OPEN",
+  "apertureTarget": null,
+  "apertureReason": "Every stop of aperture is a stop less ISO or a shutter speed twice as fast, so the widest aperture comes first when light is scarce.",
+  "shakeMultiplier": 1.0,
+  "motionFloorMultiplier": 1.0,
+  "assumedMinimumMotion": null,
+  "iso": { "ceilingStops": 3, "movingSubjectCeilingStops": 5, "lowLightCeilingStops": 5 },
+  "allowApertureOpening": false,
+  "prefersTripod": true,
+  "preferences": { "exposureMode": null, "focusMode": null, "focusAreas": [] },
+  "whenTooBright": "STOP_DOWN",
+  "blurTargets": null,
+  "sceneFit": { "anyOf": ["LOW_LIGHT"], "notice": "The light doesn't look low in this frame. The settings still start wide open; with a meter reading, ISO falls back towards base if the light allows." },
+  "advice": [
+    { "code": "STEADY_BURST", "message": "Brace the camera against something solid, breathe out as you press the shutter, and take a short burst: one frame is often sharper than the rest." }
+  ]
+}

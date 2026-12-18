@@ -27,7 +27,15 @@ public final class PhotographyDataLoader {
   /** The configured intents. Others in {@link CreativeIntent} are refused until a file is added. */
   public static final List<String> INTENT_RESOURCES =
       List.of(
-          "photography/intents/balanced.v1.json", "photography/intents/maximum-sharpness.v1.json");
+          "photography/intents/balanced.v1.json",
+          "photography/intents/maximum-sharpness.v1.json",
+          "photography/intents/natural-landscape.v1.json",
+          "photography/intents/portrait.v1.json",
+          "photography/intents/low-light.v1.json",
+          "photography/intents/bokeh.v1.json",
+          "photography/intents/freeze-motion.v1.json",
+          "photography/intents/wildlife.v1.json",
+          "photography/intents/motion-blur.v1.json");
 
   private final JsonMapper mapper;
 

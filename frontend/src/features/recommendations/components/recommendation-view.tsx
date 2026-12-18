@@ -8,7 +8,7 @@ import type { Recommendation, SettingRecommendation } from "../schemas";
  * its status and its evidence. A value that needs a meter reading shows no number.
  */
 export function RecommendationView({ recommendation }: { recommendation: Recommendation }) {
-  const { equipment, shutterFloor } = recommendation;
+  const { equipment, shutterFloor, shutterTarget } = recommendation;
   return (
     <div className="grid gap-4">
       <p className="text-sm text-muted-foreground">
@@ -30,6 +30,19 @@ export function RecommendationView({ recommendation }: { recommendation: Recomme
           </li>
         ))}
       </ul>
+
+      {shutterTarget ? (
+        <section
+          aria-labelledby="shutter-target-title"
+          className="grid gap-1 rounded-xl border border-border bg-card p-4 text-sm"
+        >
+          <h3 id="shutter-target-title" className="font-medium">
+            Shutter speed for the blur: about{" "}
+            <span className="font-mono">{shutterTarget.display}</span>
+          </h3>
+          <p className="text-muted-foreground">{shutterTarget.explanation}</p>
+        </section>
+      ) : null}
 
       {shutterFloor ? (
         <section

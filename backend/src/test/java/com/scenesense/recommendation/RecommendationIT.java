@@ -185,12 +185,6 @@ class RecommendationIT extends IntegrationTest {
         .andExpect(status().isBadRequest())
         .andExpect(jsonPath("$.details[*].field", hasItem("focalLengthMm")));
 
-    recommend(
-            body(
-                "\"intent\": \"PORTRAIT\", \"equipment\": {\"genericProfileId\": \"aps-c-kit-zoom\"}"))
-        .andExpect(status().isBadRequest())
-        .andExpect(jsonPath("$.details[*].field", hasItem("intent")));
-
     recommend(body("\"intent\": \"NOT_AN_INTENT\", \"equipment\": {\"genericProfileId\": \"x\"}"))
         .andExpect(status().isBadRequest())
         .andExpect(jsonPath("$.code").value("MALFORMED_REQUEST"));
@@ -210,10 +204,11 @@ class RecommendationIT extends IntegrationTest {
   void listsTheConfiguredIntentsAndGenericProfiles() throws Exception {
     mvc.perform(get("/api/v1/intents").header(HttpHeaders.AUTHORIZATION, session.bearer()))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$", hasSize(2)))
+        .andExpect(jsonPath("$", hasSize(9)))
         .andExpect(jsonPath("$[0].id").value("BALANCED"))
         .andExpect(jsonPath("$[0].isDefault").value(true))
-        .andExpect(jsonPath("$[1].id").value("MAXIMUM_SHARPNESS"));
+        .andExpect(jsonPath("$[1].id").value("BOKEH"))
+        .andExpect(jsonPath("$[8].id").value("WILDLIFE"));
 
     mvc.perform(
             get("/api/v1/equipment/generic-profiles")

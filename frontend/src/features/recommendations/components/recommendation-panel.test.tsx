@@ -51,7 +51,9 @@ describe("RecommendationPanel", () => {
     await screen.findByRole("option", { name: "APS-C camera, kit zoom" });
     await user.selectOptions(screen.getByLabelText("Your equipment"), "aps-c-kit-zoom");
     expect(await screen.findByText("APS-C camera, kit zoom")).toBeInTheDocument();
-    expect(await screen.findByRole("radio", { name: /Balanced/ })).toBeChecked();
+    const intent = await screen.findByRole("combobox", { name: "Creative intent" });
+    expect(intent).toHaveValue("BALANCED");
+    expect(intent).toHaveAccessibleDescription(testIntents[0].description);
 
     await user.click(screen.getByRole("button", { name: "Get camera settings" }));
 
@@ -61,6 +63,12 @@ describe("RecommendationPanel", () => {
       equipment: { genericProfileId: "aps-c-kit-zoom" },
       intent: "BALANCED",
     });
+
+    // Another intent: its description replaces Balanced's, and the request names it.
+    await user.selectOptions(intent, "MAXIMUM_SHARPNESS");
+    expect(intent).toHaveAccessibleDescription(testIntents[1].description);
+    await user.click(screen.getByRole("button", { name: "Get camera settings" }));
+    await waitFor(() => expect(requests[1]?.intent).toBe("MAXIMUM_SHARPNESS"));
   });
 
   it("shows each setting with its status and evidence, and no shutter number before metering", async () => {

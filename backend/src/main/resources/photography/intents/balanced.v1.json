@@ -18,8 +18,17 @@
     { "condition": "HIGH_DYNAMIC_RANGE", "multiply": { "EXPOSURE_PRESERVATION": 1.5 }, "reason": "A high-contrast scene increases the importance of highlight preservation (Balanced spec §2.2)." }
   ],
   "apertureStrategy": "SCENE_TARGET",
+  "apertureTarget": null,
+  "apertureReason": null,
   "shakeMultiplier": 1.0,
+  "motionFloorMultiplier": 1.0,
+  "assumedMinimumMotion": null,
   "iso": { "ceilingStops": 2, "movingSubjectCeilingStops": 4, "lowLightCeilingStops": 4 },
   "allowApertureOpening": true,
-  "prefersTripod": false
+  "prefersTripod": false,
+  "preferences": { "exposureMode": null, "focusMode": null, "focusAreas": [] },
+  "whenTooBright": "STOP_DOWN",
+  "blurTargets": null,
+  "sceneFit": null,
+  "advice": []
 }

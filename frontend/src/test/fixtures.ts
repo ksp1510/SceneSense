@@ -211,6 +211,7 @@ export const testRecommendation: Recommendation = {
     tripodLimit: null,
     explanation: "Slower than this, hand-held shots may blur.",
   },
+  shutterTarget: null,
   meteredExposure: null,
   warnings: [],
   assumptions: [

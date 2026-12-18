@@ -90,6 +90,17 @@ export const recommendationSchema = z.object({
       explanation: z.string(),
     })
     .nullable(),
+  /** A blur intent's target: a guideline, never the shutter speed itself (ADR-0005). */
+  shutterTarget: z
+    .object({
+      value: z.string(),
+      display: z.string(),
+      kind: z.enum(["PANNING", "FLOWING", "NIGHT_LIGHTS"]),
+      explanation: z.string(),
+    })
+    .nullable()
+    // Absent from responses of an API older than this field (the deploy order isn't guaranteed).
+    .default(null),
   meteredExposure: z
     .object({ aperture: z.string(), shutter: z.string(), iso: z.string(), ev100: z.number() })
     .nullable(),

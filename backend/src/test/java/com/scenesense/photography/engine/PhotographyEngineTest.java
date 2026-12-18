@@ -27,6 +27,7 @@ import com.scenesense.photography.model.Setting;
 import com.scenesense.photography.model.SettingRecommendation;
 import com.scenesense.photography.model.SettingStatus;
 import com.scenesense.photography.model.ShutterFloor;
+import java.util.List;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -373,7 +374,14 @@ class PhotographyEngineTest {
 
     @Test
     void refusesAnUnconfiguredIntent() {
-      assertThatThrownBy(() -> recommend(portrait(), apsCKit(), CreativeIntent.BOKEH))
+      var loader = PhotographyFixtures.loader();
+      var balancedOnly =
+          new PhotographyEngine(
+              loader.intents(List.of("photography/intents/balanced.v1.json")), loader.heuristics());
+      assertThatThrownBy(() ->
+              balancedOnly.recommend(
+                  new RecommendationRequest(
+                      portrait(), apsCKit(), CreativeIntent.BOKEH, null, null)))
           .isInstanceOf(UnconfiguredIntentException.class);
     }
   }

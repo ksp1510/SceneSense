@@ -1,0 +1,34 @@
+{
+  "intentId": "NATURAL_LANDSCAPE",
+  "version": 1,
+  "name": "Natural landscape",
+  "description": "A true-to-life landscape: front-to-back depth, highlights and shadows kept, clean detail and natural colour.",
+  "isDefault": false,
+  "priorities": {
+    "subjectSharpness": 0.20,
+    "exposurePreservation": 0.30,
+    "depthOfField": 0.30,
+    "noiseControl": 0.15,
+    "naturalColor": 0.05
+  },
+  "adaptiveRules": [
+    { "condition": "HIGH_DYNAMIC_RANGE", "multiply": { "EXPOSURE_PRESERVATION": 1.5 }, "reason": "Bright skies clip first in a landscape, and clipped highlights can't be recovered." },
+    { "condition": "MOVING_SUBJECT", "multiply": { "SUBJECT_SHARPNESS": 1.3 }, "reason": "Wind in leaves or moving water can soften detail." }
+  ],
+  "apertureStrategy": "INTENT_TARGET",
+  "apertureTarget": { "fNumber": 8, "largeSensorFNumber": 11, "groupFNumber": null },
+  "apertureReason": "A landscape needs depth from the foreground to the horizon. f/8 (f/11 on full frame and larger sensors, which need a narrower aperture for the same depth) is the usual compromise between depth and the softening that diffraction causes at narrower apertures.",
+  "shakeMultiplier": 1.0,
+  "motionFloorMultiplier": 1.0,
+  "assumedMinimumMotion": null,
+  "iso": { "ceilingStops": 0, "movingSubjectCeilingStops": 2, "lowLightCeilingStops": 1 },
+  "allowApertureOpening": false,
+  "prefersTripod": true,
+  "preferences": { "exposureMode": null, "focusMode": null, "focusAreas": [] },
+  "whenTooBright": "STOP_DOWN",
+  "blurTargets": null,
+  "sceneFit": { "anyOf": ["LANDSCAPE_SCENE"], "notice": "This doesn't look like a landscape, so the settings treat the scene as one: deep depth of field at base ISO. For a close subject, Balanced or Portrait may suit better." },
+  "advice": [
+    { "code": "POLARISER", "message": "A circular polariser deepens blue skies and cuts reflections on water and leaves. Rotate it while looking through the viewfinder; it costs about 1–2 stops of light." }
+  ]
+}
