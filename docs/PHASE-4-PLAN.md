@@ -246,6 +246,8 @@ The frontend's response schemas accept the new evidence and source values. No sc
 
 **OM System (2026-12-18), all `UNVERIFIED`:** the OM-1 Mark II from OM SYSTEM's spec-sheet PDF (text extracted locally) and its online manual, and the M.Zuiko Digital ED 12-40mm F2.8 PRO II from OM SYSTEM's US product page. **The OM-5 waits:** its product pages redirect to OM SYSTEM's US shop, which no longer lists it (the OM-5 Mark II has replaced it), its spec PDF is refused (HTTP 403) and its manual exceeds the fetch size limit. The owner may choose to replace it with the OM-5 Mark II in §7.
 
+**Ricoh (2026-12-18), all `UNVERIFIED`:** from Ricoh Imaging's global spec pages. Entries: the PENTAX K mount; GR III and GR IIIx (with their built-in lenses), PENTAX K-3 Mark III; HD PENTAX-DA★16-50mmF2.8ED PLM AW. Points to check include: the GR III's fastest shutter depends on aperture (1/2500 recorded); single-shot AF isn't named as a GR mode, so only continuous and manual are recorded; the K-3 Mark III states one ISO range (100 to 1,600,000) without a native/extended split, so its native maximum is left empty.
+
 **Model change:** extended ISO may go to 3,280,000 (the D7500 extends to ISO 1,640,000); the native range stays capped at 819,200.
 
 **Model change:** a body with no mechanical shutter leaves the mechanical fields null and records `electronicSlowestSeconds` and `electronicFastestSeconds`; the engine then plans with the electronic range.

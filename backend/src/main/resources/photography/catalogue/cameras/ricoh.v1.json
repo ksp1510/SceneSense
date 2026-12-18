@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "manufacturer": "RICOH",
+  "cameras": [
+    {
+      "id": "ricoh-gr-iii",
+      "manufacturer": "RICOH",
+      "model": "GR III",
+      "type": "COMPACT",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": null,
+        "builtInLensId": "ricoh-gr-iii-lens",
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 102400,
+        "extendedMinimum": null,
+        "extendedMaximum": null,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.0004,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": null,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/",
+          "title": "Specifications / RICOH GR III/GR IIIx (Ricoh Imaging global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18 from Ricoh's GR III/GR IIIx spec page (both models on one page). Check: (1) 'Primary color filter CMOS. Size: 23.5mm x 15.6mm'. (2) 'ISO100～102400' (no extended range stated). (3) Shutter '1/4000 sec. - 30 sec. (Limit by aperture setting F2.8: 1/2500 sec, F5.6 or greater: 1/4000 sec.)'; 1/2500, the speed available at every aperture, is recorded as the fastest; 'Timed Exposure (10sec. - 20min.), Bulb, Time'. No electronic shutter is stated. (4) 'Sensor-shift shake reduction (SR)(3-axis)'; no rating stated. (5) Modes 'Program AE, Aperture Priority AE, Shutter Priority AE, Manual Exposure, Snap Distance Priority'. (6) Focus 'Auto-area AF, Auto-area AF (Center), Zone Select AF, Select AF, Pinpoint AF, Tracking AF, Continuous AF, MF, Snap ...': auto-area as wide, zone select as zone, select and pinpoint as single point, tracking; 'Face/Eye Detection ON, Use only in Auto-area, OFF' (eye detection on the GR III needs the latest firmware). Single-shot AF is not named as a mode, so it is not recorded; the area modes other than Continuous AF appear to focus once. (7) Metering 'Multi-segment, Center-weighted, Spot, Highlight-weighted'. (8) Formats 'RAW (DNG) 14bit, JPEG'; Bracketing in the drive modes. (9) The built-in 2 EV ND filter is not modelled."
+      }
+    },
+    {
+      "id": "ricoh-gr-iiix",
+      "manufacturer": "RICOH",
+      "model": "GR IIIx",
+      "type": "COMPACT",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": null,
+        "builtInLensId": "ricoh-gr-iiix-lens",
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 102400,
+        "extendedMinimum": null,
+        "extendedMaximum": null,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.0004,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": null,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/",
+          "title": "Specifications / RICOH GR III/GR IIIx (Ricoh Imaging global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18 from Ricoh's GR III/GR IIIx spec page (both models on one page). Check: (1) 'Primary color filter CMOS. Size: 23.5mm x 15.6mm'. (2) 'ISO100～102400' (no extended range stated). (3) Shutter '1/4000 sec. - 30 sec. (Limit by aperture setting F2.8: 1/2500 sec, F5.6 or greater: 1/4000 sec.)'; 1/2500, the speed available at every aperture, is recorded as the fastest; 'Timed Exposure (10sec. - 20min.), Bulb, Time'. No electronic shutter is stated. (4) 'Sensor-shift shake reduction (SR)(3-axis)'; no rating stated. (5) Modes 'Program AE, Aperture Priority AE, Shutter Priority AE, Manual Exposure, Snap Distance Priority'. (6) Focus 'Auto-area AF, Auto-area AF (Center), Zone Select AF, Select AF, Pinpoint AF, Tracking AF, Continuous AF, MF, Snap ...': auto-area as wide, zone select as zone, select and pinpoint as single point, tracking; 'Face/Eye Detection ON, Use only in Auto-area, OFF' (eye detection on the GR III needs the latest firmware). Single-shot AF is not named as a mode, so it is not recorded; the area modes other than Continuous AF appear to focus once. (7) Metering 'Multi-segment, Center-weighted, Spot, Highlight-weighted'. (8) Formats 'RAW (DNG) 14bit, JPEG'; Bracketing in the drive modes. (9) The built-in 2 EV ND filter is not modelled."
+      }
+    },
+    {
+      "id": "pentax-k-3-mark-iii",
+      "manufacturer": "RICOH",
+      "model": "PENTAX K-3 Mark III",
+      "type": "DSLR",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "PENTAX_K",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": null,
+        "extendedMinimum": null,
+        "extendedMaximum": 1600000,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": null,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/k-3-3/spec/",
+          "title": "Specifications | PENTAX K-3 Mark III (Ricoh Imaging global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Primary color filter, CMOS. Size: 23.3 x 15.5 (mm)'; 'PENTAX KAF2 bayonet mount'. (2) ISO 'ISO AUTO/100 to 1600000' with no native/extended split: 100 is recorded as the native minimum, 1,600,000 as the extended maximum, and the native maximum is left empty (the engine fills it from the generic APS-C profile and says so). (3) Shutter 'Auto:1/8000 to 30 sec., Manual:1/8000 to 30 sec., Bulb (Timed exposure ... 1 sec. to 20min.)'; the electronic shutter is used only for Pixel Shift. (4) 'Sensor-shift shake reduction \"SR II\"(5-axis)'; no rating stated. (5) Modes include 'Program, Sensitivity Priority, Shutter Priority, Aperture Priority, Shutter & Aperture Priority, Manual, Bulb'. (6) 'AF mode Single AF (AF.S), Continuous AF (AF.C)' (viewfinder); manual focus is not listed. AF points 'Auto Area, Zone Select, Select, Expanded Area(S, M, L), Select(S), Spot': auto area as wide, zone select as zone, select and spot as single point; face detection is listed for live view only and is not recorded. (7) Metering 'Multi-segment, Center-weighted, Spot and Highlight-weighted'. (8) Formats 'RAW (PEF/DNG), JPEG'; 'Bracketing (2, 3 or 5 frames)'."
+      }
+    }
+  ]
+}

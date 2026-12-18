@@ -178,6 +178,31 @@
         "retired": false,
         "notes": "The S5II sheet gives 'L-Mount' on a full-frame sensor; only full-frame coverage is recorded (the sheet mentions APS-C/Super 35mm lenses but no crop factor)."
       }
+    },
+    {
+      "id": "PENTAX_K",
+      "name": "PENTAX K",
+      "manufacturer": "RICOH",
+      "accepts": [
+        "APS_C"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/k-3-3/spec/",
+          "title": "Specifications | PENTAX K-3 Mark III (Ricoh Imaging global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The K-3 Mark III (APS-C) takes 'KAF4, KAF3, KAF2 (power zoom compatible), KAF, KA mount lens'. Only APS-C coverage is recorded; full-frame K-mount lenses are added with a source."
+      }
     }
   ]
 }
