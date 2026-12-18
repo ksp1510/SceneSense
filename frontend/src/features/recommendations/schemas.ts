@@ -28,8 +28,16 @@ export const EVIDENCE = [
   "USER_METER_READING",
   "USER_INPUT",
   "GENERIC_PROFILE",
+  // From a catalogue entry nobody has checked yet: local review only (PHASE-4-PLAN D4).
+  "UNVERIFIED_EQUIPMENT_SPEC",
 ] as const;
-export const SPEC_SOURCE = ["MANUFACTURER_VERIFIED", "USER_INPUT", "GENERIC", "MOCK"] as const;
+export const SPEC_SOURCE = [
+  "MANUFACTURER_VERIFIED",
+  "MANUFACTURER_UNVERIFIED",
+  "USER_INPUT",
+  "GENERIC",
+  "MOCK",
+] as const;
 export const SENSOR_FORMAT = [
   "MEDIUM_FORMAT",
   "FULL_FRAME",

@@ -32,6 +32,7 @@ export const evidenceLabels: Record<Evidence, string> = {
   USER_METER_READING: "Your meter reading",
   USER_INPUT: "Your equipment details",
   GENERIC_PROFILE: "Generic profile",
+  UNVERIFIED_EQUIPMENT_SPEC: "Unverified specification",
 };
 
 export const sensorFormatLabels: Record<SensorFormat, string> = {

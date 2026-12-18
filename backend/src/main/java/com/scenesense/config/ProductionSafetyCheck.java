@@ -2,6 +2,7 @@ package com.scenesense.config;
 
 import com.scenesense.ai.OpenAiProperties;
 import com.scenesense.auth.AuthProperties;
+import com.scenesense.catalogue.CatalogueProperties;
 import com.scenesense.common.web.WebProperties;
 import com.scenesense.security.JwtProperties;
 import java.util.ArrayList;
@@ -24,18 +25,21 @@ public class ProductionSafetyCheck implements InitializingBean {
   private final AuthProperties auth;
   private final WebProperties web;
   private final OpenAiProperties openAi;
+  private final CatalogueProperties catalogue;
 
   public ProductionSafetyCheck(
       Environment environment,
       JwtProperties jwt,
       AuthProperties auth,
       WebProperties web,
-      OpenAiProperties openAi) {
+      OpenAiProperties openAi,
+      CatalogueProperties catalogue) {
     this.environment = environment;
     this.jwt = jwt;
     this.auth = auth;
     this.web = web;
     this.openAi = openAi;
+    this.catalogue = catalogue;
   }
 
   @Override
@@ -61,6 +65,9 @@ public class ProductionSafetyCheck implements InitializingBean {
     }
     if (!"https".equals(openAi.baseUrl().getScheme())) {
       problems.add("OPENAI_BASE_URL must use https");
+    }
+    if (catalogue.showUnverified()) {
+      problems.add("CATALOGUE_SHOW_UNVERIFIED must be false");
     }
     if (!problems.isEmpty()) {
       throw new IllegalStateException(

@@ -4,6 +4,23 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 4 step 1 (camera and lens catalogue foundation)
+
+- **Catalogue as versioned files** ([ADR-0009](docs/adr/0009-catalogue-in-repo-files.md), [PHASE-4-PLAN](docs/PHASE-4-PLAN.md)): bodies, lenses and mounts under `photography/catalogue/`, loaded strictly at startup. Each value group cites a manufacturer source (URL, title, document version, region, date retrieved). Each entry is `UNVERIFIED` or `VERIFIED` (by whom and when), and can be retired. Values the manufacturer doesn't state are null, never guessed. The production catalogue is empty until the first entries are verified (step 2).
+- **Compatibility:** a lens is offered only for bodies whose mount takes its coverage natively (no adapters); APS-C lenses on full-frame bodies only where the manufacturer documents the crop mode; compacts and bridge cameras with their built-in lens.
+- **Into the engine:** a catalogue pairing becomes the engine's camera and lens. Only a fully verified pairing gives `EQUIPMENT_SPEC` evidence. Unverified entries give the new `UNVERIFIED_EQUIPMENT_SPEC` and an `UNVERIFIED_EQUIPMENT` notice (ADR-0005 amended). Unstated values come from the generic floor with an `EQUIPMENT_VALUES_FILLED` notice, plus `GENERIC_PROFILE` evidence when a filled value is an ISO or shutter limit. New notices `CROP_MODE` and `ELECTRONIC_SHUTTER_AVAILABLE`.
+- **API:** `GET /api/v1/manufacturers`, `/cameras` (filter by manufacturer and type, search), `/cameras/{id}`, `/lenses` (optionally for a body, with crop mode), `/lenses/{id}`.
+- **`CATALOGUE_SHOW_UNVERIFIED`** offers unchecked entries for local review. The `prod` profile refuses to start with it on.
+- **Tests:** `CatalogueTest` (19), `CatalogueMapperTest` (8, including every pairing across all intents), `CatalogueIT` (7) and `CatalogueUnverifiedIT` (1) against an example catalogue of test data; `ProductionSafetyCheckTest` covers the new setting.
+
+### Added: Phase 5 step 3 (the other seven creative intents)
+
+- **All nine intents are configured:** Natural landscape, Portrait, Low light, Bokeh, Freeze motion, Wildlife and Motion blur join Balanced and Maximum sharpness, each in its own versioned file (`photography/intents/*.v1.json`). Specification and the reason for every value: [docs/CREATIVE-INTENTS.md](docs/CREATIVE-INTENTS.md). The values are provisional rules of thumb awaiting the owner's review.
+- **New intent settings** (CREATIVE-INTENTS §2): aperture strategies `WIDE_OPEN` and `INTENT_TARGET` (an intent's own f-number, with larger-sensor and group variants); a motion-floor multiplier and an assumed minimum movement; preferred exposure mode, focus mode and focus areas, still limited by the camera; what to keep in too much light (`STOP_DOWN`, `KEEP_APERTURE`, `KEEP_SHUTTER`), with an ND filter strength from the meter reading; blur targets; a notice when the scene doesn't fit the intent; intent-specific advice.
+- **`shutterTarget` in the recommendation response:** a blur intent's target shutter speed (panning, flowing water, night lights), shown like the shutter floor. Without a meter reading, shutter speed itself is still never a number (ADR-0005). The web app defaults it to null for an older API.
+- **Intent picker is a dropdown** with the chosen intent's description, since nine radio buttons are too many on a phone.
+- **Tests:** `IntentBehaviourTest` (19: each intent's defining behaviour); `EngineEdgeCasesTest` now sweeps all nine intents (over 50,000 runs) and checks there's no shutter number without a meter reading; `PhotographyDataLoaderTest` and `RecommendationIT` expect all nine; results-screen, panel and end-to-end tests updated for the dropdown.
+
 ### Added: Phase 5 step 2 (camera settings in the app)
 
 - **Camera settings on the results screen:** after a scene analysis, choose the equipment and creative intent (Balanced or Maximum sharpness) and get the engine's settings. Each shows its status and what it's based on, with the reason, expected result, trade-offs and how to adjust it, plus the slowest safe shutter speed, alternatives, warnings and assumptions.

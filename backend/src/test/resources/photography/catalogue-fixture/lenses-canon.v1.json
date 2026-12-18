@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "manufacturer": "CANON",
+  "lenses": [
+    {
+      "id": "example-full-frame-zoom",
+      "manufacturer": "CANON",
+      "model": "Example 24-105mm F4 (test data)",
+      "lensMount": "EXAMPLE_MOUNT",
+      "coverage": "FULL_FRAME",
+      "optics": {
+        "focalLengthMinimumMm": 24,
+        "focalLengthMaximumMm": 105,
+        "maximumApertureWide": 4,
+        "maximumApertureTele": 4,
+        "minimumAperture": 22,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 5.0,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-full-frame-zoom-spec",
+          "title": "Example example-full-frame-zoom-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not a real product."
+      }
+    },
+    {
+      "id": "example-aps-c-zoom",
+      "manufacturer": "CANON",
+      "model": "Example 18-45mm F4.5-6.3 (test data)",
+      "lensMount": "EXAMPLE_MOUNT",
+      "coverage": "APS_C_CANON",
+      "optics": {
+        "focalLengthMinimumMm": 18,
+        "focalLengthMaximumMm": 45,
+        "maximumApertureWide": 4.5,
+        "maximumApertureTele": 6.3,
+        "minimumAperture": 32,
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-aps-c-zoom-spec",
+          "title": "Example example-aps-c-zoom-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not a real product."
+      }
+    },
+    {
+      "id": "example-unverified-prime",
+      "manufacturer": "CANON",
+      "model": "Example 50mm F1.8 (test data)",
+      "lensMount": "EXAMPLE_MOUNT",
+      "coverage": "FULL_FRAME",
+      "optics": {
+        "focalLengthMinimumMm": 50,
+        "focalLengthMaximumMm": 50,
+        "maximumApertureWide": 1.8,
+        "maximumApertureTele": 1.8,
+        "minimumAperture": 22,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "NO",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-unverified-prime-spec",
+          "title": "Example example-unverified-prime-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": null
+      }
+    },
+    {
+      "id": "example-compact-lens",
+      "manufacturer": "CANON",
+      "model": "Example built-in 28mm F2.8 (test data)",
+      "lensMount": "FIXED",
+      "coverage": "APS_C_CANON",
+      "optics": {
+        "focalLengthMinimumMm": 18.3,
+        "focalLengthMaximumMm": 18.3,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 2.8,
+        "minimumAperture": 16,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "NO",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-compact-lens-spec",
+          "title": "Example example-compact-lens-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not a real product."
+      }
+    }
+  ]
+}

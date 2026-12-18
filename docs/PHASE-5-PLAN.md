@@ -1,6 +1,6 @@
 # SceneSense: Phase 5 plan (photography intelligence)
 
-**Status:** Step 1 (the engine) implemented on 2026-12-17. The owner asked to start Phase 5 with `MAXIMUM_SHARPNESS` as the canonical intent name. Step 2 (API and screens) implemented on 2026-12-17 with both equipment options (§5, §6).
+**Status:** Step 1 (the engine) implemented on 2026-12-17. The owner asked to start Phase 5 with `MAXIMUM_SHARPNESS` as the canonical intent name. Step 2 (API and screens) implemented on 2026-12-17 with both equipment options (§5, §6). Step 3 (the other seven intents) implemented on 2026-12-18 to the specification in [CREATIVE-INTENTS](CREATIVE-INTENTS.md).
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3C, §4 and §6; [TDD](TDD.md) §6; [CREATIVE-INTENT-BALANCED](CREATIVE-INTENT-BALANCED.md); [ADR-0005](adr/0005-exposure-not-inferred-from-phone-imagery.md).
 
 ## 1. Scope
@@ -23,7 +23,7 @@
 | Item | Where |
 |---|---|
 | `POST /recommendations`, intent picker, settings screen, meter-reading input | Step 2 (§6), implemented |
-| The other seven intents (`BOKEH`, `FREEZE_MOTION`, `MOTION_BLUR`, `LOW_LIGHT`, `NATURAL_LANDSCAPE`, `PORTRAIT`, `WILDLIFE`) | Later, each needing a written spec like Balanced's. The engine refuses an unconfigured intent. |
+| The other seven intents (`BOKEH`, `FREEZE_MOTION`, `MOTION_BLUR`, `LOW_LIGHT`, `NATURAL_LANDSCAPE`, `PORTRAIT`, `WILDLIFE`) | Step 3, implemented: specified in [CREATIVE-INTENTS](CREATIVE-INTENTS.md). The engine still refuses an intent with no configuration file. |
 | Verified camera and lens data | Phase 4 (decision 2) |
 | Manufacturer names for modes (Av, A, Matrix, Evaluative) | With Phase 4's manufacturer data. The engine uses neutral names. |
 | Knowledge-base citations in explanations | Phase 6. Explanations are reason codes with templated text, so citations can be added. |
@@ -120,4 +120,4 @@ Related, to settle in step 2: values limited by a `GENERIC` or `MOCK` profile cu
 
 ### 6.4 Not in step 2
 
-Saved equipment on the server and the verified catalogue (Phase 4); the other seven intents; saving recommendations (Phase 7); knowledge-base citations (Phase 6).
+Saved equipment on the server and the verified catalogue (Phase 4); the other seven intents (step 3, implemented); saving recommendations (Phase 7); knowledge-base citations (Phase 6).

@@ -189,6 +189,7 @@ Response `200 OK`:
     { "setting": "SHUTTER_SPEED", "status": "REQUIRES_METERING", "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"], "value": null, "display": "…", "minimum": null, "maximum": null, "explanation": { "reason": "…" } }
   ],
   "shutterFloor": { "value": "…", "display": "1/80 s", "cause": "CAMERA_SHAKE", "handheldOnly": true, "tripodLimit": null, "explanation": "…" },
+  "shutterTarget": null,
   "meteredExposure": null,
   "warnings": [],
   "assumptions": [{ "code": "GENERIC_EQUIPMENT", "message": "…" }],
@@ -198,8 +199,9 @@ Response `200 OK`:
 ```
 
 - `settings`: one entry each for `SHOOTING_MODE`, `APERTURE`, `SHUTTER_SPEED`, `ISO`, `FOCUS_MODE`, `FOCUS_AREA`, `METERING`, `WHITE_BALANCE`, `EXPOSURE_COMPENSATION`. `status`: `FIXED`, `RANGE` (`minimum` and `maximum` set), `REQUIRES_METERING` (`value` null and no number in `display`), `UNSUPPORTED_BY_EQUIPMENT`.
-- `evidence`: `SCENE_INFERENCE`, `EQUIPMENT_SPEC` (manufacturer data only), `USER_METER_READING`, `USER_INPUT`, `GENERIC_PROFILE`.
-- `cameraSource`, `lensSource`: `MANUFACTURER_VERIFIED`, `USER_INPUT`, `GENERIC`.
+- `evidence`: `SCENE_INFERENCE`, `EQUIPMENT_SPEC` (verified manufacturer data only), `USER_METER_READING`, `USER_INPUT`, `GENERIC_PROFILE`, `UNVERIFIED_EQUIPMENT_SPEC` (a catalogue entry nobody has checked yet; only where unverified entries are switched on).
+- `cameraSource`, `lensSource`: `MANUFACTURER_VERIFIED`, `MANUFACTURER_UNVERIFIED`, `USER_INPUT`, `GENERIC`.
+- `shutterTarget`: only for a blur intent (`MOTION_BLUR`), otherwise null. `{ "value": "…", "display": "1/2 s", "kind": "FLOWING", "explanation": "…" }`, with `kind` one of `PANNING`, `FLOWING`, `NIGHT_LIGHTS`. A guideline for how slow to go for the effect, never the shutter speed itself: without a meter reading `SHUTTER_SPEED` is still `REQUIRES_METERING`.
 - `meteredExposure`: the reading as rounded, with its EV₁₀₀; null without a reading.
 
 | Status | Code | When |
@@ -210,11 +212,41 @@ Response `200 OK`:
 
 ### GET /intents
 
-The configured creative intents, default first: `[{ "id": "BALANCED", "name": "Balanced", "description": "…", "isDefault": true }, …]`.
+The configured creative intents, default first: `[{ "id": "BALANCED", "name": "Balanced", "description": "…", "isDefault": true }, …]`. All nine are configured ([CREATIVE-INTENTS](CREATIVE-INTENTS.md)).
 
 ### GET /equipment/generic-profiles
 
 The generic profiles (PHASE-5-PLAN S1): `id`, `name`, `description`, and the `camera` and `lens` values (conservative floors for the class, not any product's specification), so the web app can show them and pre-fill a user's own gear.
+
+## Camera and lens catalogue
+
+Read-only ([PHASE-4-PLAN §6.2](PHASE-4-PLAN.md#62-api)). Sign-in required. Only verified entries are offered unless `CATALOGUE_SHOW_UNVERIFIED` is on, for local review only; the `prod` profile refuses it. The catalogue is empty until the first entries are verified (Phase 4 step 2).
+
+### GET /manufacturers
+
+`[{ "id": "CANON", "name": "Canon" }, …]`: Canon, Sony, Nikon, Fujifilm, Panasonic, OM System, Ricoh.
+
+### GET /cameras
+
+Query, all optional: `manufacturer` (an id above), `type` (`DSLR`, `MIRRORLESS`, `COMPACT`, `BRIDGE`), `q` (≤ 80 characters; every word must appear in the manufacturer and model). Sorted by manufacturer, then model.
+
+```json
+[{ "id": "…", "manufacturer": "CANON", "manufacturerName": "Canon", "model": "…", "type": "MIRRORLESS",
+   "sensorFormat": "FULL_FRAME", "lensMount": "…", "builtInLensId": null,
+   "verification": { "status": "VERIFIED", "verifiedOn": "2026-12-19", "retired": false } }]
+```
+
+### GET /cameras/{id}
+
+One body. Every value is as the manufacturer states it, or `null` when not stated. Each group names the `source` it came from: `sensor`, `mount` (`lensMount` or `builtInLensId`; `autoCrop` lists the lens coverages the body crops for, with the crop factor), `iso` (native and extended), `shutter` (mechanical and electronic), `exposureModes`, `autofocus`, `metering`, `stabilisation`, `imageFormats`. `sources` lists `{ key, url, title, documentVersion, region, retrievedOn }`. Retired bodies still resolve, marked `retired`. 404 `RESOURCE_NOT_FOUND` for an unknown id, or for an unverified one while those are off.
+
+### GET /lenses
+
+Query, optional: `cameraId`, which returns only lenses the body takes natively (no adapters), with `cropMode` true where the body crops the frame for the lens; `q`, as for cameras. Built-in lenses are listed only with their camera. An unknown `cameraId` gets 400 on `cameraId`. Each item has `id`, `manufacturer`, `manufacturerName`, `model`, `lensMount` (`FIXED` for a built-in lens), `coverage`, the focal length range, the maximum aperture at each end, `cropMode` (null without `cameraId`) and `verification`.
+
+### GET /lenses/{id}
+
+One lens: the summary fields plus `optics` (focal lengths, maximum apertures, minimum aperture and `source`), `stabilisation` (or null), `sources` and `verification`.
 
 ## Health (public)
 

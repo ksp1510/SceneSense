@@ -67,6 +67,10 @@ scenesense:
     per-user:
       capacity: ${ANALYSIS_RATE_LIMIT_PER_USER_PER_HOUR:30}
       period: 1h
+  catalogue:
+    index: ${CATALOGUE_INDEX:photography/catalogue/index.v1.json}
+    # Offer entries nobody has checked yet (PHASE-4-PLAN D4): local review only, refused in prod.
+    show-unverified: ${CATALOGUE_SHOW_UNVERIFIED:false}
   ai:
     openai:
       api-key: ${OPENAI_API_KEY:}

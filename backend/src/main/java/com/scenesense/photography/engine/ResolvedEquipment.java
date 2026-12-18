@@ -104,12 +104,21 @@ public record ResolvedEquipment(
    * counts as {@link EvidenceSource#EQUIPMENT_SPEC}.
    */
   public Set<EvidenceSource> equipmentEvidence() {
-    return EnumSet.of(evidenceFor(profile.camera().source()), evidenceFor(profile.lens().source()));
+    EnumSet<EvidenceSource> evidence =
+        EnumSet.of(evidenceFor(profile.camera().source()), evidenceFor(profile.lens().source()));
+    // An ISO or shutter limit the manufacturer doesn't state came from the generic floor
+    // (PHASE-4-PLAN D6). Filled capabilities (RAW, bracketing, focus, metering) don't limit the
+    // exposure values, so they only appear in the notice.
+    if (profile.details().exposureLimitFilled()) {
+      evidence.add(EvidenceSource.GENERIC_PROFILE);
+    }
+    return evidence;
   }
 
   static EvidenceSource evidenceFor(SpecSource source) {
     return switch (source) {
       case MANUFACTURER_VERIFIED -> EvidenceSource.EQUIPMENT_SPEC;
+      case MANUFACTURER_UNVERIFIED -> EvidenceSource.UNVERIFIED_EQUIPMENT_SPEC;
       case USER_INPUT -> EvidenceSource.USER_INPUT;
       case GENERIC, MOCK -> EvidenceSource.GENERIC_PROFILE;
     };

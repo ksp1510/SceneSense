@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.scenesense.ai.OpenAiProperties;
 import com.scenesense.auth.AuthProperties;
+import com.scenesense.catalogue.CatalogueProperties;
 import com.scenesense.common.web.WebProperties;
 import com.scenesense.security.JwtProperties;
 import java.net.URI;
@@ -43,6 +44,10 @@ class ProductionSafetyCheckTest {
         null);
   }
 
+  private static CatalogueProperties catalogue(boolean showUnverified) {
+    return new CatalogueProperties("photography/catalogue/index.v1.json", showUnverified);
+  }
+
   private static MockEnvironment env(String profile) {
     var env = new MockEnvironment();
     env.setActiveProfiles(profile);
@@ -57,7 +62,8 @@ class ProductionSafetyCheckTest {
             jwt(true, null),
             auth(false),
             web(false),
-            openAi(null, "http://localhost:9999"));
+            openAi(null, "http://localhost:9999"),
+            catalogue(true));
     assertThatThrownBy(check::afterPropertiesSet)
         .isInstanceOf(IllegalStateException.class)
         .hasMessageContaining("allow-ephemeral-keys")
@@ -65,7 +71,8 @@ class ProductionSafetyCheckTest {
         .hasMessageContaining("refresh-cookie.secure")
         .hasMessageContaining("hsts-enabled")
         .hasMessageContaining("OPENAI_API_KEY")
-        .hasMessageContaining("OPENAI_BASE_URL");
+        .hasMessageContaining("OPENAI_BASE_URL")
+        .hasMessageContaining("CATALOGUE_SHOW_UNVERIFIED");
   }
 
   @Test
@@ -76,7 +83,8 @@ class ProductionSafetyCheckTest {
             jwt(false, "pem"),
             auth(true),
             web(true),
-            openAi("sk-test", "https://api.openai.com"));
+            openAi("sk-test", "https://api.openai.com"),
+            catalogue(false));
     assertThatCode(check::afterPropertiesSet).doesNotThrowAnyException();
   }
 
@@ -88,7 +96,8 @@ class ProductionSafetyCheckTest {
             jwt(true, null),
             auth(false),
             web(false),
-            openAi(null, "http://localhost:9999"));
+            openAi(null, "http://localhost:9999"),
+            catalogue(true));
     assertThatCode(check::afterPropertiesSet).doesNotThrowAnyException();
   }
 }

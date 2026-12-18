@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mounts": [
+    {
+      "id": "EXAMPLE_MOUNT",
+      "name": "Example mount (test data)",
+      "manufacturer": "CANON",
+      "accepts": ["FULL_FRAME", "APS_C_CANON"],
+      "source": "doc",
+      "sources": {
+        "doc": { "url": "https://example.com/mount", "title": "Example mount (test data)", "documentVersion": null, "region": null, "retrievedOn": "2026-12-18" }
+      },
+      "verification": { "status": "VERIFIED", "verifiedBy": "Test fixture", "verifiedOn": "2026-12-18", "retired": false, "notes": "Test data, not a real mount." }
+    }
+  ]
+}
