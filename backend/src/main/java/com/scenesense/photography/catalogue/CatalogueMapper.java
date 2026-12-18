@@ -55,13 +55,13 @@ public final class CatalogueMapper {
     var shutter = c.shutter();
     double slowest =
         value(
-            shutter == null ? null : shutter.mechanicalSlowestSeconds(),
+            shutter == null ? null : planningSlowest(shutter),
             floor.slowestShutterSeconds(),
             CameraField.SLOWEST_SHUTTER,
             filled);
     double fastest =
         value(
-            shutter == null ? null : shutter.mechanicalFastestSeconds(),
+            shutter == null ? null : planningFastest(shutter),
             floor.fastestShutterSeconds(),
             CameraField.FASTEST_SHUTTER,
             filled);
@@ -163,6 +163,21 @@ public final class CatalogueMapper {
             filled,
             pairing.cropMode(),
             electronic != null && electronic < fastest ? electronic : null));
+  }
+
+  /** The mechanical range (D8), or the electronic one on a body with no mechanical shutter. */
+  private static Double planningSlowest(CameraEntry.Shutter s) {
+    return electronicOnly(s) ? s.electronicSlowestSeconds() : s.mechanicalSlowestSeconds();
+  }
+
+  private static Double planningFastest(CameraEntry.Shutter s) {
+    return electronicOnly(s) ? s.electronicFastestSeconds() : s.mechanicalFastestSeconds();
+  }
+
+  private static boolean electronicOnly(CameraEntry.Shutter s) {
+    return s.mechanicalSlowestSeconds() == null
+        && s.mechanicalFastestSeconds() == null
+        && (s.electronicSlowestSeconds() != null || s.electronicFastestSeconds() != null);
   }
 
   /** The generic camera for this format (its values are the conservative floor), or any if none. */

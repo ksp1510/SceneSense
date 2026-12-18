@@ -33,6 +33,7 @@
       "shutter": {
         "mechanicalSlowestSeconds": 30,
         "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
         "electronicFastestSeconds": 3.125e-05,
         "bulb": true,
         "source": "spec"
@@ -135,6 +136,7 @@
       "shutter": {
         "mechanicalSlowestSeconds": 30,
         "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
         "electronicFastestSeconds": 3.125e-05,
         "bulb": true,
         "source": "spec"
@@ -298,6 +300,7 @@
       "shutter": {
         "mechanicalSlowestSeconds": 30,
         "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
         "electronicFastestSeconds": 3.125e-05,
         "bulb": true,
         "source": "spec"
@@ -400,6 +403,7 @@
       "shutter": {
         "mechanicalSlowestSeconds": 30,
         "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
         "electronicFastestSeconds": 3.125e-05,
         "bulb": true,
         "source": "spec"

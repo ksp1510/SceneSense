@@ -38,7 +38,7 @@ Phase 5 recommends settings from a generic profile or gear the user types in. Ph
 | D5 | Provenance | Each entry lists its sources (URL, title, document version or firmware, date retrieved), and **each field group cites one source**: ISO, shutter, autofocus, metering, stabilisation, formats, lens optics. | Specifications often come from more than one page (spec page and manual). A reviewer can check each value against the exact page. |
 | D6 | Values the manufacturer doesn't state | Left `null`, never guessed. The engine fills them from the generic floor for that sensor format, gives those values `GENERIC_PROFILE` evidence, and adds a notice naming them. | §5. Needs a small engine change: a source per limit rather than one per camera (§4.3). |
 | D7 | Adapters | Out of scope: a lens is offered only for bodies whose mount accepts it natively. | Adapter behaviour (autofocus, stabilisation, aperture control) varies and is rarely in a single manufacturer document. |
-| D8 | Shutter limits | Record mechanical and electronic shutter ranges separately. The engine uses the **mechanical** range; when the electronic shutter goes faster and the plan needs it, a notice says so, with its trade-off (rolling-shutter distortion, banding under artificial light). | Mechanical is the safe default every photographer can use. |
+| D8 | Shutter limits | Record mechanical and electronic shutter ranges separately. The engine uses the **mechanical** range (on a body with no mechanical shutter, the electronic range); when the electronic shutter goes faster and the plan needs it, a notice says so, with its trade-off (rolling-shutter distortion, banding under artificial light). | Mechanical is the safe default every photographer can use. |
 | D9 | ISO | Native range only (as the engine assumes today). Extended ISO is recorded but never recommended. | Matches `CameraSpec`'s existing contract. |
 | D10 | Saved equipment limits | Up to 10 saved kits per user, each one body with up to 10 lenses; one is the default. | Bounds a document's size; well above normal use. |
 
@@ -68,7 +68,7 @@ backend/src/main/resources/photography/catalogue/
   "lensMount": "CANON_RF",
   "builtInLensId": null,
   "iso": { "nativeMinimum": 0, "nativeMaximum": 0, "extendedMaximum": null, "source": "spec" },
-  "shutter": { "mechanicalSlowestSeconds": 0, "mechanicalFastestSeconds": 0, "electronicFastestSeconds": null, "bulb": true, "source": "spec" },
+  "shutter": { "mechanicalSlowestSeconds": 0, "mechanicalFastestSeconds": 0, "electronicSlowestSeconds": null, "electronicFastestSeconds": null, "bulb": true, "source": "spec" },
   "exposureModes": { "values": ["…"], "source": "manual" },
   "autofocus": { "focusModes": ["…"], "focusAreas": ["…"], "subjectDetection": ["…"], "source": "spec" },
   "metering": { "values": ["…"], "source": "spec" },
@@ -235,6 +235,10 @@ The frontend's response schemas accept the new evidence and source values. No sc
 | Canon RF mount | EOS R50 spec sheet | Only RF-S (APS-C) coverage recorded so far; full-frame coverage is added with the first full-frame RF entry |
 | Canon EOS R50 | EOS R50 spec-sheet PDF, linked from Canon USA's R50 page | The sheet says "APS-C CMOS sensor" but its "Screen Size" row reads 36.0 × 24.0 mm; the electronic first-curtain range is recorded as the mechanical range; manual focus not stated |
 | Canon RF-S18-45mm F4.5-6.3 IS STM | Canon USA product page; Canon Camera Museum page | Maximum apertures come from the model name; minimum aperture f/18 at 18 mm (museum) against "f/32" (Canon USA) |
+
+**Sony (2026-12-18), all `UNVERIFIED`:** sony.com refuses automated fetches but its USA support spec pages and the helpguide.sony.net help guides read in the browser. Entries: the E mount; ZV-E10 II, α6700, α7 IV, RX10 IV (with its built-in lens); the E PZ 16-50mm F3.5-5.6 OSS II and FE 28-70mm F3.5-5.6 OSS. Points to check include: the ZV-E10 II has only an electronic shutter; the RX10 IV's mechanical fastest speed depends on aperture (1/1000 recorded, the speed available at every aperture); Sony's minimum-aperture ranges ("22-36") are read wide end first; and Sony's menu names are mapped to the engine's (each mapping is in the entry's notes).
+
+**Model change:** a body with no mechanical shutter leaves the mechanical fields null and records `electronicSlowestSeconds` and `electronicFastestSeconds`; the engine then plans with the electronic range.
 
 **Model change:** the lens's minimum aperture is now its own group with a value for each end (§3.3), because the pilot lens's sources state it separately and it changes along the zoom.
 

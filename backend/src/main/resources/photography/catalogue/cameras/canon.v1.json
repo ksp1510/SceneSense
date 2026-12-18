@@ -28,6 +28,7 @@
       "shutter": {
         "mechanicalSlowestSeconds": 30,
         "mechanicalFastestSeconds": 0.00025,
+        "electronicSlowestSeconds": 30,
         "electronicFastestSeconds": 0.000125,
         "bulb": true,
         "source": "spec"
@@ -92,7 +93,7 @@
         "verifiedBy": null,
         "verifiedOn": null,
         "retired": false,
-        "notes": "Drafted 2026-12-18 from the PDF text. Check: (1) sensor format APS_C_CANON: the sheet says 'APS-C CMOS sensor' but its 'Screen Size' row reads 'Approx. 36.0 x 24.0 mm', which contradicts it; the 1.6x Canon APS-C crop factor is not stated in this source. (2) Shutter: the sheet lists only 'Electronic 1st-curtain shutter: 1/4000th sec \u2013 30 seconds' and 'Electronic shutter: 1/8000th sec \u2013 30 seconds'; the first is recorded as the mechanical range the engine plans with. (3) Focus modes: One-Shot AF and Servo AF are stated; manual focus is not stated, so it is not listed. (4) Focus areas: Spot/1-point AF as single point, Expand and Flexible Zone AF as zone, Whole area AF as wide, 'Face Detect + Tracking AF' as tracking, People with eye detection as face/eye, Animals (dogs/cats/birds) as animal. (5) Metering: Evaluative, Spot and Center-weighted average; Partial has no engine equivalent and is left out. (6) Formats: JPEG, HEIF, RAW, C-RAW (C-RAW counted as RAW). (7) Bracketing: 'AEB \u00b13 stops'."
+        "notes": "Drafted 2026-12-18 from the PDF text. Check: (1) sensor format APS_C_CANON: the sheet says 'APS-C CMOS sensor' but its 'Screen Size' row reads 'Approx. 36.0 x 24.0 mm', which contradicts it; the 1.6x Canon APS-C crop factor is not stated in this source. (2) Shutter: the sheet lists only 'Electronic 1st-curtain shutter: 1/4000th sec – 30 seconds' and 'Electronic shutter: 1/8000th sec – 30 seconds'; the first is recorded as the mechanical range the engine plans with. (3) Focus modes: One-Shot AF and Servo AF are stated; manual focus is not stated, so it is not listed. (4) Focus areas: Spot/1-point AF as single point, Expand and Flexible Zone AF as zone, Whole area AF as wide, 'Face Detect + Tracking AF' as tracking, People with eye detection as face/eye, Animals (dogs/cats/birds) as animal. (5) Metering: Evaluative, Spot and Center-weighted average; Partial has no engine equivalent and is left out. (6) Formats: JPEG, HEIF, RAW, C-RAW (C-RAW counted as RAW). (7) Bracketing: 'AEB ±3 stops'."
       }
     }
   ]

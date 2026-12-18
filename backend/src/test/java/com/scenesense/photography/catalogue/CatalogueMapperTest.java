@@ -172,6 +172,23 @@ class CatalogueMapperTest {
   }
 
   @Test
+  void aBodyWithOnlyAnElectronicShutterPlansWithItsElectronicRange() {
+    // The Sony ZV-E10 II states only an electronic shutter, 1/8000 to 30 s.
+    Catalogue real =
+        PhotographyFixtures.loader()
+            .catalogue(
+                com.scenesense.photography.engine.PhotographyDataLoader.CATALOGUE_INDEX_RESOURCE);
+    var camera = real.camera("sony-zv-e10-ii", true).orElseThrow();
+    var lens = real.lens("sony-e-pz-16-50mm-f3-5-5-6-oss-ii", true).orElseThrow();
+    var gear = mapper.profile(real.pairing(camera, lens, true).orElseThrow());
+    assertThat(gear.camera().fastestShutterSeconds()).isEqualTo(1 / 8000.0);
+    assertThat(gear.camera().slowestShutterSeconds()).isEqualTo(30);
+    assertThat(gear.details().filledFromGeneric())
+        .doesNotContain(CameraField.SLOWEST_SHUTTER, CameraField.FASTEST_SHUTTER);
+    assertThat(gear.details().electronicFastestShutterSeconds()).isNull();
+  }
+
+  @Test
   void aCompactUsesItsBuiltInLens() {
     var gear = profile("example-compact", "example-compact-lens");
 

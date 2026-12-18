@@ -25,6 +25,32 @@
         "retired": false,
         "notes": "Only RF-S (APS-C) coverage is recorded so far: the EOS R50 sheet lists 'Canon RF lens group (including RF-S lenses)' on an APS-C body. Full-frame RF coverage is added with the first full-frame RF lens or body, with its own source."
       }
+    },
+    {
+      "id": "SONY_E",
+      "name": "Sony E",
+      "manufacturer": "SONY",
+      "accepts": [
+        "APS_C",
+        "FULL_FRAME"
+      ],
+      "source": "apsc",
+      "sources": {
+        "apsc": {
+          "url": "https://helpguide.sony.net/ilc/2110/v1/en/contents/TP1000616692.html",
+          "title": "ILCE-7M4 Help Guide: APS-C S35 (Super 35mm) Shooting",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Full-frame (FE) and APS-C lenses: the α7 IV, a full-frame E-mount body, can 'use an APS-C size dedicated lens' (help guide APS-C S35 page). Lens pages give the format per lens: SEL2870 '35 mm full frame', SELP16502 'APS-C'."
+      }
     }
   ]
 }
