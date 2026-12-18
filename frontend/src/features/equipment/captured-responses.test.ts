@@ -39,5 +39,10 @@ describe("captured catalogue and saved-equipment responses", () => {
   it("parses a recommendation for a saved kit", () => {
     const parsed = recommendationSchema.parse(savedKitRecommendation);
     expect(parsed.equipment.cameraSource).toBe("MANUFACTURER_UNVERIFIED");
+    // A catalogue camera: the maker's own names for the named settings, unverified for now.
+    const mode = parsed.settings.find((s) => s.setting === "SHOOTING_MODE");
+    expect(mode?.manufacturerTerm).toMatchObject({ name: "Av", verification: "UNVERIFIED" });
+    const aperture = parsed.settings.find((s) => s.setting === "APERTURE");
+    expect(aperture?.manufacturerTerm).toBeNull();
   });
 });

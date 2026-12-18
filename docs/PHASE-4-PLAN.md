@@ -336,7 +336,7 @@ Step 3b delivered §14.3. These details differ from the plan or add to it:
 A remembered kit that is deleted or changed elsewhere is forgotten when a recommendation reports it missing, and the default kit or a fresh choice is used next. Sign-out clears the cached kits, so the next person on the device never sees them. The Playwright tests ran locally with an installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`). The request bodies the app builds (a catalogue kit with a described lens, browser gear moved to the account) were also sent to a local API with the real catalogue: create, rename, make default and delete behaved as specified, and the responses parsed with the app's schemas.
 
 
-## 15. Step 4 plan: manufacturer names (proposed 2026-12-18)
+## 15. Step 4 plan: manufacturer names (approved 2026-12-18)
 
 Step 4 delivers §5: a recommendation for a catalogue camera shows the manufacturer's own name next to the neutral term, for example "Aperture priority (Av)" on a Canon body and "Evaluative metering (Matrix)" on a Nikon. Generic and user-entered equipment keep the neutral terms. The engine is unchanged: names are labels added to its output, never inputs to it.
 
@@ -371,4 +371,25 @@ Step 4 delivers §5: a recommendation for a catalogue camera shows the manufactu
 - Names in explanation text: explanations keep the neutral wording, so they read correctly for any camera.
 - Menu paths ("Shooting menu 3 → Metering"): useful, but they differ per body and firmware and belong with the knowledge engine (Phase 6).
 
-Step 4 needs your approval of N1–N5 before work starts. Phase 4 is then complete once step 4 is built and at least one body and lens per manufacturer is `VERIFIED`.
+N1–N5 approved 2026-12-18. Phase 4 is then complete once step 4 is built and at least one body and lens per manufacturer is `VERIFIED`.
+
+## 16. Step 4 as built
+
+Step 4 delivered §15. These details differ from the plan:
+
+| Plan | As built | Why |
+|---|---|---|
+| A camera entry may override a name in its own `names` block | Names for particular bodies live in the manufacturer's record (`bodies`: cameras, setting, term, name, source) | Keeps every name, its sources and its verification in one record the owner checks at once; camera files are unchanged |
+| Alternatives that change the shooting mode get names too | Not done | Alternatives carry text, not a mode value, so there is nothing to attach a name to without parsing text |
+| One manual per manufacturer | Specification pages or manuals, whichever names the modes in HTML; Canon's guide for the EOS R50, Nikon's Z50II reference guide, Sony α7 IV, Fujifilm X-T5, Panasonic G9 II, OM System OM-5 Mark II, Ricoh GR III and PENTAX K-3 Mark III pages | PDFs couldn't be read as text in the browser |
+| About 77 names | 59 names plus 13 body names | Manual focus is left neutral everywhere (the engine rarely recommends it, and not every source names it); Canon's "Partial", Fujifilm's "Average" and similar modes have no neutral term; the sources don't name every term |
+
+Notes for verification:
+
+- **Canon:** focus mode names are given for the EOS R50 only. EOS DSLRs such as the 90D call continuous focus "AI Servo AF", but no source read here confirms it, so the 90D shows the neutral term.
+- **Ricoh:** GR and PENTAX bodies name shooting and focus modes differently ("Program AE" against "Program", "Continuous AF" against "AF.C"), so those are given per body; metering names are the same on both pages.
+- **Applied across bodies:** each manufacturer's usual names were read from one body's page and apply to its other catalogue bodies. Each record's `notes` says which; verification should confirm them per body, adding body names where a manual differs.
+- Every name is `UNVERIFIED`, so production shows none until verified.
+
+Tests: `ManufacturerNamesTest` (11), name assertions in `EquipmentIT` and `RecommendationIT`, a results-screen component test, the refreshed captured response in the contract test, and the Playwright onboarding test now checks "On your camera: Av".
+

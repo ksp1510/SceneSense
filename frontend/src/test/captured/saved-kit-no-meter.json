@@ -1,12 +1,12 @@
 {
-  "sceneAnalysisId": "6b254a05651576e2e2a9a0ef",
+  "sceneAnalysisId": "6b2552e4d8bcb08b52681278",
   "engineVersion": "photography-engine.v1",
   "intent": "BALANCED",
   "intentVersion": 1,
   "heuristicsVersion": 1,
   "equipment": {
     "genericProfileId": null,
-    "savedEquipmentId": "6b254a05651576e2e2a9a0ed",
+    "savedEquipmentId": "6b2552e4d8bcb08b52681276",
     "lensIndex": 0,
     "cameraId": null,
     "lensId": null,
@@ -30,6 +30,12 @@
         "expectedResult": "Consistent results while you concentrate on the subject.",
         "tradeOffs": "The camera's meter can be fooled by very bright or dark scenes.",
         "adjustment": "Watch the shutter speed the camera chooses; if it falls below 1/15 s, raise ISO."
+      },
+      "manufacturerTerm": {
+        "name": "Av",
+        "sourceUrl": "https://cam.start.canon/en/C011/manual/html/",
+        "sourceTitle": "EOS R50 Advanced User Guide, contents: 'P: Program AE', 'Tv: Shutter-Priority AE', 'Av: Aperture-Priority AE', 'M: Manual Exposure'",
+        "verification": "UNVERIFIED"
       }
     },
     {
@@ -45,7 +51,8 @@
         "expectedResult": "Good depth of field across the subject and much of the scene.",
         "tradeOffs": "Less light reaches the sensor, so the shutter speed is slower or ISO higher.",
         "adjustment": "For more depth, close the aperture; for a blurrier background or more light, open it towards f/7.1."
-      }
+      },
+      "manufacturerTerm": null
     },
     {
       "setting": "SHUTTER_SPEED",
@@ -60,7 +67,8 @@
         "expectedResult": "A correctly exposed photograph once you meter on your camera.",
         "tradeOffs": "If the meter asks for a speed slower than the floor, ISO must rise or a tripod is needed.",
         "adjustment": "Enter your camera's meter reading to get exact settings."
-      }
+      },
+      "manufacturerTerm": null
     },
     {
       "setting": "ISO",
@@ -75,7 +83,8 @@
         "expectedResult": "Clean images with good dynamic range.",
         "tradeOffs": "Higher ISO allows faster shutter speeds but adds noise.",
         "adjustment": "Go up to ISO 400 before accepting a slower shutter speed."
-      }
+      },
+      "manufacturerTerm": null
     },
     {
       "setting": "FOCUS_MODE",
@@ -90,7 +99,8 @@
         "expectedResult": "Focus that stays on the subject.",
         "tradeOffs": "If the subject moves after focusing, it will be soft.",
         "adjustment": "Switch to continuous focus if the subject starts moving."
-      }
+      },
+      "manufacturerTerm": null
     },
     {
       "setting": "FOCUS_AREA",
@@ -105,7 +115,8 @@
         "expectedResult": "Focus lands where it matters.",
         "tradeOffs": "Automatic areas can pick the wrong subject in a busy scene.",
         "adjustment": "Move the point to the part of the scene that must be sharpest."
-      }
+      },
+      "manufacturerTerm": null
     },
     {
       "setting": "METERING",
@@ -120,6 +131,12 @@
         "expectedResult": "An exposure suited to the subject.",
         "tradeOffs": "No metering mode is right for every frame.",
         "adjustment": "Check the histogram; adjust exposure compensation if needed."
+      },
+      "manufacturerTerm": {
+        "name": "Evaluative metering",
+        "sourceUrl": "https://cam.start.canon/en/C011/manual/html/UG-11_Reference_0090.html",
+        "sourceTitle": "EOS R50 Advanced User Guide: Specifications (AF operation; Exposure control, metering mode)",
+        "verification": "UNVERIFIED"
       }
     },
     {
@@ -135,7 +152,8 @@
         "expectedResult": "Natural-looking colour.",
         "tradeOffs": "A preset can look wrong if the light changes.",
         "adjustment": "Shoot RAW to correct white balance afterwards without loss."
-      }
+      },
+      "manufacturerTerm": null
     },
     {
       "setting": "EXPOSURE_COMPENSATION",
@@ -150,7 +168,8 @@
         "expectedResult": "Highlights and subject both well exposed.",
         "tradeOffs": "Adding compensation risks clipping highlights; reducing it adds noise in the shadows.",
         "adjustment": "Start with none; reduce it if the highlights clip."
-      }
+      },
+      "manufacturerTerm": null
     }
   ],
   "shutterFloor": {

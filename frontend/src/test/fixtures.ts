@@ -174,6 +174,7 @@ export const testRecommendation: Recommendation = {
   settings: [
     {
       setting: "APERTURE",
+      manufacturerTerm: null,
       status: "FIXED",
       evidence: ["SCENE_INFERENCE", "GENERIC_PROFILE"],
       value: "F8",
@@ -184,6 +185,7 @@ export const testRecommendation: Recommendation = {
     },
     {
       setting: "SHUTTER_SPEED",
+      manufacturerTerm: null,
       status: "REQUIRES_METERING",
       evidence: ["SCENE_INFERENCE", "GENERIC_PROFILE"],
       value: null,
@@ -194,6 +196,7 @@ export const testRecommendation: Recommendation = {
     },
     {
       setting: "ISO",
+      manufacturerTerm: null,
       status: "RANGE",
       evidence: ["SCENE_INFERENCE", "GENERIC_PROFILE"],
       value: null,

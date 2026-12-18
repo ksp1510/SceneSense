@@ -4,6 +4,12 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 4 step 4, manufacturer names
+
+- A recommendation for a catalogue camera shows the maker's own name for the shooting mode, focus mode and metering mode ("On your camera: Av"), with its source. Generic and user-entered cameras keep the neutral terms.
+- **Catalogue:** `manufacturers.v1.json`, validated at startup, with names for the seven manufacturers drafted from manufacturer pages and all unverified, so production shows none until they are verified.
+- **API:** each setting in a recommendation has `manufacturerTerm`.
+
 ### Added: Phase 4 step 3b, equipment screens
 
 - **Add equipment** after registration (skippable) and from Profile and Home: manufacturer, camera and the lenses that fit it from the catalogue, each with its Verified or Unverified badge and source links, or the user's own camera and lens, and a lens the catalogue doesn't list. Says so when the catalogue has nothing yet.

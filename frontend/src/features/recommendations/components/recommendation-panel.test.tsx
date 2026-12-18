@@ -74,6 +74,52 @@ describe("RecommendationPanel with saved equipment", () => {
     );
   });
 
+  it("shows the camera maker's own name for a setting, with its source", async () => {
+    const user = userEvent.setup();
+    server.use(
+      http.get("*/api/v1/equipment", () => HttpResponse.json([testKit])),
+      http.post("*/api/v1/recommendations", () =>
+        HttpResponse.json({
+          ...testRecommendation,
+          settings: [
+            {
+              ...testRecommendation.settings[0],
+              setting: "SHOOTING_MODE",
+              value: "APERTURE_PRIORITY",
+              display: "Aperture priority",
+              manufacturerTerm: {
+                name: "Av",
+                sourceUrl: "https://example.com/manual",
+                sourceTitle: "Example manual (mock data)",
+                verification: "UNVERIFIED",
+              },
+            },
+            ...testRecommendation.settings.slice(1),
+          ],
+        }),
+      ),
+    );
+    renderPanel();
+    await waitFor(() =>
+      expect(screen.getByLabelText("Your equipment")).toHaveValue("saved:kit-1:0"),
+    );
+    await user.click(screen.getByRole("button", { name: "Get camera settings" }));
+
+    const mode = await screen.findByRole("article", { name: "Shooting mode" });
+    expect(within(mode).getByText("Aperture priority")).toBeInTheDocument();
+    expect(within(mode).getByText(/On your camera:/)).toHaveTextContent("On your camera: Av");
+    expect(
+      within(mode).getByRole("link", {
+        name: "Source: Example manual (mock data) (opens in a new tab)",
+      }),
+    ).toHaveAttribute("href", "https://example.com/manual");
+    expect(within(mode).getByText("Unverified name")).toBeInTheDocument();
+    // Settings without a name show none.
+    expect(
+      within(screen.getByRole("article", { name: "Shutter speed" })).queryByText(/On your camera:/),
+    ).toBeNull();
+  });
+
   it("offers only usable lenses", async () => {
     const broken = {
       ...testKit,
