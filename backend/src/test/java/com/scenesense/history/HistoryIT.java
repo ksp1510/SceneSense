@@ -272,6 +272,7 @@ class HistoryIT extends IntegrationTest {
             .andExpect(jsonPath("$.intent").value("BALANCED"))
             .andExpect(jsonPath("$.equipmentLabel").isNotEmpty())
             .andExpect(jsonPath("$.feedback").value(nullValue()))
+            .andExpect(jsonPath("$.currentEngineVersion").value("photography-engine.v1"))
             .andReturn()
             .getResponse();
     String savedId = JsonPath.read(response.getContentAsString(), "$.id");

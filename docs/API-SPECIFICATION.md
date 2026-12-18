@@ -205,13 +205,14 @@ Response `201 Created`, with `Location: /api/v1/saved-recommendations/{id}`:
   "favourite": false, "intent": "BALANCED",
   "equipmentLabel": "Canon EOS R6 Mark II with Canon RF24-105mm F4-7.1 IS STM",
   "engineVersion": "photography-engine.v1",
+  "currentEngineVersion": "photography-engine.v1",
   "request": { "sceneAnalysisId": "…", "intent": "BALANCED", "focalLengthMm": null, "meterReading": null, "equipment": { … } },
   "recommendation": { … as POST /recommendations returned it when saved … },
   "feedback": null
 }
 ```
 
-The snapshot is never recalculated: getting settings again uses today's engine through `POST /recommendations`.
+The snapshot is never recalculated: getting settings again uses today's engine through `POST /recommendations`. `currentEngineVersion` is the engine this server runs now; when it differs from `engineVersion`, settings may differ if the user gets them again.
 
 ### GET /saved-recommendations/{id}
 

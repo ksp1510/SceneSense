@@ -65,6 +65,7 @@ public final class HistoryDtos {
       String intent,
       String equipmentLabel,
       String engineVersion,
+      String currentEngineVersion,
       Map<String, Object> request,
       Map<String, Object> recommendation,
       FeedbackDto feedback) {
@@ -80,6 +81,7 @@ public final class HistoryDtos {
           s.intent(),
           s.equipmentLabel(),
           s.engineVersion(),
+          com.scenesense.photography.engine.PhotographyEngine.VERSION,
           s.request(),
           s.response(),
           f == null
