@@ -86,6 +86,16 @@ export const recommendationSchema = z.object({
         tradeOffs: z.string().nullable(),
         adjustment: z.string().nullable(),
       }),
+      /** The camera maker's own name for the value (Phase 4 step 4); catalogue cameras only. */
+      manufacturerTerm: z
+        .object({
+          name: z.string(),
+          sourceUrl: z.string(),
+          sourceTitle: z.string(),
+          verification: z.enum(["VERIFIED", "UNVERIFIED"]),
+        })
+        .nullable()
+        .default(null),
     }),
   ),
   shutterFloor: z

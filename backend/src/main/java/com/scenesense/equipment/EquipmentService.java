@@ -144,15 +144,25 @@ public class EquipmentService {
   }
 
   /** One of the user's kits with one of its lenses, for a recommendation (S7). */
-  public EquipmentProfile resolve(String userId, String id, Integer lensIndex) {
+  /**
+   * @param cameraCatalogueId the kit camera's catalogue id; null for a camera the user described
+   */
+  public record ResolvedKit(EquipmentProfile profile, String cameraCatalogueId) {}
+
+  public ResolvedKit resolve(String userId, String id, Integer lensIndex) {
     UserEquipment kit = get(userId, id);
     int index = lensIndex == null ? 0 : lensIndex;
     if (index < 0 || index >= kit.lenses().size()) {
       throw ApiException.validation(
           "equipment.lensIndex", "This kit has no lens at that position.");
     }
-    return resolver.kit(
-        kit.camera(), kit.lenses().get(index), "equipment.savedEquipmentId", "equipment.lensIndex");
+    EquipmentProfile profile =
+        resolver.kit(
+            kit.camera(),
+            kit.lenses().get(index),
+            "equipment.savedEquipmentId",
+            "equipment.lensIndex");
+    return new ResolvedKit(profile, kit.camera().catalogueId());
   }
 
   // --- Validation --------------------------------------------------------------------------

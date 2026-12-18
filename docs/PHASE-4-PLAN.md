@@ -335,3 +335,171 @@ Step 3b delivered §14.3. These details differ from the plan or add to it:
 
 A remembered kit that is deleted or changed elsewhere is forgotten when a recommendation reports it missing, and the default kit or a fresh choice is used next. Sign-out clears the cached kits, so the next person on the device never sees them. The Playwright tests ran locally with an installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`). The request bodies the app builds (a catalogue kit with a described lens, browser gear moved to the account) were also sent to a local API with the real catalogue: create, rename, make default and delete behaved as specified, and the responses parsed with the app's schemas.
 
+
+## 15. Step 4 plan: manufacturer names (approved 2026-12-18)
+
+Step 4 delivers §5: a recommendation for a catalogue camera shows the manufacturer's own name next to the neutral term, for example "Aperture priority (Av)" on a Canon body and "Evaluative metering (Matrix)" on a Nikon. Generic and user-entered equipment keep the neutral terms. The engine is unchanged: names are labels added to its output, never inputs to it.
+
+### 15.1 Decisions
+
+| # | Decision | Proposed |
+|---|---|---|
+| N1 | Which settings get names | **Shooting mode, focus mode and metering** (11 neutral terms). These names are stable across a manufacturer's current bodies. Focus areas and white balance presets vary by body and firmware and are named differently even within one manufacturer, so they stay neutral for now (§15.4). |
+| N2 | Where names live | `manufacturers.v1.json`, listed in `index.v1.json`: per manufacturer, the name for each neutral term with the source it comes from. A camera entry may override a name when its own manual differs (for example "AI Servo AF" on Canon DSLRs against "Servo AF" on EOS R bodies). |
+| N3 | Sources | The manual (or the manufacturer's online help guide) for a body in the catalogue, read in your Chrome as in step 2. The source records which page names the mode. A name is drafted `UNVERIFIED`, like every specification. |
+| N4 | Unverified names | Treated like unverified entries (D4): hidden in production (`CATALOGUE_SHOW_UNVERIFIED=false`), so the neutral term shows alone until you verify the name. Shown with an "unverified" marker where unverified entries are shown. |
+| N5 | When a name is shown | Only for a catalogue camera (picked directly or in a saved kit) whose manufacturer has a name for the recommended term and which supports that mode according to its entry. Never for generic or user-entered cameras, and never guessed from the camera's model name. |
+
+### 15.2 Backend
+
+- `manufacturers.v1.json`: `{ manufacturer, names: { exposureMode: { APERTURE_PRIORITY: { name: "Av", source } … }, focusMode: {…}, metering: {…} }, sources, verification }`. A camera entry gains an optional `names` block with the same shape for overrides.
+- Startup validation (§3.4 rules): every manufacturer is listed once; names are non-blank and at most 40 characters; each cites a source of its own record; only known neutral terms; an override names a term the body supports.
+- `ManufacturerNames` lookup in `photography/catalogue`: the camera's override, otherwise the manufacturer's name, otherwise none.
+- Recommendation response: `SettingRecommendation` gains an optional `manufacturerTerm { name, sourceUrl, sourceTitle, verification }` for the three settings, filled by `RecommendationService` after the engine runs (the engine stays manufacturer-neutral). Alternatives that change the shooting mode get the same treatment. `display` keeps the neutral wording, so existing clients are unaffected.
+- `GET /manufacturers` is unchanged.
+
+### 15.3 Screens and drafting
+
+- Results screen: a setting with a manufacturer name reads "Aperture priority (Av)", with the source link beside its existing evidence, and an "Unverified name" badge where it applies. Nothing changes for generic or user-entered gear.
+- Drafting: one source per manufacturer from a body already in the catalogue (seven manuals), plus overrides where a catalogue body's manual uses a different name. About 77 names.
+- Tests: validation (missing source, unknown term, override for an unsupported mode); lookup (override wins, no name for generic gear, unsupported mode gets none, unverified hidden when the flag is off); an IT for a recommendation with a catalogue kit showing names; component test for the results screen; captured-response contract fixture refreshed.
+- Docs: API-SPECIFICATION (`manufacturerTerm`), DATABASE-SCHEMA (none; catalogue is repo files), ARCHITECTURE, TESTING-STRATEGY, UI-DESIGN-GUIDE, CHANGELOG, roadmap, and §16 "Step 4 as built".
+
+### 15.4 Not in step 4
+
+- Names for focus areas and white balance presets (they differ per body; a per-body list would be a larger catalogue change).
+- Names in explanation text: explanations keep the neutral wording, so they read correctly for any camera.
+- Menu paths ("Shooting menu 3 → Metering"): useful, but they differ per body and firmware and belong with the knowledge engine (Phase 6).
+
+N1–N5 approved 2026-12-18. Phase 4 is then complete once step 4 is built and at least one body and lens per manufacturer is `VERIFIED`.
+
+## 16. Step 4 as built
+
+Step 4 delivered §15. These details differ from the plan:
+
+| Plan | As built | Why |
+|---|---|---|
+| A camera entry may override a name in its own `names` block | Names for particular bodies live in the manufacturer's record (`bodies`: cameras, setting, term, name, source) | Keeps every name, its sources and its verification in one record the owner checks at once; camera files are unchanged |
+| Alternatives that change the shooting mode get names too | Not done | Alternatives carry text, not a mode value, so there is nothing to attach a name to without parsing text |
+| One manual per manufacturer | Specification pages or manuals, whichever names the modes in HTML; Canon's guide for the EOS R50, Nikon's Z50II reference guide, Sony α7 IV, Fujifilm X-T5, Panasonic G9 II, OM System OM-5 Mark II, Ricoh GR III and PENTAX K-3 Mark III pages | PDFs couldn't be read as text in the browser |
+| About 77 names | 59 names plus 13 body names | Manual focus is left neutral everywhere (the engine rarely recommends it, and not every source names it); Canon's "Partial", Fujifilm's "Average" and similar modes have no neutral term; the sources don't name every term |
+
+Notes for verification:
+
+- **Canon:** focus mode names are given for the EOS R50 only. EOS DSLRs such as the 90D call continuous focus "AI Servo AF", but no source read here confirms it, so the 90D shows the neutral term. Its spec-sheet PDF could confirm it if downloaded and read locally, as in step 2.
+- **Ricoh:** GR and PENTAX bodies name shooting and focus modes differently ("Program AE" against "Program", "Continuous AF" against "AF.C"), so those are given per body; metering names are the same on both pages.
+- **Applied across bodies:** each manufacturer's usual names were read from one body's page and apply to its other catalogue bodies. Each record's `notes` says which; verification should confirm them per body, adding body names where a manual differs.
+- Every name is `UNVERIFIED`, so production shows none until verified.
+
+Tests: `ManufacturerNamesTest` (11), name assertions in `EquipmentIT` and `RecommendationIT`, a results-screen component test, the refreshed captured response in the contract test, and the Playwright onboarding test now checks "On your camera: Av".
+
+### 16.1 Checklist for the names
+
+For each manufacturer: open each cited page, check each name where shown, check the record's `notes`, then set `verification` to `VERIFIED` with `verifiedBy` and `verifiedOn`. **Verifying a record verifies its names for all of that maker's catalogue bodies**, though most were read from one body's page: once Canon's record is verified, an EOS 90D card shows “Av” from the EOS R50 guide as verified. Confirm the names apply to each body, or add a body name where its manual differs.
+
+**CANON**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | the guide's contents list |
+| Shooting mode | APERTURE_PRIORITY → “Av” | the guide's contents list |
+| Shooting mode | SHUTTER_PRIORITY → “Tv” | the guide's contents list |
+| Shooting mode | MANUAL → “M” | the guide's contents list |
+| Metering | EVALUATIVE → “Evaluative metering” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Metering | SPOT → “Spot metering” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted average” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Focus mode (canon-eos-r50) | SINGLE → “One-Shot AF” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+| Focus mode (canon-eos-r50) | CONTINUOUS → “Servo AF” | Specifications: “AF operation” and “Exposure control → Metering mode” rows |
+
+**NIKON**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Shooting mode | MANUAL → “M” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Focus mode | SINGLE → “AF-S” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Focus mode | CONTINUOUS → “AF-C” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | EVALUATIVE → “Matrix metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | SPOT → “Spot metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight-weighted metering” | “Mode”, “Lens servo → Autofocus” and “Metering mode” rows |
+
+**SONY**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | MANUAL → “M” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Focus mode | SINGLE → “AF-S” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Focus mode | CONTINUOUS → “AF-C” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | EVALUATIVE → “Multi-segment” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | SPOT → “Spot” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight” | “Exposure modes”, “Focus mode” and “Metering mode” rows |
+
+**FUJIFILM**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Shooting mode | MANUAL → “M” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Focus mode | SINGLE → “Single AF” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Focus mode | CONTINUOUS → “Continuous AF” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Metering | EVALUATIVE → “Multi” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Metering | SPOT → “Spot” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+| Metering | CENTRE_WEIGHTED → “Center Weighted” | “Exposure Mode”, “Focus Mode” and “Exposure control → Light metering” rows |
+
+**PANASONIC**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | APERTURE_PRIORITY → “A” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | SHUTTER_PRIORITY → “S” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Shooting mode | MANUAL → “M” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Focus mode | SINGLE → “AFS” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Focus mode | CONTINUOUS → “AFC” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | EVALUATIVE → “Multiple” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center Weighted” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | SPOT → “Spot” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight Weighted” | “Mode dial”, “Focus mode” and “Metering mode” rows |
+
+**OM_SYSTEM**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Shooting mode | PROGRAM → “P” | the page's list of shooting modes |
+| Shooting mode | APERTURE_PRIORITY → “A” | the page's list of shooting modes |
+| Shooting mode | SHUTTER_PRIORITY → “S” | the page's list of shooting modes |
+| Shooting mode | MANUAL → “M” | the page's list of shooting modes |
+| Focus mode | SINGLE → “S-AF” | the S-AF and C-AF headings |
+| Focus mode | CONTINUOUS → “C-AF” | the S-AF and C-AF headings |
+| Metering | EVALUATIVE → “Digital ESP metering” | “Exposure control → Metering system” row |
+| Metering | CENTRE_WEIGHTED → “Center weighted averaging metering” | “Exposure control → Metering system” row |
+| Metering | SPOT → “Spot metering” | “Exposure control → Metering system” row |
+
+**RICOH**
+
+| Setting | Neutral term → name | Where |
+|---|---|---|
+| Metering | EVALUATIVE → “Multi-segment” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Metering | CENTRE_WEIGHTED → “Center-weighted” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Metering | SPOT → “Spot” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Metering | HIGHLIGHT_WEIGHTED → “Highlight-weighted” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | PROGRAM → “Program AE” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | APERTURE_PRIORITY → “Aperture Priority AE” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | SHUTTER_PRIORITY → “Shutter Priority AE” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (ricoh-gr-iii, ricoh-gr-iiix) | MANUAL → “Manual Exposure” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Focus mode (ricoh-gr-iii, ricoh-gr-iiix) | CONTINUOUS → “Continuous AF” | “Exposure Mode”, “Focus Mode” and “Metering Mode” rows |
+| Shooting mode (pentax-k-3-mark-iii) | PROGRAM → “Program” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Shooting mode (pentax-k-3-mark-iii) | APERTURE_PRIORITY → “Aperture Priority” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Shooting mode (pentax-k-3-mark-iii) | SHUTTER_PRIORITY → “Shutter Priority” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Shooting mode (pentax-k-3-mark-iii) | MANUAL → “Manual” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Focus mode (pentax-k-3-mark-iii) | SINGLE → “AF.S” | “Exposure Mode”, “AF mode” and “Metering” rows |
+| Focus mode (pentax-k-3-mark-iii) | CONTINUOUS → “AF.C” | “Exposure Mode”, “AF mode” and “Metering” rows |

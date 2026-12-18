@@ -8,10 +8,12 @@ public final class CatalogueFiles {
   private CatalogueFiles() {}
 
   /** Lists the files to load, as classpath resources, so tests can point at fixture data. */
-  public record Index(int version, String mounts, List<String> cameras, List<String> lenses) {
+  public record Index(
+      int version, String mounts, String manufacturers, List<String> cameras, List<String> lenses) {
     public Index {
       Check.require(version >= 1, "index version must be at least 1");
       Check.require(Check.present(mounts), "index.mounts is required");
+      Check.require(Check.present(manufacturers), "index.manufacturers is required");
       cameras = List.copyOf(cameras);
       lenses = List.copyOf(lenses);
     }
@@ -21,6 +23,14 @@ public final class CatalogueFiles {
     public MountFile {
       Check.require(version >= 1, "version must be at least 1");
       mounts = List.copyOf(mounts);
+    }
+  }
+
+  /** Manufacturer names for neutral terms (PHASE-4-PLAN §15). */
+  public record ManufacturerFile(int version, List<ManufacturerNames> manufacturers) {
+    public ManufacturerFile {
+      Check.require(version >= 1, "version must be at least 1");
+      manufacturers = List.copyOf(manufacturers);
     }
   }
 

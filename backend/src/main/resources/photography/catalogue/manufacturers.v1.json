@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "manufacturers": [
+    {
+      "manufacturer": "CANON",
+      "names": {
+        "exposureMode": {
+          "PROGRAM": {
+            "name": "P",
+            "source": "r50-guide"
+          },
+          "APERTURE_PRIORITY": {
+            "name": "Av",
+            "source": "r50-guide"
+          },
+          "SHUTTER_PRIORITY": {
+            "name": "Tv",
+            "source": "r50-guide"
+          },
+          "MANUAL": {
+            "name": "M",
+            "source": "r50-guide"
+          }
+        },
+        "focusMode": {},
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Evaluative metering",
+            "source": "r50-spec"
+          },
+          "SPOT": {
+            "name": "Spot metering",
+            "source": "r50-spec"
+          },
+          "CENTRE_WEIGHTED": {
+            "name": "Center-weighted average",
+            "source": "r50-spec"
+          }
+        }
+      },
+      "bodies": [
+        {
+          "cameras": [
+            "canon-eos-r50"
+          ],
+          "setting": "FOCUS_MODE",
+          "term": "SINGLE",
+          "name": "One-Shot AF",
+          "source": "r50-spec"
+        },
+        {
+          "cameras": [
+            "canon-eos-r50"
+          ],
+          "setting": "FOCUS_MODE",
+          "term": "CONTINUOUS",
+          "name": "Servo AF",
+          "source": "r50-spec"
+        }
+      ],
+      "sources": {
+        "r50-guide": {
+          "url": "https://cam.start.canon/en/C011/manual/html/",
+          "title": "EOS R50 Advanced User Guide, contents: 'P: Program AE', 'Tv: Shutter-Priority AE', 'Av: Aperture-Priority AE', 'M: Manual Exposure'",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "r50-spec": {
+          "url": "https://cam.start.canon/en/C011/manual/html/UG-11_Reference_0090.html",
+          "title": "EOS R50 Advanced User Guide: Specifications (AF operation; Exposure control, metering mode)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Shooting mode and metering names read from the EOS R50 guide and applied to Canon's other bodies; check them against each body's manual. Focus mode names are given for the R50 only: older EOS DSLRs such as the 90D call continuous AF 'AI Servo AF', which no source read here confirms."
+      }
+    },
+    {
+      "manufacturer": "NIKON",
+      "names": {
+        "exposureMode": {
+          "PROGRAM": {
+            "name": "P",
+            "source": "z50ii-spec"
+          },
+          "APERTURE_PRIORITY": {
+            "name": "A",
+            "source": "z50ii-spec"
+          },
+          "SHUTTER_PRIORITY": {
+            "name": "S",
+            "source": "z50ii-spec"
+          },
+          "MANUAL": {
+            "name": "M",
+            "source": "z50ii-spec"
+          }
+        },
+        "focusMode": {
+          "SINGLE": {
+            "name": "AF-S",
+            "source": "z50ii-spec"
+          },
+          "CONTINUOUS": {
+            "name": "AF-C",
+            "source": "z50ii-spec"
+          }
+        },
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Matrix metering",
+            "source": "z50ii-spec"
+          },
+          "CENTRE_WEIGHTED": {
+            "name": "Center-weighted metering",
+            "source": "z50ii-spec"
+          },
+          "SPOT": {
+            "name": "Spot metering",
+            "source": "z50ii-spec"
+          },
+          "HIGHLIGHT_WEIGHTED": {
+            "name": "Highlight-weighted metering",
+            "source": "z50ii-spec"
+          }
+        }
+      },
+      "bodies": [],
+      "sources": {
+        "z50ii-spec": {
+          "url": "https://onlinemanual.nikonimglib.com/z50II/en/15-08.html",
+          "title": "Z50II Reference Guide: Specifications (Mode, Lens servo, Metering mode)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Read from the Z50II reference guide and applied to Nikon's other bodies; check them against each body's manual."
+      }
+    },
+    {
+      "manufacturer": "SONY",
+      "names": {
+        "exposureMode": {
+          "PROGRAM": {
+            "name": "P",
+            "source": "a7iv-spec"
+          },
+          "APERTURE_PRIORITY": {
+            "name": "A",
+            "source": "a7iv-spec"
+          },
+          "SHUTTER_PRIORITY": {
+            "name": "S",
+            "source": "a7iv-spec"
+          },
+          "MANUAL": {
+            "name": "M",
+            "source": "a7iv-spec"
+          }
+        },
+        "focusMode": {
+          "SINGLE": {
+            "name": "AF-S",
+            "source": "a7iv-spec"
+          },
+          "CONTINUOUS": {
+            "name": "AF-C",
+            "source": "a7iv-spec"
+          }
+        },
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Multi-segment",
+            "source": "a7iv-spec"
+          },
+          "CENTRE_WEIGHTED": {
+            "name": "Center-weighted",
+            "source": "a7iv-spec"
+          },
+          "SPOT": {
+            "name": "Spot",
+            "source": "a7iv-spec"
+          },
+          "HIGHLIGHT_WEIGHTED": {
+            "name": "Highlight",
+            "source": "a7iv-spec"
+          }
+        }
+      },
+      "bodies": [],
+      "sources": {
+        "a7iv-spec": {
+          "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7m4/specifications",
+          "title": "ILCE-7M4 Specifications (Exposure modes, Focus mode, Metering mode)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Read from the α7 IV specifications and applied to Sony's other bodies; check them against each body's page."
+      }
+    },
+    {
+      "manufacturer": "FUJIFILM",
+      "names": {
+        "exposureMode": {
+          "PROGRAM": {
+            "name": "P",
+            "source": "xt5-spec"
+          },
+          "APERTURE_PRIORITY": {
+            "name": "A",
+            "source": "xt5-spec"
+          },
+          "SHUTTER_PRIORITY": {
+            "name": "S",
+            "source": "xt5-spec"
+          },
+          "MANUAL": {
+            "name": "M",
+            "source": "xt5-spec"
+          }
+        },
+        "focusMode": {
+          "SINGLE": {
+            "name": "Single AF",
+            "source": "xt5-spec"
+          },
+          "CONTINUOUS": {
+            "name": "Continuous AF",
+            "source": "xt5-spec"
+          }
+        },
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Multi",
+            "source": "xt5-spec"
+          },
+          "SPOT": {
+            "name": "Spot",
+            "source": "xt5-spec"
+          },
+          "CENTRE_WEIGHTED": {
+            "name": "Center Weighted",
+            "source": "xt5-spec"
+          }
+        }
+      },
+      "bodies": [],
+      "sources": {
+        "xt5-spec": {
+          "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+          "title": "X-T5 Specifications (Exposure control, Exposure Mode, Focus Mode)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Read from the X-T5 specifications and applied to Fujifilm's other bodies; check them against each body's page."
+      }
+    },
+    {
+      "manufacturer": "PANASONIC",
+      "names": {
+        "exposureMode": {
+          "PROGRAM": {
+            "name": "P",
+            "source": "g9ii-spec"
+          },
+          "APERTURE_PRIORITY": {
+            "name": "A",
+            "source": "g9ii-spec"
+          },
+          "SHUTTER_PRIORITY": {
+            "name": "S",
+            "source": "g9ii-spec"
+          },
+          "MANUAL": {
+            "name": "M",
+            "source": "g9ii-spec"
+          }
+        },
+        "focusMode": {
+          "SINGLE": {
+            "name": "AFS",
+            "source": "g9ii-spec"
+          },
+          "CONTINUOUS": {
+            "name": "AFC",
+            "source": "g9ii-spec"
+          }
+        },
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Multiple",
+            "source": "g9ii-spec"
+          },
+          "CENTRE_WEIGHTED": {
+            "name": "Center Weighted",
+            "source": "g9ii-spec"
+          },
+          "SPOT": {
+            "name": "Spot",
+            "source": "g9ii-spec"
+          },
+          "HIGHLIGHT_WEIGHTED": {
+            "name": "Highlight Weighted",
+            "source": "g9ii-spec"
+          }
+        }
+      },
+      "bodies": [],
+      "sources": {
+        "g9ii-spec": {
+          "url": "https://help.na.panasonic.com/answers/specifications-sheet-for-lumix-g-series-dc-g9m2/",
+          "title": "Features and Specifications, LUMIX G-Series DC-G9M2 (Metering mode, Mode dial, Focus mode)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Read from the G9 II specifications and applied to Panasonic's other bodies; check them against each body's page."
+      }
+    },
+    {
+      "manufacturer": "OM_SYSTEM",
+      "names": {
+        "exposureMode": {
+          "PROGRAM": {
+            "name": "P",
+            "source": "om5ii-modes"
+          },
+          "APERTURE_PRIORITY": {
+            "name": "A",
+            "source": "om5ii-modes"
+          },
+          "SHUTTER_PRIORITY": {
+            "name": "S",
+            "source": "om5ii-modes"
+          },
+          "MANUAL": {
+            "name": "M",
+            "source": "om5ii-modes"
+          }
+        },
+        "focusMode": {
+          "SINGLE": {
+            "name": "S-AF",
+            "source": "om5ii-af"
+          },
+          "CONTINUOUS": {
+            "name": "C-AF",
+            "source": "om5ii-af"
+          }
+        },
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Digital ESP metering",
+            "source": "om5ii-spec"
+          },
+          "CENTRE_WEIGHTED": {
+            "name": "Center weighted averaging metering",
+            "source": "om5ii-spec"
+          },
+          "SPOT": {
+            "name": "Spot metering",
+            "source": "om5ii-spec"
+          }
+        }
+      },
+      "bodies": [],
+      "sources": {
+        "om5ii-modes": {
+          "url": "https://learning.omsystem.com/OM-5MarkII/zz_html_manual/en/using_shooting_modes_18.html",
+          "title": "OM-5 Mark II Instruction Manual: Using Shooting Modes ('P: Program AE', 'A: Aperture-Priority AE', 'S: Shutter-Priority AE', 'M: Manual Exposure')",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "om5ii-af": {
+          "url": "https://learning.omsystem.com/OM-5MarkII/zz_html_manual/en/af_mode_43.html",
+          "title": "OM-5 Mark II Instruction Manual: Choosing a focus mode (S-AF, C-AF)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "om5ii-spec": {
+          "url": "https://learning.omsystem.com/OM-5MarkII/zz_html_manual/en/specifications_297.html",
+          "title": "OM-5 Mark II Instruction Manual: Specifications (Metering system)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Read from the OM-5 Mark II manual and applied to the OM-1 Mark II; check them against its manual. The OM-1 Mark II's highlight metering has no name here."
+      }
+    },
+    {
+      "manufacturer": "RICOH",
+      "names": {
+        "exposureMode": {},
+        "focusMode": {},
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Multi-segment",
+            "source": "gr3-spec"
+          },
+          "CENTRE_WEIGHTED": {
+            "name": "Center-weighted",
+            "source": "gr3-spec"
+          },
+          "SPOT": {
+            "name": "Spot",
+            "source": "gr3-spec"
+          },
+          "HIGHLIGHT_WEIGHTED": {
+            "name": "Highlight-weighted",
+            "source": "gr3-spec"
+          }
+        }
+      },
+      "bodies": [
+        {
+          "cameras": [
+            "ricoh-gr-iii",
+            "ricoh-gr-iiix"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "PROGRAM",
+          "name": "Program AE",
+          "source": "gr3-spec"
+        },
+        {
+          "cameras": [
+            "ricoh-gr-iii",
+            "ricoh-gr-iiix"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "APERTURE_PRIORITY",
+          "name": "Aperture Priority AE",
+          "source": "gr3-spec"
+        },
+        {
+          "cameras": [
+            "ricoh-gr-iii",
+            "ricoh-gr-iiix"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "SHUTTER_PRIORITY",
+          "name": "Shutter Priority AE",
+          "source": "gr3-spec"
+        },
+        {
+          "cameras": [
+            "ricoh-gr-iii",
+            "ricoh-gr-iiix"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "MANUAL",
+          "name": "Manual Exposure",
+          "source": "gr3-spec"
+        },
+        {
+          "cameras": [
+            "ricoh-gr-iii",
+            "ricoh-gr-iiix"
+          ],
+          "setting": "FOCUS_MODE",
+          "term": "CONTINUOUS",
+          "name": "Continuous AF",
+          "source": "gr3-spec"
+        },
+        {
+          "cameras": [
+            "pentax-k-3-mark-iii"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "PROGRAM",
+          "name": "Program",
+          "source": "k3iii-spec"
+        },
+        {
+          "cameras": [
+            "pentax-k-3-mark-iii"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "APERTURE_PRIORITY",
+          "name": "Aperture Priority",
+          "source": "k3iii-spec"
+        },
+        {
+          "cameras": [
+            "pentax-k-3-mark-iii"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "SHUTTER_PRIORITY",
+          "name": "Shutter Priority",
+          "source": "k3iii-spec"
+        },
+        {
+          "cameras": [
+            "pentax-k-3-mark-iii"
+          ],
+          "setting": "SHOOTING_MODE",
+          "term": "MANUAL",
+          "name": "Manual",
+          "source": "k3iii-spec"
+        },
+        {
+          "cameras": [
+            "pentax-k-3-mark-iii"
+          ],
+          "setting": "FOCUS_MODE",
+          "term": "SINGLE",
+          "name": "AF.S",
+          "source": "k3iii-spec"
+        },
+        {
+          "cameras": [
+            "pentax-k-3-mark-iii"
+          ],
+          "setting": "FOCUS_MODE",
+          "term": "CONTINUOUS",
+          "name": "AF.C",
+          "source": "k3iii-spec"
+        }
+      ],
+      "sources": {
+        "gr3-spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/",
+          "title": "Specifications / RICOH GR III/GR IIIx (Exposure Mode, Metering Mode, Focus Mode)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "k3iii-spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/k-3-3/spec/",
+          "title": "Specifications / PENTAX K-3 Mark III (Exposure Mode, AF mode, Metering)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "GR and PENTAX bodies name modes differently, so shooting and focus mode names are given per body. Metering names appear identically on both pages."
+      }
+    }
+  ]
+}

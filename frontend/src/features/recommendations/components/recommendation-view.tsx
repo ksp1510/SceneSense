@@ -99,6 +99,35 @@ export function RecommendationView({ recommendation }: { recommendation: Recomme
   );
 }
 
+/** The camera maker's own name for the value, with where it comes from. */
+function ManufacturerTerm({
+  term,
+}: {
+  term: NonNullable<SettingRecommendation["manufacturerTerm"]>;
+}) {
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground">
+      <span>
+        On your camera: <span className="font-mono text-foreground">{term.name}</span>
+      </span>
+      <a
+        href={term.sourceUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="text-primary underline-offset-2 hover:underline"
+        aria-label={`Source: ${term.sourceTitle} (opens in a new tab)`}
+      >
+        Source
+      </a>
+      {term.verification === "UNVERIFIED" ? (
+        <span className="rounded-full bg-destructive/15 px-2 py-0.5 text-xs text-destructive">
+          Unverified name
+        </span>
+      ) : null}
+    </p>
+  );
+}
+
 function SettingCard({ setting }: { setting: SettingRecommendation }) {
   const label = settingLabels[setting.setting];
   const status = statusLabels[setting.status];
@@ -124,6 +153,7 @@ function SettingCard({ setting }: { setting: SettingRecommendation }) {
         ) : null}
       </div>
       <p className="font-mono text-lg">{setting.display}</p>
+      {setting.manufacturerTerm ? <ManufacturerTerm term={setting.manufacturerTerm} /> : null}
       <ul className="flex flex-wrap gap-1.5" aria-label="Based on">
         {setting.evidence.map((e) => (
           <li

@@ -344,7 +344,10 @@ class EquipmentIT extends IntegrationTest {
         .andExpect(jsonPath("$.equipment.lensIndex").value(2))
         .andExpect(jsonPath("$.equipment.cameraSource").value("MANUFACTURER_VERIFIED"))
         .andExpect(jsonPath("$.equipment.lensSource").value("USER_INPUT"))
-        .andExpect(jsonPath("$.equipment.lensName").value("Old prime"));
+        .andExpect(jsonPath("$.equipment.lensName").value("Old prime"))
+        .andExpect(
+            jsonPath("$.settings[?(@.setting == 'SHOOTING_MODE')].manufacturerTerm.name")
+                .value(hasItem(org.hamcrest.Matchers.oneOf("P", "Av", "Tv", "M"))));
 
     // No lens named: the kit's first.
     api.recommend(session, analysis, "{\"savedEquipmentId\": \"" + id + "\"}")
@@ -380,6 +383,36 @@ class EquipmentIT extends IntegrationTest {
             jsonPath(
                 "$.settings[?(@.setting == 'APERTURE')].evidence[*]", hasItem("EQUIPMENT_SPEC")))
         .andExpect(jsonPath("$.assumptions[*].code", not(hasItem("GENERIC_EQUIPMENT"))));
+
+    // The manufacturer's names come with the named settings, never with the others.
+    String body =
+        api.recommend(
+                session,
+                analysis,
+                "{\"cameraId\": \"example-full-frame-body\", \"lensId\": \"example-full-frame-zoom\"}")
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    var settings = tools.jackson.databind.json.JsonMapper.shared().readTree(body).get("settings");
+    java.util.Map<String, String> expected =
+        java.util.Map.of(
+            "PROGRAM", "P", "APERTURE_PRIORITY", "Av", "SHUTTER_PRIORITY", "Tv", "MANUAL", "M");
+    for (var setting : settings) {
+      var term = setting.get("manufacturerTerm");
+      switch (setting.get("setting").asString()) {
+        case "SHOOTING_MODE" -> {
+          org.assertj.core.api.Assertions.assertThat(term.get("name").asString())
+              .isEqualTo(expected.get(setting.get("value").asString()));
+          org.assertj.core.api.Assertions.assertThat(term.get("sourceUrl").asString())
+              .isEqualTo("https://example.com/manual");
+          org.assertj.core.api.Assertions.assertThat(term.get("verification").asString())
+              .isEqualTo("VERIFIED");
+        }
+        case "APERTURE", "ISO", "SHUTTER_SPEED", "WHITE_BALANCE", "FOCUS_AREA" ->
+            org.assertj.core.api.Assertions.assertThat(term.isNull()).isTrue();
+        default -> {}
+      }
+    }
 
     api.recommend(
             session,

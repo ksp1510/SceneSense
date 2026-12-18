@@ -1,6 +1,11 @@
 {
   "version": 1,
   "mounts": "photography/catalogue-fixture/mounts.v1.json",
-  "cameras": ["photography/catalogue-fixture/cameras-canon.v1.json"],
-  "lenses": ["photography/catalogue-fixture/lenses-canon.v1.json"]
+  "manufacturers": "photography/catalogue-fixture/manufacturers.v1.json",
+  "cameras": [
+    "photography/catalogue-fixture/cameras-canon.v1.json"
+  ],
+  "lenses": [
+    "photography/catalogue-fixture/lenses-canon.v1.json"
+  ]
 }

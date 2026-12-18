@@ -20,3 +20,5 @@ Captured on 2026-12-18 from the API with the real catalogue and unverified entri
 | `camera-r6-mark-ii.json`, `lens-rf24-105.json` | `GET /cameras/canon-eos-r6-mark-ii`, `GET /lenses/canon-rf24-105mm-f4-7-1-is-stm`                                                                               |
 | `equipment-list.json`                          | `GET /equipment` with two test kits: a catalogue body with a catalogue lens and a described lens, and a described camera and lens with optional values left out |
 | `saved-kit-no-meter.json`                      | `POST /recommendations` for the first kit's first lens, Balanced, no meter reading                                                                              |
+
+`equipment-list.json` and `saved-kit-no-meter.json` were captured again on 2026-12-18 after Phase 4 step 4, so the recommendation includes `manufacturerTerm` from the drafted (unverified) manufacturer names.

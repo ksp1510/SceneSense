@@ -4,6 +4,7 @@ import com.scenesense.photography.catalogue.CameraEntry;
 import com.scenesense.photography.catalogue.Catalogue;
 import com.scenesense.photography.catalogue.CatalogueFiles;
 import com.scenesense.photography.catalogue.LensEntry;
+import com.scenesense.photography.catalogue.ManufacturerNames;
 import com.scenesense.photography.catalogue.MountEntry;
 import com.scenesense.photography.equipment.GenericEquipment;
 import com.scenesense.photography.intent.CreativeIntent;
@@ -84,8 +85,10 @@ public final class PhotographyDataLoader {
     for (String resource : index.lenses()) {
       lenses.addAll(read(resource, CatalogueFiles.LensFile.class).lenses());
     }
+    List<ManufacturerNames> names =
+        read(index.manufacturers(), CatalogueFiles.ManufacturerFile.class).manufacturers();
     try {
-      return new Catalogue(index.version(), mounts, cameras, lenses);
+      return new Catalogue(index.version(), mounts, cameras, lenses, names);
     } catch (IllegalArgumentException e) {
       throw new IllegalStateException(
           "Invalid catalogue " + indexResource + ": " + e.getMessage(), e);

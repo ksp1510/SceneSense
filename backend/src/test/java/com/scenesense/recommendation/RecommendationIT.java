@@ -111,6 +111,10 @@ class RecommendationIT extends IntegrationTest {
         .andExpect(
             jsonPath(
                 "$.settings[?(@.setting == 'APERTURE')].evidence[*]", hasItem("GENERIC_PROFILE")))
+        // A generic profile keeps the neutral terms (PHASE-4-PLAN §15, N5).
+        .andExpect(
+            jsonPath("$.settings[?(@.setting == 'SHOOTING_MODE')].manufacturerTerm")
+                .value(contains(nullValue())))
         .andExpect(jsonPath("$.settings[*].evidence[*]", everyItem(not("EQUIPMENT_SPEC"))))
         .andExpect(jsonPath("$.assumptions[*].code", hasItem("GENERIC_EQUIPMENT")));
   }

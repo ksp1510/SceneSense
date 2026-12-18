@@ -114,6 +114,9 @@ test("adds a catalogue camera at onboarding, then gets settings for it", async (
   await expect(
     page.getByRole("article", { name: "Aperture" }).getByText("Unverified specification"),
   ).toBeVisible();
+  const mode = page.getByRole("article", { name: "Shooting mode" });
+  await expect(mode.getByText(/On your camera:/)).toHaveText("On your camera: Av");
+  await expect(mode.getByText("Unverified name")).toBeVisible();
   expect(recommendations[0]).toMatchObject({
     sceneAnalysisId: "e2e-analysis",
     equipment: { savedEquipmentId: savedKit.id, lensIndex: 0 },
