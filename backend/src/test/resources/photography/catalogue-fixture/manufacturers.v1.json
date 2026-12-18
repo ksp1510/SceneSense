@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "manufacturers": [
+    {
+      "manufacturer": "CANON",
+      "names": {
+        "exposureMode": {
+          "PROGRAM": {
+            "name": "P",
+            "source": "manual"
+          },
+          "APERTURE_PRIORITY": {
+            "name": "Av",
+            "source": "manual"
+          },
+          "SHUTTER_PRIORITY": {
+            "name": "Tv",
+            "source": "manual"
+          },
+          "MANUAL": {
+            "name": "M",
+            "source": "manual"
+          }
+        },
+        "focusMode": {
+          "SINGLE": {
+            "name": "One-Shot AF",
+            "source": "manual"
+          },
+          "CONTINUOUS": {
+            "name": "Servo AF",
+            "source": "manual"
+          }
+        },
+        "metering": {
+          "EVALUATIVE": {
+            "name": "Evaluative",
+            "source": "manual"
+          },
+          "SPOT": {
+            "name": "Spot",
+            "source": "manual"
+          }
+        }
+      },
+      "bodies": [
+        {
+          "cameras": [
+            "example-aps-c-body"
+          ],
+          "setting": "FOCUS_MODE",
+          "term": "CONTINUOUS",
+          "name": "AI Servo AF",
+          "source": "older-manual"
+        }
+      ],
+      "sources": {
+        "manual": {
+          "url": "https://example.com/manual",
+          "title": "Example manual (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "older-manual": {
+          "url": "https://example.com/older-manual",
+          "title": "Example older manual (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not real manufacturer names."
+      }
+    }
+  ]
+}

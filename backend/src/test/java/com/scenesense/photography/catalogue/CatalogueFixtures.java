@@ -53,6 +53,20 @@ final class CatalogueFixtures {
         STRICT.treeToValue(files.lenses(), CatalogueFiles.LensFile.class).lenses());
   }
 
+  /** Builds the fixture catalogue after {@code change} edits its manufacturer-names file. */
+  static Catalogue withNames(Consumer<ObjectNode> change) {
+    ObjectNode names = json("manufacturers.v1.json");
+    change.accept(names);
+    return new Catalogue(
+        1,
+        STRICT.treeToValue(json("mounts.v1.json"), CatalogueFiles.MountFile.class).mounts(),
+        STRICT
+            .treeToValue(json("cameras-canon.v1.json"), CatalogueFiles.CameraFile.class)
+            .cameras(),
+        STRICT.treeToValue(json("lenses-canon.v1.json"), CatalogueFiles.LensFile.class).lenses(),
+        STRICT.treeToValue(names, CatalogueFiles.ManufacturerFile.class).manufacturers());
+  }
+
   record Files(ObjectNode mounts, ObjectNode cameras, ObjectNode lenses) {
     ObjectNode camera(String id) {
       return find(cameras, "cameras", id);

@@ -12,6 +12,7 @@ import com.scenesense.photography.model.Recommendation;
 import com.scenesense.photography.model.SettingRecommendation;
 import com.scenesense.photography.model.ShutterFloor;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * The engine's recommendation as sent to clients. Mapped field by field, so the engine's types can
@@ -58,7 +59,15 @@ public record RecommendationResponse(
       String display,
       String minimum,
       String maximum,
-      ExplanationDto explanation) {}
+      ExplanationDto explanation,
+      ManufacturerTermDto manufacturerTerm) {}
+
+  /**
+   * The camera manufacturer's own name for the value, e.g. "Av" for aperture priority on a Canon
+   * body (PHASE-4-PLAN §15). Null for generic and user-entered cameras and where no name is known.
+   */
+  public record ManufacturerTermDto(
+      String name, String sourceUrl, String sourceTitle, String verification) {}
 
   public record ExplanationDto(
       String reason, String expectedResult, String tradeOffs, String adjustment) {}
@@ -85,7 +94,8 @@ public record RecommendationResponse(
       String sceneAnalysisId,
       RecommendationService.Equipment used,
       Double focalLengthMm,
-      Recommendation r) {
+      Recommendation r,
+      Function<SettingRecommendation, ManufacturerTermDto> terms) {
     EquipmentProfile equipment = used.profile();
     CameraSpec camera = equipment.camera();
     LensSpec lens = equipment.lens();
@@ -106,7 +116,7 @@ public record RecommendationResponse(
             lens.name(),
             lens.source().name(),
             focalLengthMm),
-        r.settings().stream().map(RecommendationResponse::setting).toList(),
+        r.settings().stream().map(s -> setting(s, terms.apply(s))).toList(),
         shutterFloor(r.shutterFloor()),
         r.shutterTarget() == null
             ? null
@@ -122,7 +132,7 @@ public record RecommendationResponse(
         r.alternatives().stream().map(RecommendationResponse::alternative).toList());
   }
 
-  private static SettingDto setting(SettingRecommendation s) {
+  private static SettingDto setting(SettingRecommendation s, ManufacturerTermDto term) {
     Explanation e = s.explanation();
     return new SettingDto(
         s.setting().name(),
@@ -132,7 +142,8 @@ public record RecommendationResponse(
         s.display(),
         s.minimum(),
         s.maximum(),
-        new ExplanationDto(e.reason(), e.expectedResult(), e.tradeOffs(), e.adjustment()));
+        new ExplanationDto(e.reason(), e.expectedResult(), e.tradeOffs(), e.adjustment()),
+        term);
   }
 
   private static ShutterFloorDto shutterFloor(ShutterFloor f) {

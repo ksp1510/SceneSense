@@ -2,9 +2,12 @@ package com.scenesense.recommendation;
 
 import com.scenesense.analysis.SceneAnalysis;
 import com.scenesense.analysis.SceneAnalysisService;
+import com.scenesense.catalogue.CatalogueProperties;
 import com.scenesense.common.error.ApiException;
 import com.scenesense.equipment.EquipmentResolver;
 import com.scenesense.equipment.EquipmentService;
+import com.scenesense.photography.catalogue.Catalogue;
+import com.scenesense.photography.catalogue.ManufacturerNames.NamedSetting;
 import com.scenesense.photography.engine.MeterReading;
 import com.scenesense.photography.engine.PhotographyEngine;
 import com.scenesense.photography.engine.RecommendationRequest;
@@ -12,6 +15,7 @@ import com.scenesense.photography.equipment.EquipmentProfile;
 import com.scenesense.photography.intent.CreativeIntent;
 import com.scenesense.photography.intent.IntentCatalog;
 import com.scenesense.photography.model.Recommendation;
+import com.scenesense.photography.model.SettingRecommendation;
 import com.scenesense.recommendation.CreateRecommendationRequest.EquipmentInput;
 import org.springframework.stereotype.Service;
 
@@ -27,18 +31,24 @@ public class RecommendationService {
   private final IntentCatalog intents;
   private final EquipmentResolver resolver;
   private final EquipmentService savedEquipment;
+  private final Catalogue catalogue;
+  private final boolean showUnverified;
 
   public RecommendationService(
       SceneAnalysisService analyses,
       PhotographyEngine engine,
       IntentCatalog intents,
       EquipmentResolver resolver,
-      EquipmentService savedEquipment) {
+      EquipmentService savedEquipment,
+      Catalogue catalogue,
+      CatalogueProperties catalogueProperties) {
     this.analyses = analyses;
     this.engine = engine;
     this.intents = intents;
     this.resolver = resolver;
     this.savedEquipment = savedEquipment;
+    this.catalogue = catalogue;
+    this.showUnverified = catalogueProperties.showUnverified();
   }
 
   /** The engine's equipment and how the request named it, for the response. */
@@ -48,7 +58,8 @@ public class RecommendationService {
       String savedEquipmentId,
       Integer lensIndex,
       String cameraId,
-      String lensId) {}
+      String lensId,
+      String catalogueCameraId) {}
 
   public RecommendationResponse recommend(String userId, CreateRecommendationRequest request) {
     CreativeIntent intent = request.intent();
@@ -79,7 +90,38 @@ public class RecommendationService {
     Recommendation recommendation =
         engine.recommend(
             new RecommendationRequest(analysis.facts(), equipment, intent, focal, meter));
-    return RecommendationResponse.from(analysis.id(), chosen, focal, recommendation);
+    return RecommendationResponse.from(
+        analysis.id(), chosen, focal, recommendation, s -> manufacturerTerm(chosen, s));
+  }
+
+  /**
+   * The manufacturer's own name for a setting's value on a catalogue camera (PHASE-4-PLAN §15).
+   * Added after the engine runs: the engine stays manufacturer-neutral.
+   */
+  private RecommendationResponse.ManufacturerTermDto manufacturerTerm(
+      Equipment chosen, SettingRecommendation setting) {
+    if (chosen.catalogueCameraId() == null || setting.code() == null) {
+      return null;
+    }
+    NamedSetting named =
+        switch (setting.setting()) {
+          case SHOOTING_MODE -> NamedSetting.SHOOTING_MODE;
+          case FOCUS_MODE -> NamedSetting.FOCUS_MODE;
+          case METERING -> NamedSetting.METERING;
+          default -> null;
+        };
+    if (named == null) {
+      return null;
+    }
+    return catalogue
+        .localName(chosen.catalogueCameraId(), named, setting.code(), showUnverified)
+        .map(n ->
+            new RecommendationResponse.ManufacturerTermDto(
+                n.name(),
+                n.source().url(),
+                n.source().title(),
+                n.verified() ? "VERIFIED" : "UNVERIFIED"))
+        .orElse(null);
   }
 
   /** The equipment the request names (S7); the request has already checked there is one. */
@@ -92,26 +134,36 @@ public class RecommendationService {
           null,
           null,
           null,
+          null,
           null);
     }
     String savedId = blankToNull(input.savedEquipmentId());
     if (savedId != null) {
+      EquipmentService.ResolvedKit kit = savedEquipment.resolve(userId, savedId, input.lensIndex());
       return new Equipment(
-          savedEquipment.resolve(userId, savedId, input.lensIndex()),
+          kit.profile(),
           null,
           savedId,
           input.lensIndex() == null ? 0 : input.lensIndex(),
           null,
-          null);
+          null,
+          kit.cameraCatalogueId());
     }
     String cameraId = blankToNull(input.cameraId());
     if (cameraId != null) {
       String lensId = blankToNull(input.lensId());
       return new Equipment(
-          resolver.catalogue(cameraId, lensId, "equipment"), null, null, null, cameraId, lensId);
+          resolver.catalogue(cameraId, lensId, "equipment"),
+          null,
+          null,
+          null,
+          cameraId,
+          lensId,
+          cameraId);
     }
     return new Equipment(
         resolver.userEntered(input.camera(), input.lens(), "equipment"),
+        null,
         null,
         null,
         null,

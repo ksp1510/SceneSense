@@ -2,6 +2,7 @@ package com.scenesense.photography.catalogue;
 
 import com.scenesense.photography.equipment.SensorFormat;
 import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,6 +21,7 @@ public final class Catalogue {
   private final Map<String, MountEntry> mounts;
   private final Map<String, CameraEntry> cameras;
   private final Map<String, LensEntry> lenses;
+  private final Map<Manufacturer, ManufacturerNames> names;
 
   public Catalogue(List<MountEntry> mounts, List<CameraEntry> cameras, List<LensEntry> lenses) {
     this(1, mounts, cameras, lenses);
@@ -30,6 +32,18 @@ public final class Catalogue {
    */
   public Catalogue(
       int version, List<MountEntry> mounts, List<CameraEntry> cameras, List<LensEntry> lenses) {
+    this(version, mounts, cameras, lenses, List.of());
+  }
+
+  /**
+   * @param names manufacturer names for neutral terms (PHASE-4-PLAN §15)
+   */
+  public Catalogue(
+      int version,
+      List<MountEntry> mounts,
+      List<CameraEntry> cameras,
+      List<LensEntry> lenses,
+      List<ManufacturerNames> names) {
     this.version = version;
     this.mounts = index(mounts, MountEntry::id, "mount");
     this.cameras = index(cameras, CameraEntry::id, "camera");
@@ -61,6 +75,25 @@ public final class Catalogue {
         }
       }
     }
+    Check.require(names != null, "manufacturer names list is required");
+    Map<Manufacturer, ManufacturerNames> byManufacturer = new EnumMap<>(Manufacturer.class);
+    for (ManufacturerNames n : names) {
+      String where = "names for " + n.manufacturer() + ": ";
+      Check.require(byManufacturer.put(n.manufacturer(), n) == null, where + "listed twice");
+      for (ManufacturerNames.BodyName o : n.bodies()) {
+        for (String id : o.cameras()) {
+          CameraEntry camera = this.cameras.get(id);
+          Check.require(camera != null, where + "body name for unknown camera " + id);
+          Check.require(
+              camera.manufacturer() == n.manufacturer(),
+              where + "body name for another manufacturer's camera " + id);
+          Check.require(
+              supports(camera, o.setting(), o.term()), where + id + " doesn't support " + o.term());
+        }
+      }
+    }
+    this.names = byManufacturer;
+
     for (LensEntry lens : this.lenses.values()) {
       String where = "lens " + lens.id() + ": ";
       if (lens.fixed()) {
@@ -154,6 +187,52 @@ public final class Catalogue {
     return lens.verification().offered(showUnverified)
         && (lens.fixed() || mounts.get(lens.lensMount()).verification().offered(showUnverified));
   }
+
+  // --- Manufacturer names ------------------------------------------------------------------
+
+  /**
+   * A manufacturer's own name for a neutral term on a catalogue body (§15, N5): only for a body
+   * that can be looked up, whose entry states the mode, and whose manufacturer's names are visible.
+   * A name for the body itself wins over the manufacturer's usual name.
+   */
+  public Optional<LocalName> localName(
+      String cameraId,
+      ManufacturerNames.NamedSetting setting,
+      String term,
+      boolean showUnverified) {
+    if (setting == null || !ManufacturerNames.known(setting, term)) {
+      return Optional.empty();
+    }
+    return camera(cameraId, showUnverified)
+        .filter(camera -> supports(camera, setting, term))
+        .flatMap(camera ->
+            Optional.ofNullable(names.get(camera.manufacturer()))
+                .filter(n -> n.verification().visible(showUnverified))
+                .flatMap(n ->
+                    Optional.ofNullable(n.nameFor(camera.id(), setting, term))
+                        .map(name ->
+                            new LocalName(
+                                name.name().strip(),
+                                n.sources().get(name.source()),
+                                n.verification().verified()))));
+  }
+
+  /** True when the body's entry states this mode; a group the manufacturer doesn't state is no. */
+  static boolean supports(CameraEntry camera, ManufacturerNames.NamedSetting setting, String term) {
+    Set<? extends Enum<?>> stated =
+        switch (setting) {
+          case SHOOTING_MODE -> camera.exposureModes().values();
+          case FOCUS_MODE -> camera.autofocus() == null ? null : camera.autofocus().focusModes();
+          case METERING -> camera.metering() == null ? null : camera.metering().values();
+        };
+    return stated != null && stated.stream().anyMatch(v -> v.name().equals(term));
+  }
+
+  /**
+   * @param source the manufacturer document that names it
+   * @param verified whether a person has checked the manufacturer's names
+   */
+  public record LocalName(String name, SourceRef source, boolean verified) {}
 
   // --- Compatibility ------------------------------------------------------------------------
 
