@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "manufacturer": "SONY",
+  "cameras": [
+    {
+      "id": "sony-zv-e10-ii",
+      "manufacturer": "SONY",
+      "model": "ZV-E10 II",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "SONY_E",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 32000,
+        "extendedMinimum": 50,
+        "extendedMaximum": 102400,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": null,
+        "mechanicalFastestSeconds": null,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 0.000125,
+        "bulb": null,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "guide"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "guide"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "guide"
+      },
+      "stabilisation": {
+        "presence": "NO",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "guide"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.sony.com/electronics/support/e-mount-body-zv-e-series/zv-e10m2/specifications",
+          "title": "ZV-E10M2 Specifications (Sony USA support)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        },
+        "guide": {
+          "url": "https://helpguide.sony.net/ilc/2430/v1/en/index.html",
+          "title": "ZV-E10M2 Help Guide: Specifications, Shoot Mode, Focus Mode, Focus Area, Recognition Target, Metering Mode and Cont. Bracket pages",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Shutter: the spec page gives 'Shutter type: Electronic shutter' and 'Still images (Electronic shutter): 1/8000 to 30 s' only, so the mechanical fields are null and the engine plans with the electronic range (rolling-shutter distortion and banding under artificial light apply to every shot). Bulb is not stated in either source, so it is null. (2) Stabilisation: 'Still images: Image stabilization supported on lens' is recorded as no in-body stabilisation. (3) ISO 100–32000 (expandable to 50–102400). (4) Focus modes: AF-S as single, AF-C as continuous, MF as manual (AF-A and DMF have no engine equivalent). Focus areas: Spot and Expand Spot (and Center Fix) as single point, Zone as zone, Wide as wide, Tracking as tracking, Human recognition as face/eye, Animal (and Bird) as animal. Metering: Multi as evaluative, Center as centre-weighted, Spot, Highlight as highlight-weighted; Entire Screen Avg. has no engine equivalent. Recognition targets on the spec page: Human, Animal, Bird. (5) Exposure modes from the help guide's Shoot Mode pages: Program Auto, Aperture Priority, Shutter Priority, Manual Exposure. (6) Formats JPEG, HEIF, RAW (spec page); bracketing from the help guide's Cont. Bracket page."
+      }
+    },
+    {
+      "id": "sony-a6700",
+      "manufacturer": "SONY",
+      "model": "α6700 (ILCE-6700)",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "SONY_E",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 32000,
+        "extendedMinimum": 50,
+        "extendedMaximum": 102400,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.00025,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 0.000125,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "guide"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "guide"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "guide"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 5.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "guide"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6700/specifications",
+          "title": "ILCE-6700 Specifications (Sony USA support)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        },
+        "guide": {
+          "url": "https://helpguide.sony.net/ilc/2320/v1/en/index.html",
+          "title": "ILCE-6700 Help Guide: Specifications, Program Auto/Aperture Priority/Shutter Priority/Manual Exposure, Focus Mode, Focus Area, Recognition Target, Metering Mode and Cont. Bracket pages",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Shutter: 'Still images (Mechanical shutter): 1/4000 to 30 s, Bulb, Still images (Electronic shutter): 1/8000 to 30 s'. (2) Stabilisation: sensor-shift, five-axis; '5.0 stops (based on CIPA standard. Pitch/yaw shake only. With FE 50 mm F1.2 GM lens mounted.)'. (3) ISO 100–32000 (expandable to 50–102400). (4) Focus modes: AF-S as single, AF-C as continuous, MF as manual (AF-A and DMF have no engine equivalent). Focus areas: Spot and Expand Spot (and Center Fix) as single point, Zone as zone, Wide as wide, Tracking as tracking, Human recognition as face/eye, Animal (and Bird) as animal. Metering: Multi as evaluative, Center as centre-weighted, Spot, Highlight as highlight-weighted; Entire Screen Avg. has no engine equivalent. Recognition targets: Human, Animal, Bird, Insect, Car, Train, Airplane. (5) Formats JPEG, HEIF, RAW; bracketing from the help guide's Cont. Bracket page."
+      }
+    },
+    {
+      "id": "sony-a7-iv",
+      "manufacturer": "SONY",
+      "model": "α7 IV (ILCE-7M4)",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FULL_FRAME",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "SONY_E",
+        "builtInLensId": null,
+        "autoCrop": [
+          {
+            "coverage": "APS_C",
+            "cropFactor": 1.5
+          }
+        ],
+        "source": "apsc"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 51200,
+        "extendedMinimum": 50,
+        "extendedMaximum": 204800,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": null,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 5.5,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "guide"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7m4/specifications",
+          "title": "ILCE-7M4 Specifications (Sony USA support)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        },
+        "apsc": {
+          "url": "https://helpguide.sony.net/ilc/2110/v1/en/contents/TP1000616692.html",
+          "title": "ILCE-7M4 Help Guide: APS-C S35 (Super 35mm) Shooting",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "guide": {
+          "url": "https://helpguide.sony.net/ilc/2110/v1/en/index.html",
+          "title": "ILCE-7M4 Help Guide: Specifications and Cont. Bracket pages",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Mount and crop: the help guide's APS-C S35 page says that with [On] or [Auto] 'you can use an APS-C size dedicated lens' and the angle of view becomes 'approximately 1.5 times' the focal length; the E-mount itself is stated on the spec page. (2) Shutter: 'Mechanical shutter/Electronic shutter' with 'Still images: 1/8000 to 30 s, Bulb'; no separate electronic range is stated, so the electronic fields are null. (3) Stabilisation: '5.5 stops (based on CIPA standard. Pitch/yaw shake only. With Planar T* FE 50 mm F1.4 ZA lens mounted.)'. (4) ISO 100–51200 (expanded 50–204800). (5) Focus modes: AF-S as single, AF-C as continuous, MF as manual (AF-A and DMF have no engine equivalent). Focus areas: Spot and Expand Spot (and Center Fix) as single point, Zone as zone, Wide as wide, Tracking as tracking, Human recognition as face/eye, Animal (and Bird) as animal. Metering: Multi as evaluative, Center as centre-weighted, Spot, Highlight as highlight-weighted; Entire Screen Avg. has no engine equivalent. (spec page: 'AF-A, AF-S, AF-C, DMF, Manual Focus'; 'Wide / Zone / Center Fix / Spot / Expand Spot / Tracking'; eye/subject recognition Human, Animal, Bird; metering 'Multi-segment, Center-weighted, Spot, Entire Screen Avg., Highlight'). (6) Formats JPEG, HEIF, RAW (help guide spec); bracketing from the Cont. Bracket page."
+      }
+    },
+    {
+      "id": "sony-rx10-iv",
+      "manufacturer": "SONY",
+      "model": "Cyber-shot RX10 IV (DSC-RX10M4)",
+      "type": "BRIDGE",
+      "sensor": {
+        "format": "ONE_INCH",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": null,
+        "builtInLensId": "sony-rx10-iv-lens",
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 12800,
+        "extendedMinimum": 64,
+        "extendedMaximum": null,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.001,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "WIDE",
+          "TRACKING"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx10m4/specifications",
+          "title": "DSC-RX10M4 Specifications (Sony USA support)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Type: recorded as a bridge camera (fixed 25x zoom); Sony files it under compact cameras. (2) Shutter: the mechanical range is 'Bulb, 30\"–1/2000*' with '*At F8 or greater aperture value. Fastest limit at F2.4 is 1/1000.'; 1/1000, the speed available at every aperture, is recorded as the fastest. Electronic shutter 30\"–1/32000. (3) ISO 'Auto(ISO100–12800 ...)... (Extendable to ISO64/80)'. (4) Stabilisation is optical, in the lens (see the lens entry), so the body's group is empty. (5) Focus areas: 'Wide; Center; Flexible Spot (S/M/L); Expanded Flexible Spot; Lock on AF' recorded as wide, single point and tracking; no face/eye detection is listed on this page. Focus modes 'Single-shot AF; Automatic AF; Continuous AF; DMF; Manual Focus'. (6) Metering 'Multi Pattern; Center Weighted; Spot (Standard/Large); Entire Screen Avg.; Highlight'. (7) Formats JPEG and RAW; 'BRACKETING Yes'."
+      }
+    }
+  ]
+}

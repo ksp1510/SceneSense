@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "manufacturer": "RICOH",
+  "lenses": [
+    {
+      "id": "ricoh-gr-iii-lens",
+      "manufacturer": "RICOH",
+      "model": "GR III built-in 18.3mm F2.8",
+      "lensMount": "FIXED",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 18.3,
+        "focalLengthMaximumMm": 18.3,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 2.8,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 16,
+        "tele": 16,
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/",
+          "title": "Specifications / RICOH GR III/GR IIIx (Ricoh Imaging global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: 'Focal Length, Aperture 18.3mm ... F2.8～F16'; construction '6 elements in 4 groups'. Lens stabilisation is not stated (the body has sensor-shift stabilisation), so the lens group is left empty."
+      }
+    },
+    {
+      "id": "ricoh-gr-iiix-lens",
+      "manufacturer": "RICOH",
+      "model": "GR IIIx built-in 26.1mm F2.8",
+      "lensMount": "FIXED",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 26.1,
+        "focalLengthMaximumMm": 26.1,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 2.8,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 16,
+        "tele": 16,
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/",
+          "title": "Specifications / RICOH GR III/GR IIIx (Ricoh Imaging global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: 'Focal Length, Aperture 26.1mm ... F2.8～F16'; construction '7 elements in 5 groups'. Lens stabilisation is not stated (the body has sensor-shift stabilisation), so the lens group is left empty."
+      }
+    },
+    {
+      "id": "pentax-hd-da-star-16-50mm-f2-8ed-plm-aw",
+      "manufacturer": "RICOH",
+      "model": "HD PENTAX-DA★16-50mmF2.8ED PLM AW",
+      "lensMount": "PENTAX_K",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 16,
+        "focalLengthMaximumMm": 50,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 2.8,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/hdpentax-da-16-50/",
+          "title": "HD PENTAX-DA★16-50mm (Ricoh Imaging global site, specifications)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) The row reads 'Focal length (Equivalent to 35mm format) 16-50mm'; 16-50 mm is recorded as the actual focal length (Ricoh's 2021 release gives a 35 mm equivalent of 24.5-76.5 mm). (2) 'Maximum Aperture F2.8', 'Minimum Aperture F22'. (3) 'Mount KAF4'; the page heading says 'APS-C Zoom'. (4) Lens stabilisation is not stated, so the group is left empty."
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "manufacturer": "OM_SYSTEM",
+  "lenses": [
+    {
+      "id": "om-system-m-zuiko-12-40mm-f2-8-pro-ii",
+      "manufacturer": "OM_SYSTEM",
+      "model": "M.Zuiko Digital ED 12-40mm F2.8 PRO II",
+      "lensMount": "MICRO_FOUR_THIRDS",
+      "coverage": "FOUR_THIRDS",
+      "optics": {
+        "focalLengthMinimumMm": 12,
+        "focalLengthMaximumMm": 40,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 2.8,
+        "source": "page"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
+        "source": "page"
+      },
+      "stabilisation": null,
+      "sources": {
+        "page": {
+          "url": "https://explore.omsystem.com/us/en/m-zuiko-ed-12-40mm-f2-8-pro-ii",
+          "title": "M.Zuiko Digital ED 12-40mm F2.8 PRO II (OM SYSTEM US product page)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal Length Range 12-40mm', 'Maximum Aperture f/2.8', 'Minimum Aperture f/22' (constant). (2) The product page does not state the mount; Micro Four Thirds is inferred from the M.Zuiko Digital line and the OM-1 Mark II spec sheet, which lists this lens among its compatible lenses and as its stabilisation test lens. (3) Lens stabilisation is not stated, so the group is left empty."
+      }
+    }
+  ]
+}

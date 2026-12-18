@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "manufacturer": "PANASONIC",
+  "lenses": [
+    {
+      "id": "panasonic-leica-dg-12-60mm-f2-8-4",
+      "manufacturer": "PANASONIC",
+      "model": "LEICA DG VARIO-ELMARIT 12-60mm F2.8-4.0 ASPH. POWER O.I.S. (H-ES12060)",
+      "lensMount": "MICRO_FOUR_THIRDS",
+      "coverage": "FOUR_THIRDS",
+      "optics": {
+        "focalLengthMinimumMm": 12,
+        "focalLengthMaximumMm": 60,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 4.0,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-es12060/",
+          "title": "Features and Specifications - LUMIX Lens - H-ES12060 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Mount Micro Four Thirds Mount', 'Focal Length f 12-60mm (35mm camera equivalent 24-120mm)'. (2) 'Maximum Aperture F2.8 (Wide) to F4.0 (Tele)', 'Minimum Aperture F22' (taken as constant). (3) 'Optical Image Stabilizer Yes (POWER O.I.S)'; no rating stated."
+      }
+    },
+    {
+      "id": "panasonic-lumix-s-20-60mm-f3-5-5-6",
+      "manufacturer": "PANASONIC",
+      "model": "LUMIX S 20-60mm F3.5-5.6 (S-R2060)",
+      "lensMount": "L_MOUNT",
+      "coverage": "FULL_FRAME",
+      "optics": {
+        "focalLengthMinimumMm": 20,
+        "focalLengthMaximumMm": 60,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 5.6,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "NO",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-s-r2060/",
+          "title": "Features and Specifications - LUMIX Lens - S-R2060 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Mount L-Mount', 'Focal Length f 20-60 mm'. (2) 'Maximum Aperture F3.5 (Wide) - F5.6 (Tele)', 'Minimum Aperture F22' (taken as constant). (3) 'Optical Image Stabilizer No'. (4) Full-frame coverage is not stated on this sheet; Panasonic UK lists it under 'LUMIX S Full Frame Lenses'."
+      }
+    },
+    {
+      "id": "panasonic-fz1000-ii-lens",
+      "manufacturer": "PANASONIC",
+      "model": "FZ1000 II built-in 9.1–146 mm F2.8–4.0 lens",
+      "lensMount": "FIXED",
+      "coverage": "ONE_INCH",
+      "optics": {
+        "focalLengthMinimumMm": 9.1,
+        "focalLengthMaximumMm": 146,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 4.0,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 11,
+        "tele": 11,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-point-and-shoot-model-dc-fz1000m2/",
+          "title": "Features and Specifications - LUMIX Point and Shoot - DC-FZ1000M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Optical 16x zoom f 9.1 mm to 146 mm (35 mm film camera equivalent: 25 mm to 400 mm) Max. Wide: F2.8 to F11 Max. Tele: F4.0 to F11'. (2) 'Image Stabilizer Optical method'; no rating stated."
+      }
+    }
+  ]
+}

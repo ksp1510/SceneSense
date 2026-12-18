@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "manufacturer": "CANON",
+  "cameras": [
+    {
+      "id": "canon-eos-r50",
+      "manufacturer": "CANON",
+      "model": "EOS R50",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C_CANON",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "CANON_RF",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 32000,
+        "extendedMinimum": null,
+        "extendedMaximum": 51200,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.00025,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 0.000125,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "NO",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://downloads.canon.com/ow/camera/EOS-R50-Spec-Sheet.pdf",
+          "title": "EOS R50 specifications (PDF linked as 'View Full Technical Specs PDF' from https://www.usa.canon.com/shop/p/eos-r50)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18 from the PDF text. Check: (1) sensor format APS_C_CANON: the sheet says 'APS-C CMOS sensor' but its 'Screen Size' row reads 'Approx. 36.0 x 24.0 mm', which contradicts it; the 1.6x Canon APS-C crop factor is not stated in this source. (2) Shutter: the sheet lists only 'Electronic 1st-curtain shutter: 1/4000th sec – 30 seconds' and 'Electronic shutter: 1/8000th sec – 30 seconds'; the first is recorded as the mechanical range the engine plans with. (3) Focus modes: One-Shot AF and Servo AF are stated; manual focus is not stated, so it is not listed. (4) Focus areas: Spot/1-point AF as single point, Expand and Flexible Zone AF as zone, Whole area AF as wide, 'Face Detect + Tracking AF' as tracking, People with eye detection as face/eye, Animals (dogs/cats/birds) as animal. (5) Metering: Evaluative, Spot and Center-weighted average; Partial has no engine equivalent and is left out. (6) Formats: JPEG, HEIF, RAW, C-RAW (C-RAW counted as RAW). (7) Bracketing: 'AEB ±3 stops'."
+      }
+    },
+    {
+      "id": "canon-eos-r6-mark-ii",
+      "manufacturer": "CANON",
+      "model": "EOS R6 Mark II",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FULL_FRAME",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "CANON_RF",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 102400,
+        "extendedMinimum": 50,
+        "extendedMaximum": 204800,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 6.25e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": null,
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://downloads.canon.com/nw/camera/products/eos/r6-markii/R6-MarkII-SpecSheet.pdf",
+          "title": "EOS R6 Mark II specifications (PDF linked as 'View Full Details of Technical Specification' from https://www.usa.canon.com/shop/p/eos-r6-mark-ii)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18; PDF text extracted locally. Check: (1) 'Full-frame CMOS sensor'; 'Canon RF mount'; compatible lenses 'Canon RF lens group (including RF-S lenses)'. RF-S lenses on this body: the crop factor is not stated in this sheet, so no automatic crop is recorded and RF-S lenses are not paired with it yet. (2) ISO 'Normal ISO 100–102400', 'Expanded L: equivalent to ISO 50, H: 204800'. (3) Shutter 'Mechanical / 1st-curtain Electronic shutter: 1/8000th sec – 30 seconds'; 'Electronic shutter: 1/8000th sec – 30 seconds ... (1/16,000th possible, if user-set in Tv or M shooting modes)'; Bulb Exposure. (4) In-body IS ('In-body IS operation can be selected when using a non-IS lens'; 'Coordinated IS'); no rating stated in this sheet. (5) AF operation modes (One-Shot/Servo) are not listed in this sheet, so focus modes are left empty and filled from the generic profile. AF areas 'Spot AF, 1-point AF, Expand AF area, Flexible Zone AF 1–3, Whole area AF': spot and 1-point as single point, expand and flexible zone as zone, whole area as wide; subject detection People (with eye detection) as face/eye, Animals as animal. (6) Metering Evaluative, Partial, Spot, Center-weighted average (Partial not mapped). (7) Modes include Program AE, Shutter-priority AE, Aperture-priority AE, Manual Exposure, Bulb. (8) Formats 'JPEG, HEIF, RAW / C-RAW'; 'AEB ±3 stops'."
+      }
+    },
+    {
+      "id": "canon-eos-90d",
+      "manufacturer": "CANON",
+      "model": "EOS 90D",
+      "type": "DSLR",
+      "sensor": {
+        "format": "APS_C_CANON",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "CANON_EF",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 25600,
+        "extendedMinimum": null,
+        "extendedMaximum": 51200,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": 6.25e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://downloads.canon.com/nw/camera/products/eos/90d/specs/eos-90d-specifications.pdf",
+          "title": "EOS 90D specifications (Canon USA PDF)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18; PDF text extracted locally. Check: (1) 'Image Format Approx. 22.3mm x 14.8 mm (APS-C)': recorded as Canon APS-C (APS_C_CANON); the 1.6x crop factor is not stated. 'Canon EF Mount', compatible 'Canon EF Lenses (including EF-S lenses, excluding EF-M lenses)'. (2) ISO 'Normal ISO Speeds ISO 100–25600', 'Expanded ISO Speeds ISO 51200 (equivalent)'. (3) Shutter 'Creative Zone: 1/16000 to 30 sec., Bulb (Total shutter speed range)' with '* 1/16000 is only when electric shutter mode is selected'; 1/8000 is recorded as the mechanical fastest (also the Basic Zone limit, '1/8000-1sec'). (4) No in-body stabilisation is listed, so the group is left empty. (5) AF 'One-Shot AF, AI Servo AF, AI Focus AF', 'Manual focus'; areas 'Spot AF, 1-point AF, Zone AF, Large Zone AF, Automatic selection AF': spot and 1-point as single point, zone and large zone as zone, automatic selection as wide; 'EOS iTR AF (Face priority)' as tracking and face detection (no eye or animal detection stated). (6) Metering Evaluative, Partial, Spot, Center-weighted average (Partial not mapped). (7) Formats 'JPEG, RAW (14 bit Canon Original), C-RAW'; 'AEB: ±3 stops'."
+      }
+    }
+  ]
+}

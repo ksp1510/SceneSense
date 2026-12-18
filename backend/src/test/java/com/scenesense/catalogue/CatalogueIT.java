@@ -113,6 +113,7 @@ class CatalogueIT extends IntegrationTest {
     getAs("/api/v1/lenses/example-full-frame-zoom")
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.optics.focalLengthMaximumMm").value(105.0))
+        .andExpect(jsonPath("$.minimumAperture.tele").value(22.0))
         .andExpect(jsonPath("$.stabilisation.ratedStops").value(5.0));
   }
 

@@ -4,6 +4,20 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 4 step 2, first catalogue entries (unverified)
+
+- **First catalogue entries**, drafted from Canon USA's pages and spec sheet read in the browser, all `UNVERIFIED` and so not offered in production: the Canon RF mount, the EOS R50 and the RF-S18-45mm F4.5-6.3 IS STM. Each entry's notes list what the owner should check, including a contradiction in Canon's R50 sheet and a minimum-aperture difference between two Canon sources ([PHASE-4-PLAN §13](docs/PHASE-4-PLAN.md#13-step-2-progress)).
+- **Canon entries (unverified):** EOS R6 Mark II, EOS 90D, RF24-105mm F4-7.1 IS STM, EF-S18-135mm f/3.5-5.6 IS USM and the EF mount; the RF mount now accepts full-frame lenses.
+- **Sony entries (unverified):** the E mount, ZV-E10 II, α6700, α7 IV, RX10 IV and two E-mount kit lenses, from Sony USA's support spec pages and Sony's help guides.
+- **Ricoh entries (unverified):** the PENTAX K mount, GR III, GR IIIx, PENTAX K-3 Mark III and the HD PENTAX-DA★16-50mm, from Ricoh Imaging's spec pages.
+- **OM System entries (unverified):** the OM-1 Mark II and M.Zuiko Digital ED 12-40mm F2.8 PRO II. The OM-5 waits: its sources could not be read.
+- **Panasonic entries (unverified):** the Micro Four Thirds and L mounts, LUMIX G9II, S5II, FZ1000 II and two kit lenses, from Panasonic North America's spec sheets (and Panasonic Japan for the FZ1000 II).
+- **Fujifilm entries (unverified):** the X mount, X-S20, X-T5, X100VI and the XF18-55mmF2.8-4 R LM OIS, from Fujifilm's global spec pages.
+- **Nikon entries (unverified):** the Z and F mounts, Z50II, Z6III, D7500 and three kit lenses, from Nikon's online manuals and product pages. Extended ISO values may now reach 3,280,000.
+- **Electronic-only shutters:** `shutter.electronicSlowestSeconds` is added; a body with no mechanical shutter is planned with its electronic range, and the recommendation says every shot uses the electronic shutter (`ELECTRONIC_SHUTTER_ONLY`).
+- **Lens minimum aperture per end:** `minimumAperture` is now its own group with a value at each end of the zoom and its own source. The engine uses the narrowest aperture available at every focal length.
+- **Tests:** the real catalogue is checked to contain no test data, to offer only verified entries in production, to give every body a lens, and to explain what to check on every unverified entry. The sweep over every pairing and intent now includes the real catalogue.
+
 ### Added: Phase 4 step 1 (camera and lens catalogue foundation)
 
 - **Catalogue as versioned files** ([ADR-0009](docs/adr/0009-catalogue-in-repo-files.md), [PHASE-4-PLAN](docs/PHASE-4-PLAN.md)): bodies, lenses and mounts under `photography/catalogue/`, loaded strictly at startup. Each value group cites a manufacturer source (URL, title, document version, region, date retrieved). Each entry is `UNVERIFIED` or `VERIFIED` (by whom and when), and can be retired. Values the manufacturer doesn't state are null, never guessed. The production catalogue is empty until the first entries are verified (step 2).

@@ -131,6 +131,57 @@ class CatalogueTest {
     }
   }
 
+  /** The real catalogue's data (PHASE-4-PLAN §7). */
+  @Nested
+  class RealCatalogue {
+
+    private final Catalogue real =
+        PhotographyFixtures.loader()
+            .catalogue(
+                com.scenesense.photography.engine.PhotographyDataLoader.CATALOGUE_INDEX_RESOURCE);
+
+    private java.util.stream.Stream<java.util.Map<String, SourceRef>> allSources() {
+      return java.util.stream.Stream.concat(
+          real.cameras(true).stream().map(CameraEntry::sources),
+          java.util.stream.Stream.concat(
+              real.lenses(true).stream().map(LensEntry::sources),
+              real.cameras(true).stream()
+                  .flatMap(c -> real.compatibleLenses(c, true).stream())
+                  .map(LensEntry::sources)));
+    }
+
+    @Test
+    void containsNoTestData() {
+      assertThat(allSources().flatMap(s -> s.values().stream()))
+          .isNotEmpty()
+          .allSatisfy(s -> assertThat(s.url()).doesNotContain("example.com"));
+    }
+
+    @Test
+    void offersOnlyVerifiedEntriesInProduction() {
+      assertThat(real.cameras(false))
+          .allSatisfy(c -> assertThat(c.verification().verified()).isTrue());
+      assertThat(real.lenses(false))
+          .allSatisfy(l -> assertThat(l.verification().verified()).isTrue());
+    }
+
+    @Test
+    void everyUnverifiedEntrySaysWhatToCheck() {
+      assertThat(real.cameras(true))
+          .filteredOn(c -> !c.verification().verified())
+          .allSatisfy(c -> assertThat(c.verification().notes()).isNotBlank());
+      assertThat(real.lenses(true))
+          .filteredOn(l -> !l.verification().verified())
+          .allSatisfy(l -> assertThat(l.verification().notes()).isNotBlank());
+    }
+
+    @Test
+    void everyBodyHasAtLeastOneLens() {
+      assertThat(real.cameras(true))
+          .allSatisfy(c -> assertThat(real.compatibleLenses(c, true)).as(c.id()).isNotEmpty());
+    }
+  }
+
   @Nested
   class Validation {
 

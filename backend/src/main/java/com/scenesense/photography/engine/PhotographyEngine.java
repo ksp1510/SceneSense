@@ -479,6 +479,12 @@ public final class PhotographyEngine {
                                 .map(EquipmentDetails.CameraField::label)
                                 .toList()))));
       }
+      if (details.electronicShutterOnly()) {
+        notes.add(
+            new Notice(
+                "ELECTRONIC_SHUTTER_ONLY",
+                "This camera has only an electronic shutter, so every photograph uses it. Fast-moving subjects can look distorted, and it may band under artificial light."));
+      }
       if (details.cropMode()) {
         notes.add(
             new Notice(

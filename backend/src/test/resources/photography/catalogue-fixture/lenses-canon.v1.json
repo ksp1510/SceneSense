@@ -13,7 +13,11 @@
         "focalLengthMaximumMm": 105,
         "maximumApertureWide": 4,
         "maximumApertureTele": 4,
-        "minimumAperture": 22,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
         "source": "spec"
       },
       "stabilisation": {
@@ -49,7 +53,11 @@
         "focalLengthMaximumMm": 45,
         "maximumApertureWide": 4.5,
         "maximumApertureTele": 6.3,
-        "minimumAperture": 32,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 32,
         "source": "spec"
       },
       "stabilisation": null,
@@ -81,7 +89,11 @@
         "focalLengthMaximumMm": 50,
         "maximumApertureWide": 1.8,
         "maximumApertureTele": 1.8,
-        "minimumAperture": 22,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
         "source": "spec"
       },
       "stabilisation": {
@@ -117,7 +129,11 @@
         "focalLengthMaximumMm": 18.3,
         "maximumApertureWide": 2.8,
         "maximumApertureTele": 2.8,
-        "minimumAperture": 16,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 16,
+        "tele": 16,
         "source": "spec"
       },
       "stabilisation": {

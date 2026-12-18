@@ -75,7 +75,11 @@ class CatalogueMapperTest {
         .doesNotContain(EvidenceSource.GENERIC_PROFILE, EvidenceSource.UNVERIFIED_EQUIPMENT_SPEC);
     assertThat(codes(r.assumptions()))
         .doesNotContain(
-            "GENERIC_EQUIPMENT", "UNVERIFIED_EQUIPMENT", "EQUIPMENT_VALUES_FILLED", "CROP_MODE");
+            "GENERIC_EQUIPMENT",
+            "UNVERIFIED_EQUIPMENT",
+            "EQUIPMENT_VALUES_FILLED",
+            "CROP_MODE",
+            "ELECTRONIC_SHUTTER_ONLY");
   }
 
   @Test
@@ -165,6 +169,32 @@ class CatalogueMapperTest {
   }
 
   @Test
+  void aMinimumApertureThatChangesAlongTheZoomUsesTheOneAvailableEverywhere() {
+    // The example APS-C zoom stops down to f/22 at 18 mm and f/32 at 45 mm.
+    var gear = profile("example-aps-c-body", "example-aps-c-zoom");
+    assertThat(gear.lens().minimumAperture()).isEqualTo(22);
+  }
+
+  @Test
+  void aBodyWithOnlyAnElectronicShutterPlansWithItsElectronicRange() {
+    // The Sony ZV-E10 II states only an electronic shutter, 1/8000 to 30 s.
+    Catalogue real =
+        PhotographyFixtures.loader()
+            .catalogue(
+                com.scenesense.photography.engine.PhotographyDataLoader.CATALOGUE_INDEX_RESOURCE);
+    var camera = real.camera("sony-zv-e10-ii", true).orElseThrow();
+    var lens = real.lens("sony-e-pz-16-50mm-f3-5-5-6-oss-ii", true).orElseThrow();
+    var gear = mapper.profile(real.pairing(camera, lens, true).orElseThrow());
+    assertThat(gear.camera().fastestShutterSeconds()).isEqualTo(1 / 8000.0);
+    assertThat(gear.camera().slowestShutterSeconds()).isEqualTo(30);
+    assertThat(gear.details().filledFromGeneric())
+        .doesNotContain(CameraField.SLOWEST_SHUTTER, CameraField.FASTEST_SHUTTER);
+    assertThat(gear.details().electronicFastestShutterSeconds()).isNull();
+    assertThat(gear.details().electronicShutterOnly()).isTrue();
+    assertThat(codes(recommend(gear, null).assumptions())).contains("ELECTRONIC_SHUTTER_ONLY");
+  }
+
+  @Test
   void aCompactUsesItsBuiltInLens() {
     var gear = profile("example-compact", "example-compact-lens");
 
@@ -190,7 +220,7 @@ class CatalogueMapperTest {
                 1 / 1000.0,
                 Stabilisation.NONE),
             full.lens(),
-            new EquipmentDetails(java.util.Set.of(), false, 1 / 8000.0));
+            new EquipmentDetails(java.util.Set.of(), false, 1 / 8000.0, false));
     var bird =
         scene(SceneCategory.WILDLIFE, SubjectKind.BIRD)
             .motion(Motion.FAST, Confidence.HIGH)
@@ -208,7 +238,10 @@ class CatalogueMapperTest {
     assertThat(codes(ok.warnings())).doesNotContain("ELECTRONIC_SHUTTER_AVAILABLE");
   }
 
-  /** Every fixture pairing, every intent, with and without a meter reading: values in limits. */
+  /**
+   * Every pairing (example and real catalogue), every intent, with and without a meter reading:
+   * values in limits.
+   */
   @Test
   void everyPairingGivesSettingsWithinItsLimitsForEveryIntent() {
     var meters =
@@ -219,29 +252,39 @@ class CatalogueMapperTest {
           MeterReading.of(16, 1 / 4000.0, 100)
         };
     int runs = 0;
-    for (CameraEntry camera : catalogue.cameras(true)) {
-      for (LensEntry lens : catalogue.compatibleLenses(camera, true)) {
-        var gear = mapper.profile(catalogue.pairing(camera, lens, true).orElseThrow());
-        for (CreativeIntent intent : CreativeIntent.values()) {
-          for (MeterReading meter : meters) {
-            for (SubjectKind subject :
-                new SubjectKind[] {
-                  SubjectKind.LANDSCAPE_FEATURE, SubjectKind.PERSON, SubjectKind.BIRD
-                }) {
-              var r =
-                  engine.recommend(
-                      new RecommendationRequest(
-                          scene(SceneCategory.OTHER, subject).build(), gear, intent, null, meter));
-              if (meter == null) {
-                assertThat(r.setting(Setting.SHUTTER_SPEED).code()).isNull();
+    Catalogue real =
+        PhotographyFixtures.loader()
+            .catalogue(
+                com.scenesense.photography.engine.PhotographyDataLoader.CATALOGUE_INDEX_RESOURCE);
+    for (Catalogue cat : List.of(catalogue, real)) {
+      for (CameraEntry camera : cat.cameras(true)) {
+        for (LensEntry lens : cat.compatibleLenses(camera, true)) {
+          var gear = mapper.profile(cat.pairing(camera, lens, true).orElseThrow());
+          for (CreativeIntent intent : CreativeIntent.values()) {
+            for (MeterReading meter : meters) {
+              for (SubjectKind subject :
+                  new SubjectKind[] {
+                    SubjectKind.LANDSCAPE_FEATURE, SubjectKind.PERSON, SubjectKind.BIRD
+                  }) {
+                var r =
+                    engine.recommend(
+                        new RecommendationRequest(
+                            scene(SceneCategory.OTHER, subject).build(),
+                            gear,
+                            intent,
+                            null,
+                            meter));
+                if (meter == null) {
+                  assertThat(r.setting(Setting.SHUTTER_SPEED).code()).isNull();
+                }
+                String iso = r.setting(Setting.ISO).code();
+                if (iso != null && meter != null) {
+                  assertThat(Double.parseDouble(iso))
+                      .isBetween(
+                          gear.camera().isoMinimum() * 0.89, gear.camera().isoMaximum() * 1.12);
+                }
+                runs++;
               }
-              String iso = r.setting(Setting.ISO).code();
-              if (iso != null && meter != null) {
-                assertThat(Double.parseDouble(iso))
-                    .isBetween(
-                        gear.camera().isoMinimum() * 0.89, gear.camera().isoMaximum() * 1.12);
-              }
-              runs++;
             }
           }
         }

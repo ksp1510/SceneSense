@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "manufacturer": "NIKON",
+  "lenses": [
+    {
+      "id": "nikon-z-dx-16-50mm-f3-5-6-3-vr",
+      "manufacturer": "NIKON",
+      "model": "NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
+      "lensMount": "NIKON_Z",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 16,
+        "focalLengthMaximumMm": 50,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 6.3,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 40,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 4.5,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_dx_16-50mmf35-63_vr/",
+          "title": "NIKKOR Z DX 16-50mm f/3.5-6.3 VR (Nikon product page, specifications)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal length 16-50 mm', 'Maximum aperture f/3.5-6.3', 'Minimum aperture f/22-40' (each range read wide end first). (2) DX coverage from the name and 'Angle of view ... (DX image area)'. (3) VR 'equivalent to a shutter speed 4.5 stops faster*'; the footnote's measurement conditions are not recorded. (4) Nikon USA's store page lists the minimum aperture as f/16, which conflicts with this page."
+      }
+    },
+    {
+      "id": "nikon-z-24-70mm-f4-s",
+      "manufacturer": "NIKON",
+      "model": "NIKKOR Z 24-70mm f/4 S",
+      "lensMount": "NIKON_Z",
+      "coverage": "FULL_FRAME",
+      "optics": {
+        "focalLengthMinimumMm": 24,
+        "focalLengthMaximumMm": 70,
+        "maximumApertureWide": 4,
+        "maximumApertureTele": 4,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "sources": {
+        "spec": {
+          "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+          "title": "NIKKOR Z 24-70mm f/4 S (Nikon product page, specifications)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal length 24-70 mm', 'Maximum aperture f/4', 'Minimum aperture f/22' (taken as constant along the zoom). (2) FX coverage from 'Angle of view FX format: 84° - 34°20''. (3) The page does not list lens VR, so stabilisation is left empty; the Z6III has in-body VR."
+      }
+    },
+    {
+      "id": "nikon-af-s-dx-18-140mm-f3-5-5-6g-ed-vr",
+      "manufacturer": "NIKON",
+      "model": "AF-S DX NIKKOR 18-140mm f/3.5-5.6G ED VR",
+      "lensMount": "NIKON_F",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 18,
+        "focalLengthMaximumMm": 140,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 5.6,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 38,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 4.0,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://imaging.nikon.com/imaging/lineup/lens/f-mount/zoom/normalzoom/af-s_dx_18-140mmf_35-56g_ed_vr/",
+          "title": "AF-S DX NIKKOR 18-140mm f/3.5-5.6G ED VR (Nikon product page, specifications)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal length 18-140 mm', 'Maximum aperture f/3.5-5.6', 'Minimum aperture f/22-38' (each range read wide end first). (2) 'DX-format compatible'. (3) VR 'a shutter speed equivalent to 4.0 stops* faster'; the footnote's conditions are not recorded. (4) Nikon USA lists the minimum aperture as f/22 only."
+      }
+    }
+  ]
+}

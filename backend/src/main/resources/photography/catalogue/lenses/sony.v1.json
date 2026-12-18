@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "manufacturer": "SONY",
+  "lenses": [
+    {
+      "id": "sony-e-pz-16-50mm-f3-5-5-6-oss-ii",
+      "manufacturer": "SONY",
+      "model": "E PZ 16-50mm F3.5-5.6 OSS II (SELP16502)",
+      "lensMount": "SONY_E",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 16,
+        "focalLengthMaximumMm": 50,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 5.6,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 36,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp16502/specifications",
+          "title": "SELP16502 Specifications (Sony USA support)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal length (mm) 16-50', 'Format APS-C', 'Mount Sony E-mount'. (2) 'Maximum aperture (F) 3.5-5.6' and 'Minimum aperture (F) 22-36': each range is read as wide end first. (3) 'Optical SteadyShot with Active mode'; no rating is stated. (4) Sony lists this as the ZV-E10 II's kit lens (ZV-E10M2 spec page, power consumption row)."
+      }
+    },
+    {
+      "id": "sony-fe-28-70mm-f3-5-5-6-oss",
+      "manufacturer": "SONY",
+      "model": "FE 28-70mm F3.5-5.6 OSS (SEL2870)",
+      "lensMount": "SONY_E",
+      "coverage": "FULL_FRAME",
+      "optics": {
+        "focalLengthMinimumMm": 28,
+        "focalLengthMaximumMm": 70,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 5.6,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 36,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2870/specifications",
+          "title": "SEL2870 Specifications (Sony USA support)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal length (mm) 28-70mm', 'Format 35 mm full frame', 'Mount Sony E-mount'. (2) 'Maximum aperture (F) 3.5-5.6' and 'Minimum aperture (F) 22-36': each range is read as wide end first. (3) 'Optical SteadyShot'; no rating is stated. (4) This is the original SEL2870, not the later FE 28-70mm F3.5-5.6 OSS II (SEL28702)."
+      }
+    },
+    {
+      "id": "sony-rx10-iv-lens",
+      "manufacturer": "SONY",
+      "model": "RX10 IV built-in ZEISS Vario-Sonnar T* 8.8–220 mm F2.4–4",
+      "lensMount": "FIXED",
+      "coverage": "ONE_INCH",
+      "optics": {
+        "focalLengthMinimumMm": 8.8,
+        "focalLengthMaximumMm": 220,
+        "maximumApertureWide": 2.4,
+        "maximumApertureTele": 4.0,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 16,
+        "tele": 16,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx10m4/specifications",
+          "title": "DSC-RX10M4 Specifications (Sony USA support)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal length (f=) f = 8.8–220 mm' (24–600 mm in 35 mm terms). (2) 'F-number (maximum aperture) F2.4 (W)–4.0 (T)'. (3) Minimum aperture from the Aperture row: 'Manual (F2.4/F16)', 'Aperture Priority (F2.4/F16)'; no value per end is stated, so f/16 is recorded at both. (4) 'SteadyShot (still image) Optical'; no rating is stated."
+      }
+    }
+  ]
+}

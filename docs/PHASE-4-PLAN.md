@@ -38,7 +38,7 @@ Phase 5 recommends settings from a generic profile or gear the user types in. Ph
 | D5 | Provenance | Each entry lists its sources (URL, title, document version or firmware, date retrieved), and **each field group cites one source**: ISO, shutter, autofocus, metering, stabilisation, formats, lens optics. | Specifications often come from more than one page (spec page and manual). A reviewer can check each value against the exact page. |
 | D6 | Values the manufacturer doesn't state | Left `null`, never guessed. The engine fills them from the generic floor for that sensor format, gives those values `GENERIC_PROFILE` evidence, and adds a notice naming them. | §5. Needs a small engine change: a source per limit rather than one per camera (§4.3). |
 | D7 | Adapters | Out of scope: a lens is offered only for bodies whose mount accepts it natively. | Adapter behaviour (autofocus, stabilisation, aperture control) varies and is rarely in a single manufacturer document. |
-| D8 | Shutter limits | Record mechanical and electronic shutter ranges separately. The engine uses the **mechanical** range; when the electronic shutter goes faster and the plan needs it, a notice says so, with its trade-off (rolling-shutter distortion, banding under artificial light). | Mechanical is the safe default every photographer can use. |
+| D8 | Shutter limits | Record mechanical and electronic shutter ranges separately. The engine uses the **mechanical** range (on a body with no mechanical shutter, the electronic range); when the electronic shutter goes faster and the plan needs it, a notice says so, with its trade-off (rolling-shutter distortion, banding under artificial light). | Mechanical is the safe default every photographer can use. |
 | D9 | ISO | Native range only (as the engine assumes today). Extended ISO is recorded but never recommended. | Matches `CameraSpec`'s existing contract. |
 | D10 | Saved equipment limits | Up to 10 saved kits per user, each one body with up to 10 lenses; one is the default. | Bounds a document's size; well above normal use. |
 
@@ -68,7 +68,7 @@ backend/src/main/resources/photography/catalogue/
   "lensMount": "CANON_RF",
   "builtInLensId": null,
   "iso": { "nativeMinimum": 0, "nativeMaximum": 0, "extendedMaximum": null, "source": "spec" },
-  "shutter": { "mechanicalSlowestSeconds": 0, "mechanicalFastestSeconds": 0, "electronicFastestSeconds": null, "bulb": true, "source": "spec" },
+  "shutter": { "mechanicalSlowestSeconds": 0, "mechanicalFastestSeconds": 0, "electronicSlowestSeconds": null, "electronicFastestSeconds": null, "bulb": true, "source": "spec" },
   "exposureModes": { "values": ["…"], "source": "manual" },
   "autofocus": { "focusModes": ["…"], "focusAreas": ["…"], "subjectDetection": ["…"], "source": "spec" },
   "metering": { "values": ["…"], "source": "spec" },
@@ -90,7 +90,7 @@ backend/src/main/resources/photography/catalogue/
 
 ### 3.3 Lens entry
 
-`id`, `manufacturer`, `model`, `lensMount` (`FIXED` for a built-in lens), `coverage` (`FULL_FRAME`, `APS_C`, `FOUR_THIRDS`, …: the image circle), focal length range, maximum aperture at each end, minimum aperture, `stabilisation` (presence, rated stops), `sources`, `verification`, as for cameras.
+`id`, `manufacturer`, `model`, `lensMount` (`FIXED` for a built-in lens), `coverage` (`FULL_FRAME`, `APS_C`, `FOUR_THIRDS`, …: the image circle), `optics` (focal length range, maximum aperture at each end), `minimumAperture` (at each end, with its own source: on many zooms it changes with focal length, and sources often state it apart from the other optics; the engine uses the narrowest aperture available at every focal length), `stabilisation` (presence, rated stops), `sources`, `verification`, as for cameras.
 
 ### 3.4 Validation at startup
 
@@ -223,4 +223,38 @@ Step 1 delivered §3, §4 and the read API in §6.2, with an empty production ca
 | Recommendations by catalogue id | Still step 3, with saved equipment | As planned. Step 1 tests the mapping directly. |
 
 The frontend's response schemas accept the new evidence and source values. No screen uses the catalogue yet (step 3).
+
+## 13. Step 2 progress
+
+**Fetching manufacturer pages.** Canon's UK and Europe sites refuse both automated fetches and the browser extension (HTTP 403, "Access Denied"). Canon USA's pages load in the user's Chrome through the Claude extension, and its spec-sheet PDFs download directly. Pages are read in the browser; values are recorded with the manufacturer's public URL. Nothing is filled from memory: a value no source states stays null.
+
+**Pilot (2026-12-18), all `UNVERIFIED`:**
+
+| Entry | Sources | For the owner to check (in the entry's `verification.notes`) |
+|---|---|---|
+| Canon RF mount | EOS R50 spec sheet | Only RF-S (APS-C) coverage recorded so far; full-frame coverage is added with the first full-frame RF entry |
+| Canon EOS R50 | EOS R50 spec-sheet PDF, linked from Canon USA's R50 page | The sheet says "APS-C CMOS sensor" but its "Screen Size" row reads 36.0 × 24.0 mm; the electronic first-curtain range is recorded as the mechanical range; manual focus not stated |
+| Canon RF-S18-45mm F4.5-6.3 IS STM | Canon USA product page; Canon Camera Museum page | Maximum apertures come from the model name; minimum aperture f/18 at 18 mm (museum) against "f/32" (Canon USA) |
+
+**Canon, rest of §7 (2026-12-18), all `UNVERIFIED`:** EOS R6 Mark II and EOS 90D from Canon USA's spec-sheet PDFs (text extracted locally); RF24-105mm F4-7.1 IS STM and EF-S18-135mm f/3.5-5.6 IS USM from Canon USA's PDF and the Canon Camera Museum; the EF mount; the RF mount now also accepts full-frame lenses. Points to check include: the R6 Mark II sheet lists no AF operation modes (focus modes are filled from the generic profile) and no crop factor for RF-S lenses (so RF-S lenses don't pair with it yet); the EF-S18-135mm's focal lengths and maximum apertures come only from its name.
+
+**Sony (2026-12-18), all `UNVERIFIED`:** sony.com refuses automated fetches but its USA support spec pages and the helpguide.sony.net help guides read in the browser. Entries: the E mount; ZV-E10 II, α6700, α7 IV, RX10 IV (with its built-in lens); the E PZ 16-50mm F3.5-5.6 OSS II and FE 28-70mm F3.5-5.6 OSS. Points to check include: the ZV-E10 II has only an electronic shutter; the RX10 IV's mechanical fastest speed depends on aperture (1/1000 recorded, the speed available at every aperture); Sony's minimum-aperture ranges ("22-36") are read wide end first; and Sony's menu names are mapped to the engine's (each mapping is in the entry's notes).
+
+**Nikon (2026-12-18), all `UNVERIFIED`:** from Nikon's online manuals (onlinemanual.nikonimglib.com) and imaging.nikon.com lens pages. Entries: the Z and F mounts; Z50II, Z6III, D7500; NIKKOR Z DX 16-50mm f/3.5-6.3 VR, NIKKOR Z 24-70mm f/4 S, AF-S DX NIKKOR 18-140mm f/3.5-5.6G ED VR. Points to check include: Nikon's spec pages list no face, eye or subject detection in the AF-area row, so none is recorded; the Z50II and D7500 pages list no in-body VR, so their stabilisation is left empty rather than recorded as absent; Nikon USA's store lists a different minimum aperture for the Z DX 16-50mm.
+
+**Fujifilm (2026-12-18), all `UNVERIFIED`:** from fujifilm-x.com (global) spec and overview pages. Entries: the X mount; X-S20, X-T5, X100VI (with its built-in 23mm F2); XF18-55mmF2.8-4 R LM OIS. Points to check include: the P/A-mode shutter range (30 s) is recorded, though S/M modes reach 15 minutes; the XF18-55mm's 4-stop stabilisation comes from its overview page, not its spec table.
+
+**Panasonic (2026-12-18), all `UNVERIFIED`:** from Panasonic North America's spec sheets (help.na.panasonic.com) and, for the FZ1000 II's ISO, modes and focus (missing from the US sheet), Panasonic Japan's spec page. Entries: the Micro Four Thirds and L mounts; LUMIX G9II, S5II, FZ1000 II (with its built-in lens); LEICA DG 12-60mm F2.8-4.0 and LUMIX S 20-60mm F3.5-5.6. Points to check include: the S5II sheet mentions APS-C lenses but gives no crop factor, so no automatic crop is recorded; the S 20-60mm sheet doesn't state full-frame coverage.
+
+**OM System (2026-12-18), all `UNVERIFIED`:** the OM-1 Mark II from OM SYSTEM's spec-sheet PDF (text extracted locally) and its online manual, and the M.Zuiko Digital ED 12-40mm F2.8 PRO II from OM SYSTEM's US product page. **The OM-5 waits:** its product pages redirect to OM SYSTEM's US shop, which no longer lists it (the OM-5 Mark II has replaced it), its spec PDF is refused (HTTP 403) and its manual exceeds the fetch size limit. The owner may choose to replace it with the OM-5 Mark II in §7.
+
+**Ricoh (2026-12-18), all `UNVERIFIED`:** from Ricoh Imaging's global spec pages. Entries: the PENTAX K mount; GR III and GR IIIx (with their built-in lenses), PENTAX K-3 Mark III; HD PENTAX-DA★16-50mmF2.8ED PLM AW. Points to check include: the GR III's fastest shutter depends on aperture (1/2500 recorded); single-shot AF isn't named as a GR mode, so only continuous and manual are recorded; the K-3 Mark III states one ISO range (100 to 1,600,000) without a native/extended split, so its native maximum is left empty.
+
+**Model change:** extended ISO may go to 3,280,000 (the D7500 extends to ISO 1,640,000); the native range stays capped at 819,200.
+
+**Model change:** a body with no mechanical shutter leaves the mechanical fields null and records `electronicSlowestSeconds` and `electronicFastestSeconds`; the engine then plans with the electronic range and adds an `ELECTRONIC_SHUTTER_ONLY` note with its trade-offs (D8).
+
+**Model change:** the lens's minimum aperture is now its own group with a value for each end (§3.3), because the pilot lens's sources state it separately and it changes along the zoom.
+
+**How to verify an entry:** open each cited source, check every value in the groups that cite it, and resolve the points in `verification.notes`. Then set `status` to `VERIFIED` with `verifiedBy` and `verifiedOn`, and clear or update the notes. The tests check that only verified entries are offered in production, that no source is test data, and that every unverified entry says what to check.
 

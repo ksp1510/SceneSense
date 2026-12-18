@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "manufacturer": "NIKON",
+  "cameras": [
+    {
+      "id": "nikon-z50-ii",
+      "manufacturer": "NIKON",
+      "model": "Z50II",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "NIKON_Z",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 51200,
+        "extendedMinimum": null,
+        "extendedMaximum": 204800,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.00025,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": null,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://onlinemanual.nikonimglib.com/z50II/en/15-08.html",
+          "title": "Nikon Z50II Online Manual: Specifications",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18 from the Z50II online manual's Specifications page. Check: (1) Sensor '23.5 × 15.7 mm CMOS sensor (Nikon DX format)'; the crop factor is not stated on this page. (2) Shutter: mechanical, electronic front-curtain and electronic; 'Speed 1/4000 – 30 s (... extendable to 900 s in mode M), bulb, time'; 30 s is recorded as the slowest, and no separate electronic range is stated. (3) ISO 'ISO 100–51200 ... approx. ... 2 EV (ISO 204800 equivalent) above ISO 51200'. (4) Stabilisation: the page lists electronic vibration reduction for video only and no in-body VR for photos, so the group is left empty rather than recorded as absent. (5) Focus areas: pinpoint and single-point as single point, wide-area as zone, auto-area as wide, 3D-tracking as tracking; dynamic-area has no engine equivalent. Face, eye or subject detection is not listed on this spec page, so it is not recorded. Focus modes: AF-S single, AF-C continuous, M manual. Metering: matrix as evaluative, centre-weighted, spot, highlight-weighted. (6) Formats NEF (RAW), JPEG, HEIF; bracketing 'Exposure and/or flash, white balance, and ADL'."
+      }
+    },
+    {
+      "id": "nikon-z6-iii",
+      "manufacturer": "NIKON",
+      "model": "Z6III",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FULL_FRAME",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "NIKON_Z",
+        "builtInLensId": null,
+        "autoCrop": [
+          {
+            "coverage": "APS_C",
+            "cropFactor": 1.5
+          }
+        ],
+        "source": "area"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 64000,
+        "extendedMinimum": 50,
+        "extendedMaximum": 204800,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": 6.25e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_387.html",
+          "title": "Nikon Z6III Online Manual: Specifications",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "area": {
+          "url": "https://onlinemanual.nikonimglib.com/z6III/en/image_area_quality_and_size_36.html",
+          "title": "Nikon Z6III Online Manual: Image Recording Options (Image Area, Quality, and Size)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18 from the Z6III online manual. Check: (1) Sensor '35.9 × 23.9 mm CMOS sensor (full-frame/FX-format)'. (2) Crop: the Image Recording Options page says DX image area means 'multiply by 1.5' and 'Image-area selection is fixed at [DX (24×16)] when a DX lens is attached'. (3) Shutter: '1/8000 – 30 s (... extendable to 900 s in mode M), bulb, time' and 'When using an electronic shutter, the shutter speed can be set up to 1/16000 s'. (4) ISO 100–64000, extendable to ISO 50 and ISO 204800 equivalent. (5) Stabilisation 'Camera on-board VR: 5-axis image sensor shift'; no rating is stated on this page. (6) Focus areas: pinpoint and single-point as single point, wide-area as zone, auto-area as wide, 3D-tracking as tracking; dynamic-area has no engine equivalent. Face, eye or subject detection is not listed on this spec page, so it is not recorded. Focus modes: AF-S single, AF-C continuous, M manual. Metering: matrix as evaluative, centre-weighted, spot, highlight-weighted. (7) Formats NEF (RAW), JPEG, HEIF; bracketing 'Exposure and/or flash, white balance, and ADL'."
+      }
+    },
+    {
+      "id": "nikon-d7500",
+      "manufacturer": "NIKON",
+      "model": "D7500",
+      "type": "DSLR",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": 1.5,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "NIKON_F",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 51200,
+        "extendedMinimum": 50,
+        "extendedMaximum": 1640000,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": null,
+        "electronicFastestSeconds": null,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://onlinemanual.nikonimglib.com/d7500/en/25_technical_notes_09.html",
+          "title": "Nikon D7500 Online Manual: Specifications",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18 from the D7500 online manual's Specifications page. Check: (1) Sensor '23.5 × 15.7 mm CMOS sensor'; picture angle 'Nikon DX format; focal length ... equivalent to approx. 1.5× that of lenses with FX format angle of view'. (2) Shutter '1/8000–30 s in steps of 1/3 or 1/2 EV, bulb, time, X250'; the electronic front-curtain shutter is available only in mirror-up release mode. (3) ISO 100–51200, extendable to ISO 50 and ISO 1640000 equivalent. (4) No in-body stabilisation is listed, so the group is left empty. (5) Focus areas: 'Single-point AF; 9-, 21-, or 51-point dynamic-area AF, 3D-tracking, group-area AF, auto-area AF': single-point as single point, group-area as zone, auto-area as wide, 3D-tracking as tracking. Focus modes AF-S, AF-C, AF-A, M (AF-A not mapped). Metering matrix, centre-weighted, spot, highlight-weighted. (6) Formats NEF (RAW) and JPEG; bracketing 'Exposure, flash, white balance, and ADL'."
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "manufacturer": "FUJIFILM",
+  "lenses": [
+    {
+      "id": "fujifilm-xf18-55mm-f2-8-4-r-lm-ois",
+      "manufacturer": "FUJIFILM",
+      "model": "FUJINON XF18-55mmF2.8-4 R LM OIS",
+      "lensMount": "FUJIFILM_X",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 18,
+        "focalLengthMaximumMm": 55,
+        "maximumApertureWide": 2.8,
+        "maximumApertureTele": 4,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 22,
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 4.0,
+        "source": "overview"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.fujifilm-x.com/global/products/lenses/xf18-55mmf28-4-r-lm-ois/specifications/",
+          "title": "XF18-55mmF2.8-4 R LM OIS specifications (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "overview": {
+          "url": "https://www.fujifilm-x.com/global/products/lenses/xf18-55mmf28-4-r-lm-ois/",
+          "title": "XF18-55mmF2.8-4 R LM OIS overview (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Focal length f 18-55mm (27-84mm in 35mm format equivalent)', 'Max. aperture F2.8 – F4', 'Min. aperture F22' (taken as constant along the zoom). (2) Mount and coverage: an XF lens for the X mount, APS-C (all X-series bodies are APS-C); the spec page does not state the mount. (3) Stabilisation: the overview page says 'four stops of image stabilization'; the spec page lists none; the measurement conditions are not stated."
+      }
+    },
+    {
+      "id": "fujifilm-x100vi-lens",
+      "manufacturer": "FUJIFILM",
+      "model": "X100VI built-in FUJINON 23mm F2",
+      "lensMount": "FIXED",
+      "coverage": "APS_C",
+      "optics": {
+        "focalLengthMinimumMm": 23,
+        "focalLengthMaximumMm": 23,
+        "maximumApertureWide": 2.0,
+        "maximumApertureTele": 2.0,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 16,
+        "tele": 16,
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "sources": {
+        "spec": {
+          "url": "https://www.fujifilm-x.com/global/products/cameras/x100vi/specifications/",
+          "title": "X100VI specifications (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'FUJINON single focal length lens', 'f 23mm (35mm format equivalent : 35mm)', 'Max. Aperture F2.0', 'Aperture F2 – F16'. (2) Lens stabilisation is not stated (the body has sensor-shift stabilisation), so the lens group is left empty."
+      }
+    }
+  ]
+}

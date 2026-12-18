@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "manufacturer": "CANON",
+  "lenses": [
+    {
+      "id": "canon-rf-s-18-45mm-f4-5-6-3-is-stm",
+      "manufacturer": "CANON",
+      "model": "RF-S18-45mm F4.5-6.3 IS STM",
+      "lensMount": "CANON_RF",
+      "coverage": "APS_C_CANON",
+      "optics": {
+        "focalLengthMinimumMm": 18,
+        "focalLengthMaximumMm": 45,
+        "maximumApertureWide": 4.5,
+        "maximumApertureTele": 6.3,
+        "source": "page"
+      },
+      "minimumAperture": {
+        "wide": 18,
+        "tele": 32,
+        "source": "museum"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 4.0,
+        "source": "page"
+      },
+      "sources": {
+        "page": {
+          "url": "https://www.usa.canon.com/shop/p/rf-s18-45mm-f4-5-6-3-is-stm",
+          "title": "RF-S18-45mm F4.5-6.3 IS STM (Canon USA product page, Technical Specifications)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        },
+        "museum": {
+          "url": "https://global.canon/en/c-museum/product/rf514.html",
+          "title": "RF-S18-45mm F4.5-6.3 IS STM - Canon Camera Museum",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Focal length '18-45mm' and mount 'RF Mount' from the Canon USA page; coverage APS-C from its 'automatic APS-C sensor cropping if used on full-frame EOS R-series cameras' and the RF-S designation. (2) Maximum apertures f/4.5 (wide) and f/6.3 (tele) come from the model name 'F4.5-6.3'; the page's spec row says only 'f/4.5 - f/32'. (3) Minimum aperture: the Camera Museum page says '18 (at 18 mm), 32 (at 45 mm)'; the Canon USA page says 'f/32' without a focal length. The museum values are recorded; confirm f/18 at 18 mm. (4) Stabilisation: 'Image Stabilization at up to 4 Stops of Shake Correction' (Canon USA); the museum page says the 4.0-stop figure was measured with the EOS R10 at 45 mm (CIPA)."
+      }
+    },
+    {
+      "id": "canon-rf24-105mm-f4-7-1-is-stm",
+      "manufacturer": "CANON",
+      "model": "RF24-105mm F4-7.1 IS STM",
+      "lensMount": "CANON_RF",
+      "coverage": "FULL_FRAME",
+      "optics": {
+        "focalLengthMinimumMm": 24,
+        "focalLengthMaximumMm": 105,
+        "maximumApertureWide": 4,
+        "maximumApertureTele": 7.1,
+        "source": "spec"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 40,
+        "source": "museum"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 5.0,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://downloads.canon.com/nw/camera/products/lenses/rf-24-105mm-f4-7-1-is-stm/specs/rf24-105-is-stm-specifications.pdf",
+          "title": "RF24-105mm F4-7.1 IS STM specifications (Canon USA PDF)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        },
+        "museum": {
+          "url": "https://global.canon/en/c-museum/product/rf490.html",
+          "title": "RF24-105mm F4-7.1 IS STM - Canon Camera Museum",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18; PDF text extracted locally. Check: (1) 'Focal Length & Maximum Aperture 24-105mm, f/4-7.1' (Canon USA sheet). (2) Minimum aperture from the Camera Museum: '22 (at 24 mm), 40 (at 105 mm)'. (3) 'IS (CIPA Standard Correction Effect) 5 stops (When using the EOS R with a 105mm focal length.)'. (4) Full-frame coverage: neither page states it; it is inferred from the RF (not RF-S) designation and the CIPA test on the full-frame EOS R. Mount from the RF name."
+      }
+    },
+    {
+      "id": "canon-ef-s-18-135mm-f3-5-5-6-is-usm",
+      "manufacturer": "CANON",
+      "model": "EF-S18-135mm f/3.5-5.6 IS USM",
+      "lensMount": "CANON_EF",
+      "coverage": "APS_C_CANON",
+      "optics": {
+        "focalLengthMinimumMm": 18,
+        "focalLengthMaximumMm": 135,
+        "maximumApertureWide": 3.5,
+        "maximumApertureTele": 5.6,
+        "source": "museum"
+      },
+      "minimumAperture": {
+        "wide": 22,
+        "tele": 36,
+        "source": "museum"
+      },
+      "stabilisation": null,
+      "sources": {
+        "museum": {
+          "url": "https://global.canon/en/c-museum/product/ef454.html",
+          "title": "EF-S18-135mm f/3.5-5.6 IS USM - Canon Camera Museum",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Focal length 18–135 mm and maximum apertures f/3.5–5.6 come from the model name only; the museum table does not list them. (2) 'Minimum Aperture 22-36 (1/3-stop), 22-38 (1/2-stop)': the 1/3-stop values are recorded, read wide end first. (3) EF-S (APS-C) coverage from the name and the museum's 'EF-S Lens' heading; EF mount per the EOS 90D sheet ('Canon EF Lenses (including EF-S lenses)'). (4) Stabilisation is not described on the museum page beyond the 'IS' in the name, so the group is left empty."
+      }
+    }
+  ]
+}

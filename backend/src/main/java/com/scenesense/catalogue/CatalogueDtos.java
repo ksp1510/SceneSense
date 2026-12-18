@@ -179,6 +179,7 @@ final class CatalogueDtos {
       String lensMount,
       String coverage,
       LensEntry.Optics optics,
+      LensEntry.MinimumAperture minimumAperture,
       CameraEntry.StabilisationGroup stabilisation,
       List<SourceDto> sources,
       VerificationDto verification) {
@@ -191,6 +192,7 @@ final class CatalogueDtos {
           l.lensMount(),
           l.coverage().name(),
           l.optics(),
+          l.minimumAperture(),
           l.stabilisation(),
           SourceDto.from(l.sources()),
           VerificationDto.from(l.verification()));

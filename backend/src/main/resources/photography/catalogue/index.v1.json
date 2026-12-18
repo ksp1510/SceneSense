@@ -1,6 +1,22 @@
 {
   "version": 1,
   "mounts": "photography/catalogue/mounts.v1.json",
-  "cameras": [],
-  "lenses": []
+  "cameras": [
+    "photography/catalogue/cameras/canon.v1.json",
+    "photography/catalogue/cameras/sony.v1.json",
+    "photography/catalogue/cameras/nikon.v1.json",
+    "photography/catalogue/cameras/fujifilm.v1.json",
+    "photography/catalogue/cameras/panasonic.v1.json",
+    "photography/catalogue/cameras/om-system.v1.json",
+    "photography/catalogue/cameras/ricoh.v1.json"
+  ],
+  "lenses": [
+    "photography/catalogue/lenses/canon.v1.json",
+    "photography/catalogue/lenses/sony.v1.json",
+    "photography/catalogue/lenses/nikon.v1.json",
+    "photography/catalogue/lenses/fujifilm.v1.json",
+    "photography/catalogue/lenses/panasonic.v1.json",
+    "photography/catalogue/lenses/om-system.v1.json",
+    "photography/catalogue/lenses/ricoh.v1.json"
+  ]
 }

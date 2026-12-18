@@ -1,4 +1,235 @@
 {
   "version": 1,
-  "mounts": []
+  "mounts": [
+    {
+      "id": "CANON_RF",
+      "name": "Canon RF",
+      "manufacturer": "CANON",
+      "accepts": [
+        "APS_C_CANON",
+        "FULL_FRAME"
+      ],
+      "source": "r6-spec",
+      "sources": {
+        "r6-spec": {
+          "url": "https://downloads.canon.com/nw/camera/products/eos/r6-markii/R6-MarkII-SpecSheet.pdf",
+          "title": "EOS R6 Mark II specifications (Canon USA PDF)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The EOS R6 Mark II, a full-frame RF body, lists 'Canon RF lens group (including RF-S lenses)'; the EOS R50 sheet lists the same for an APS-C body. Full-frame coverage of RF lenses is given per lens (e.g. the RF24-105mm sheet's CIPA test on the EOS R)."
+      }
+    },
+    {
+      "id": "SONY_E",
+      "name": "Sony E",
+      "manufacturer": "SONY",
+      "accepts": [
+        "APS_C",
+        "FULL_FRAME"
+      ],
+      "source": "apsc",
+      "sources": {
+        "apsc": {
+          "url": "https://helpguide.sony.net/ilc/2110/v1/en/contents/TP1000616692.html",
+          "title": "ILCE-7M4 Help Guide: APS-C S35 (Super 35mm) Shooting",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Full-frame (FE) and APS-C lenses: the α7 IV, a full-frame E-mount body, can 'use an APS-C size dedicated lens' (help guide APS-C S35 page). Lens pages give the format per lens: SEL2870 '35 mm full frame', SELP16502 'APS-C'."
+      }
+    },
+    {
+      "id": "NIKON_Z",
+      "name": "Nikon Z",
+      "manufacturer": "NIKON",
+      "accepts": [
+        "APS_C",
+        "FULL_FRAME"
+      ],
+      "source": "area",
+      "sources": {
+        "area": {
+          "url": "https://onlinemanual.nikonimglib.com/z6III/en/image_area_quality_and_size_36.html",
+          "title": "Nikon Z6III Online Manual: Image Recording Options (Image Area, Quality, and Size)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The Z6III, a full-frame Z-mount body, takes DX lenses ('Image-area selection is fixed at [DX (24×16)] when a DX lens is attached'); the Z50II spec page lists 'Z mount NIKKOR lenses' for a DX body. F-mount lenses need the mount adapter and are not modelled."
+      }
+    },
+    {
+      "id": "NIKON_F",
+      "name": "Nikon F",
+      "manufacturer": "NIKON",
+      "accepts": [
+        "APS_C",
+        "FULL_FRAME"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://onlinemanual.nikonimglib.com/d7500/en/25_technical_notes_09.html",
+          "title": "Nikon D7500 Online Manual: Specifications",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The D7500 (DX, F mount) is 'Compatible with AF NIKKOR lenses, including type G, E, and D lenses' and its picture-angle row refers to 'lenses with FX format angle of view', so both DX and FX lenses are recorded; restrictions for PC, non-CPU and other lenses are not modelled."
+      }
+    },
+    {
+      "id": "FUJIFILM_X",
+      "name": "Fujifilm X",
+      "manufacturer": "FUJIFILM",
+      "accepts": [
+        "APS_C"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+          "title": "X-T5 specifications (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The X-T5 page gives 'Lens Mount FUJIFILM X mount' on an APS-C sensor; only APS-C coverage is recorded."
+      }
+    },
+    {
+      "id": "MICRO_FOUR_THIRDS",
+      "name": "Micro Four Thirds",
+      "manufacturer": "PANASONIC",
+      "accepts": [
+        "FOUR_THIRDS"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/specifications-sheet-for-lumix-g-series-dc-g9m2/",
+          "title": "Features and Specifications - LUMIX G-Series - DC-G9M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Recorded under Panasonic as the first source; the mount is shared with OM System. The G9II sheet gives 'Micro Four Thirds mount' with a 17.3 x 13.0 mm sensor."
+      }
+    },
+    {
+      "id": "L_MOUNT",
+      "name": "L-Mount",
+      "manufacturer": "PANASONIC",
+      "accepts": [
+        "FULL_FRAME"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/specifications-sheet-lumix-s-series-dc-s5m2/",
+          "title": "Features and Specifications - Lumix S Series - DC-S5M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The S5II sheet gives 'L-Mount' on a full-frame sensor; only full-frame coverage is recorded (the sheet mentions APS-C/Super 35mm lenses but no crop factor)."
+      }
+    },
+    {
+      "id": "PENTAX_K",
+      "name": "PENTAX K",
+      "manufacturer": "RICOH",
+      "accepts": [
+        "APS_C"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://www.ricoh-imaging.co.jp/english/products/k-3-3/spec/",
+          "title": "Specifications | PENTAX K-3 Mark III (Ricoh Imaging global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The K-3 Mark III (APS-C) takes 'KAF4, KAF3, KAF2 (power zoom compatible), KAF, KA mount lens'. Only APS-C coverage is recorded; full-frame K-mount lenses are added with a source."
+      }
+    },
+    {
+      "id": "CANON_EF",
+      "name": "Canon EF",
+      "manufacturer": "CANON",
+      "accepts": [
+        "APS_C_CANON",
+        "FULL_FRAME"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://downloads.canon.com/nw/camera/products/eos/90d/specs/eos-90d-specifications.pdf",
+          "title": "EOS 90D specifications (Canon USA PDF)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The EOS 90D sheet lists 'Canon EF Lenses (including EF-S lenses, excluding EF-M lenses)' for the 'Canon EF Mount': EF-S (APS-C) and EF lenses. EF on RF via the Mount Adapter EF-EOS R is not modelled."
+      }
+    }
+  ]
 }
