@@ -82,6 +82,30 @@ One document per successful analysis (Phase 3). **The image is never stored**: o
 
 Deletion controls and a retention policy arrive with history (Phase 7).
 
+## user_equipment
+
+The user's saved kits (Phase 4 step 3, [PHASE-4-PLAN §14](PHASE-4-PLAN.md#14-step-3-plan-saved-equipment-approved-2026-12-18)). Catalogue parts are stored by id, never as copied values, so corrections to the catalogue reach every kit.
+
+| Field | Type | Notes |
+|---|---|---|
+| `_id` | ObjectId | |
+| `userId` | string | Owner. Every read and write is filtered by it. |
+| `nickname` | string | Trimmed, ≤ 40 characters |
+| `nicknameKey` | string | `nickname` lower-cased, for uniqueness per user |
+| `camera.catalogueId` | string \| null | A catalogue body, or null when `userEntered` is set |
+| `camera.userEntered` | object \| null | The values a user enters for a camera (as in `POST /recommendations`) |
+| `lenses[]` | array | 1–10 items, each `{ catalogueId, userEntered }` like `camera` |
+| `defaultKit` | bool | At most one `true` per user |
+| `catalogueVersionAtSave` | int | The catalogue index version when last saved, for support |
+| `createdAt`, `updatedAt` | date | From the application clock |
+
+| Index | Keys | Options |
+|---|---|---|
+| `ux_user_equipment_user_nickname` | `{ userId: 1, nicknameKey: 1 }` | unique |
+| `ux_user_equipment_user_default` | `{ userId: 1 }` | unique, partial on `defaultKit: true` |
+
+Deleting a kit removes the document. A kit holds no images or personal data beyond the gear.
+
 ## ai_usage
 
 One document per AI request, successful or not, for usage and cost tracking. Written on a best-effort basis: a failure to write it is logged and does not fail the analysis.

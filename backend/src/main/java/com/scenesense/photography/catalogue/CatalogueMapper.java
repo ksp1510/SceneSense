@@ -11,6 +11,7 @@ import com.scenesense.photography.equipment.GenericEquipment;
 import com.scenesense.photography.equipment.GenericProfile;
 import com.scenesense.photography.equipment.LensSpec;
 import com.scenesense.photography.equipment.MeteringMode;
+import com.scenesense.photography.equipment.SensorFormat;
 import com.scenesense.photography.equipment.SpecSource;
 import com.scenesense.photography.equipment.Stabilisation;
 import java.util.EnumSet;
@@ -31,11 +32,64 @@ public final class CatalogueMapper {
   }
 
   public EquipmentProfile profile(Catalogue.Pairing pairing) {
-    CameraEntry c = pairing.camera();
     LensEntry l = pairing.lens();
     SpecSource source =
         pairing.verified() ? SpecSource.MANUFACTURER_VERIFIED : SpecSource.MANUFACTURER_UNVERIFIED;
-    CameraSpec floor = floorCamera(pairing);
+    String mountName = pairing.mount() == null ? LensEntry.FIXED_MOUNT : pairing.mount().id();
+    Body body = body(pairing.camera(), pairing.format(), pairing.cropFactor(), mountName, source);
+    var optics = l.optics();
+    LensSpec lens =
+        new LensSpec(
+            l.manufacturer().displayName() + " " + l.model(),
+            source,
+            mountName,
+            optics.focalLengthMinimumMm(),
+            optics.focalLengthMaximumMm(),
+            optics.maximumApertureWide(),
+            optics.maximumApertureTele(),
+            // On a zoom whose narrowest aperture changes with focal length, the one available at
+            // every focal length: the engine's lens has one minimum aperture.
+            l.minimumAperture().atEveryFocalLength(),
+            l.stabilisation() == null
+                ? Stabilisation.UNKNOWN
+                : l.stabilisation().toStabilisation());
+    return new EquipmentProfile(body.camera(), lens, body.details(pairing.cropMode()));
+  }
+
+  /**
+   * A catalogue body with a lens the user describes (PHASE-4-PLAN §14.5). The lens's coverage isn't
+   * known, so the body's own format is used, without crop mode. The body's values are verified only
+   * when the body and its mount are.
+   *
+   * @param userLens the user's lens, with the body's mount as its {@code lensMount}
+   */
+  public EquipmentProfile profile(CameraEntry camera, MountEntry mount, LensSpec userLens) {
+    Check.require(
+        !camera.mount().fixedLens() && mount.id().equals(camera.mount().lensMount()),
+        "the mount must be the body's own lens mount");
+    Check.require(
+        mount.id().equals(userLens.lensMount()), "the user's lens must carry the body's mount");
+    SpecSource source =
+        camera.verification().verified() && mount.verification().verified()
+            ? SpecSource.MANUFACTURER_VERIFIED
+            : SpecSource.MANUFACTURER_UNVERIFIED;
+    Body body =
+        body(camera, camera.sensor().format(), camera.sensor().cropFactor(), mount.id(), source);
+    return new EquipmentProfile(body.camera(), userLens, body.details(false));
+  }
+
+  /** The engine's camera for a catalogue body, with what was filled and its shutter details. */
+  private record Body(
+      CameraSpec camera, Set<CameraField> filled, Double electronic, boolean electronicOnly) {
+
+    EquipmentDetails details(boolean cropMode) {
+      return new EquipmentDetails(filled, cropMode, electronic, electronicOnly);
+    }
+  }
+
+  private Body body(
+      CameraEntry c, SensorFormat format, Double cropFactor, String mountName, SpecSource source) {
+    CameraSpec floor = floorCamera(format);
     GenericEquipment.Capabilities base = generic.baseCapabilities();
     Set<CameraField> filled = EnumSet.noneOf(CameraField.class);
 
@@ -119,13 +173,12 @@ public final class CatalogueMapper {
             CameraField.BRACKETING,
             filled);
 
-    String mountName = pairing.mount() == null ? LensEntry.FIXED_MOUNT : pairing.mount().id();
     CameraSpec camera =
         new CameraSpec(
             c.manufacturer().displayName() + " " + c.model(),
             source,
-            pairing.format(),
-            pairing.cropFactor(),
+            format,
+            cropFactor,
             mountName,
             isoMin,
             isoMax,
@@ -138,32 +191,12 @@ public final class CatalogueMapper {
             c.stabilisation() == null ? Stabilisation.UNKNOWN : c.stabilisation().toStabilisation(),
             raw,
             bracketing);
-    var optics = l.optics();
-    LensSpec lens =
-        new LensSpec(
-            l.manufacturer().displayName() + " " + l.model(),
-            source,
-            mountName,
-            optics.focalLengthMinimumMm(),
-            optics.focalLengthMaximumMm(),
-            optics.maximumApertureWide(),
-            optics.maximumApertureTele(),
-            // On a zoom whose narrowest aperture changes with focal length, the one available at
-            // every focal length: the engine's lens has one minimum aperture.
-            l.minimumAperture().atEveryFocalLength(),
-            l.stabilisation() == null
-                ? Stabilisation.UNKNOWN
-                : l.stabilisation().toStabilisation());
-
     Double electronic = shutter == null ? null : shutter.electronicFastestSeconds();
-    return new EquipmentProfile(
+    return new Body(
         camera,
-        lens,
-        new EquipmentDetails(
-            filled,
-            pairing.cropMode(),
-            electronic != null && electronic < fastest ? electronic : null,
-            shutter != null && electronicOnly(shutter)));
+        filled,
+        electronic != null && electronic < fastest ? electronic : null,
+        shutter != null && electronicOnly(shutter));
   }
 
   /** The mechanical range (D8), or the electronic one on a body with no mechanical shutter. */
@@ -182,10 +215,10 @@ public final class CatalogueMapper {
   }
 
   /** The generic camera for this format (its values are the conservative floor), or any if none. */
-  private CameraSpec floorCamera(Catalogue.Pairing pairing) {
+  private CameraSpec floorCamera(SensorFormat format) {
     return generic.profiles().stream()
         .map(GenericProfile::camera)
-        .filter(cam -> cam.sensorFormat() == pairing.format())
+        .filter(cam -> cam.sensorFormat() == format)
         .findFirst()
         .orElse(generic.profiles().getFirst().camera());
   }

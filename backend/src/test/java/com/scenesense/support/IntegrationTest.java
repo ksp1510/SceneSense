@@ -55,5 +55,8 @@ public abstract class IntegrationTest {
     mongo.remove(new org.springframework.data.mongodb.core.query.Query(), RefreshToken.class);
     mongo.remove(new org.springframework.data.mongodb.core.query.Query(), SceneAnalysis.class);
     mongo.remove(new org.springframework.data.mongodb.core.query.Query(), AiUsageRecord.class);
+    mongo.remove(
+        new org.springframework.data.mongodb.core.query.Query(),
+        com.scenesense.equipment.UserEquipment.class);
   }
 }

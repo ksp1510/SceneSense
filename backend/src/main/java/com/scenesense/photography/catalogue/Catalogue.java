@@ -16,11 +16,21 @@ import java.util.function.Function;
  */
 public final class Catalogue {
 
+  private final int version;
   private final Map<String, MountEntry> mounts;
   private final Map<String, CameraEntry> cameras;
   private final Map<String, LensEntry> lenses;
 
   public Catalogue(List<MountEntry> mounts, List<CameraEntry> cameras, List<LensEntry> lenses) {
+    this(1, mounts, cameras, lenses);
+  }
+
+  /**
+   * @param version the index file's version, recorded with saved equipment (PHASE-4-PLAN §6.1)
+   */
+  public Catalogue(
+      int version, List<MountEntry> mounts, List<CameraEntry> cameras, List<LensEntry> lenses) {
+    this.version = version;
     this.mounts = index(mounts, MountEntry::id, "mount");
     this.cameras = index(cameras, CameraEntry::id, "camera");
     this.lenses = index(lenses, LensEntry::id, "lens");
@@ -85,6 +95,10 @@ public final class Catalogue {
   // --- Lookups -----------------------------------------------------------------------------
 
   /** Bodies offered to users, by manufacturer then model. */
+  public int version() {
+    return version;
+  }
+
   public List<CameraEntry> cameras(boolean showUnverified) {
     return cameras.values().stream()
         .filter(c -> offered(c, showUnverified))

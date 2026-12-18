@@ -167,7 +167,7 @@ Camera settings from the photography engine ([PHASE-5-PLAN §6](PHASE-5-PLAN.md#
 | `intent` | Optional; default `BALANCED`. Only configured intents (see `GET /intents`); others get 400 on `intent`. |
 | `focalLengthMm` | Optional, 1–2000, within the lens's range. Missing: the lens's long end is assumed (recorded in `assumptions`). |
 | `meterReading` | Optional. What the user's camera meters at 0 compensation: `aperture` (f/0.8–45), `shutterSeconds` (1/16000–30), `iso` (25–409600): the engine's scales, so nothing is clipped. Each is rounded to the nearest third stop. With it, shutter speed becomes an exact value. |
-| `equipment` | Required: either `genericProfileId`, or both `camera` and `lens` (below). |
+| `equipment` | Required, exactly one of: `genericProfileId`; both `camera` and `lens` (below); `savedEquipmentId`, one of the caller's kits, with optional `lensIndex` (0–49, the kit lens's position; default 0); or `cameraId` and `lensId`, a catalogue body and a lens that fits it. Catalogue entries count only where the server offers them ([saved equipment](#saved-equipment)). |
 
 User-entered `camera`: `sensorFormat` (`MEDIUM_FORMAT`, `FULL_FRAME`, `APS_H`, `APS_C`, `APS_C_CANON`, `FOUR_THIRDS`, `ONE_INCH`), optional `cropFactor` (0.6–6), `isoMinimum` (25–3200), `isoMaximum` (100–819200, at least the minimum), `slowestShutterSeconds` (1–3600), `fastestShutterSeconds` (1/64000–1/30), optional `stabilisation` (`presence`: `YES`, `NO` or `UNKNOWN`; `ratedStops` 0.5–10, only with `YES`), optional `name` (≤ 80), and optional flags `faceEyeDetection`, `animalDetection`, `tracking`, `spotMetering`, `bracketing`. Other capabilities come from the generic base.
 
@@ -182,7 +182,7 @@ Response `200 OK`:
   "intent": "BALANCED",
   "intentVersion": 1,
   "heuristicsVersion": 1,
-  "equipment": { "genericProfileId": "aps-c-kit-zoom", "cameraName": "Generic APS-C body", "cameraSource": "GENERIC", "lensName": "Generic 18–55 mm f/3.5–5.6 kit zoom", "lensSource": "GENERIC", "focalLengthMm": null },
+  "equipment": { "genericProfileId": "aps-c-kit-zoom", "savedEquipmentId": null, "lensIndex": null, "cameraId": null, "lensId": null, "cameraName": "Generic APS-C body", "cameraSource": "GENERIC", "lensName": "Generic 18–55 mm f/3.5–5.6 kit zoom", "lensSource": "GENERIC", "focalLengthMm": null },
   "settings": [
     { "setting": "APERTURE", "status": "FIXED", "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"], "value": "…", "display": "f/8", "minimum": null, "maximum": null,
       "explanation": { "reason": "…", "expectedResult": "…", "tradeOffs": "…", "adjustment": "…" } },
@@ -200,15 +200,16 @@ Response `200 OK`:
 
 - `settings`: one entry each for `SHOOTING_MODE`, `APERTURE`, `SHUTTER_SPEED`, `ISO`, `FOCUS_MODE`, `FOCUS_AREA`, `METERING`, `WHITE_BALANCE`, `EXPOSURE_COMPENSATION`. `status`: `FIXED`, `RANGE` (`minimum` and `maximum` set), `REQUIRES_METERING` (`value` null and no number in `display`), `UNSUPPORTED_BY_EQUIPMENT`.
 - `evidence`: `SCENE_INFERENCE`, `EQUIPMENT_SPEC` (verified manufacturer data only), `USER_METER_READING`, `USER_INPUT`, `GENERIC_PROFILE`, `UNVERIFIED_EQUIPMENT_SPEC` (a catalogue entry nobody has checked yet; only where unverified entries are switched on).
-- `cameraSource`, `lensSource`: `MANUFACTURER_VERIFIED`, `MANUFACTURER_UNVERIFIED`, `USER_INPUT`, `GENERIC`.
+- `equipment`: how the request named the equipment (`genericProfileId`, `savedEquipmentId` with `lensIndex`, or `cameraId` with `lensId`; the others null) and the names and sources used.
+- `cameraSource`, `lensSource`: `MANUFACTURER_VERIFIED`, `MANUFACTURER_UNVERIFIED`, `USER_INPUT`, `GENERIC`. A saved kit can mix a catalogue body with a lens the user described.
 - `shutterTarget`: only for a blur intent (`MOTION_BLUR`), otherwise null. `{ "value": "…", "display": "1/2 s", "kind": "FLOWING", "explanation": "…" }`, with `kind` one of `PANNING`, `FLOWING`, `NIGHT_LIGHTS`. A guideline for how slow to go for the effect, never the shutter speed itself: without a meter reading `SHUTTER_SPEED` is still `REQUIRES_METERING`.
 - `meteredExposure`: the reading as rounded, with its EV₁₀₀; null without a reading.
 
 | Status | Code | When |
 |---|---|---|
-| 400 | `VALIDATION_FAILED` | A field above is missing or out of range, the equipment is neither or both kinds, the generic profile is unknown, the focal length is outside the lens, or the intent isn't configured |
+| 400 | `VALIDATION_FAILED` | A field above is missing or out of range, the equipment names no source or more than one, the generic profile is unknown, a catalogue entry isn't offered or the lens doesn't fit the body (on `equipment.cameraId`, `equipment.lensId` or `equipment.lensIndex`), the kit has no lens at `lensIndex`, the focal length is outside the lens, or the intent isn't configured |
 | 400 | `MALFORMED_REQUEST` | Not valid JSON, or an unknown enum value |
-| 404 | `RESOURCE_NOT_FOUND` | No such analysis for this user |
+| 404 | `RESOURCE_NOT_FOUND` | No such analysis, or no such saved kit, for this user |
 
 ### GET /intents
 
@@ -217,6 +218,72 @@ The configured creative intents, default first: `[{ "id": "BALANCED", "name": "B
 ### GET /equipment/generic-profiles
 
 The generic profiles (PHASE-5-PLAN S1): `id`, `name`, `description`, and the `camera` and `lens` values (conservative floors for the class, not any product's specification), so the web app can show them and pre-fill a user's own gear.
+
+## Saved equipment
+
+The caller's kits ([PHASE-4-PLAN §14](PHASE-4-PLAN.md#14-step-3-plan-saved-equipment-approved-2026-12-18)). Sign-in required. Another user's kit is 404 for every method. Saving, changing and deleting share a per-user allowance (`EQUIPMENT_RATE_LIMIT_WRITES_PER_USER_PER_HOUR`, default 60); over it: 429 `RATE_LIMITED` with `Retry-After`.
+
+### GET /equipment
+
+The caller's kits, oldest first.
+
+### POST /equipment
+
+```json
+{
+  "nickname": "Travel kit",
+  "camera": { "catalogueId": "canon-eos-r6-mark-ii" },
+  "lenses": [
+    { "catalogueId": "canon-rf24-105mm-f4-7-1-is-stm" },
+    { "userEntered": { "name": "Old 50", "focalLengthMinimumMm": 50, "focalLengthMaximumMm": 50,
+                       "maximumApertureWide": 1.8, "maximumApertureTele": 1.8, "minimumAperture": 22 } }
+  ],
+  "isDefault": true
+}
+```
+
+| Field | Rules |
+|---|---|
+| `nickname` | Required, ≤ 40 characters, unique per user ignoring case (409 `CONFLICT` otherwise) |
+| `camera` | Required: `catalogueId` (a body the server offers) or `userEntered` (as `camera` in `POST /recommendations`), not both |
+| `lenses` | 1–10 (`scenesense.equipment.max-lenses-per-kit`). Each `catalogueId` or `userEntered` (as `lens` in `POST /recommendations`). A catalogue lens must fit a catalogue body (mount, and a coverage the body takes or crops for); a camera the user describes takes only described lenses; a camera with a built-in lens takes only that lens; a catalogue lens appears once. Errors name the part: `camera`, `lenses[i]`. |
+| `isDefault` | Optional. The first kit is always the default; `true` moves the default to this kit. |
+
+At most 10 kits per user (`scenesense.equipment.max-kits-per-user`); the 11th gets 409 `CONFLICT`.
+
+Response `201 Created`, with `Location: /api/v1/equipment/{id}`:
+
+```json
+{
+  "id": "…", "nickname": "Travel kit", "isDefault": true,
+  "camera": { "catalogueId": "canon-eos-r6-mark-ii", "userEntered": null, "name": "Canon EOS R6 Mark II", "source": "MANUFACTURER_VERIFIED", "available": true },
+  "lenses": [
+    { "index": 0, "catalogueId": "canon-rf24-105mm-f4-7-1-is-stm", "userEntered": null, "name": "Canon RF24-105mm F4-7.1 IS STM", "source": "MANUFACTURER_VERIFIED", "available": true, "cropMode": false },
+    { "index": 1, "catalogueId": null, "userEntered": { "…": "…" }, "name": "Old 50", "source": "USER_INPUT", "available": true, "cropMode": false }
+  ],
+  "catalogueVersionAtSave": 1, "createdAt": "…", "updatedAt": "…"
+}
+```
+
+- `source`: `MANUFACTURER_VERIFIED`, `MANUFACTURER_UNVERIFIED` or `USER_INPUT`; null, with `name` null and `available` false, when the catalogue entry isn't offered here (an unverified entry saved where those were shown).
+- `available`: the part can be used for recommendations. A lens is available only when its camera is too.
+- `index`: what `POST /recommendations` takes as `lensIndex`. It follows the order of `lenses` and changes when the kit is replaced.
+
+### GET /equipment/{id}
+
+One kit, as above.
+
+### PUT /equipment/{id}
+
+Replaces the kit; the body as for `POST`. `isDefault` null keeps the kit's current state. `createdAt` is kept.
+
+### DELETE /equipment/{id}
+
+`204 No Content`. Permanent. Deleting the default leaves no default.
+
+### PUT /equipment/{id}/default
+
+Makes the kit the default (no body); any other default is cleared. Returns the kit.
 
 ## Camera and lens catalogue
 

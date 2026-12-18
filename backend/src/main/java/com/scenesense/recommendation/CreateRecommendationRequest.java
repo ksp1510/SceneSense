@@ -1,5 +1,6 @@
 package com.scenesense.recommendation;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.scenesense.photography.equipment.SensorFormat;
 import com.scenesense.photography.equipment.Stabilisation;
 import com.scenesense.photography.intent.CreativeIntent;
@@ -7,6 +8,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -48,16 +51,45 @@ public record CreateRecommendationRequest(
           @DecimalMax(value = "409600", message = "ISO must be 25 to 409600.")
           Double iso) {}
 
-  /** Either a generic profile, or the user's own camera and lens. */
+  /**
+   * Exactly one of: a generic profile; the user's own camera and lens; one of the user's saved kits
+   * with one of its lenses; or a catalogue camera and lens (PHASE-4-PLAN §14.1 S7).
+   *
+   * @param lensIndex the kit lens's position; null for its first lens
+   */
   public record EquipmentInput(
-      @Size(max = 60) String genericProfileId, @Valid CameraInput camera, @Valid LensInput lens) {
+      @Size(max = 60) String genericProfileId,
+      @Valid CameraInput camera,
+      @Valid LensInput lens,
+      @Size(max = 64) String savedEquipmentId,
+      @Min(value = 0, message = "Lens position must be at least 0.")
+          @Max(value = 49, message = "Lens position must be at most 49.")
+          Integer lensIndex,
+      @Size(max = 64) String cameraId,
+      @Size(max = 64) String lensId) {
 
-    @AssertTrue(message = "Choose a generic profile, or enter both a camera and a lens.")
+    @JsonIgnore
+    @AssertTrue(
+        message =
+            "Choose one: a generic profile, your own camera and lens, a saved kit, or a catalogue"
+                + " camera and lens.")
     public boolean isOneSource() {
-      boolean generic = genericProfileId != null && !genericProfileId.isBlank();
       boolean custom = camera != null && lens != null;
-      boolean partial = (camera == null) != (lens == null);
-      return generic != custom && !partial;
+      boolean catalogue = present(cameraId) && present(lensId);
+      boolean partial =
+          (camera == null) != (lens == null)
+              || present(cameraId) != present(lensId)
+              || (lensIndex != null && !present(savedEquipmentId));
+      int sources =
+          (present(genericProfileId) ? 1 : 0)
+              + (custom ? 1 : 0)
+              + (present(savedEquipmentId) ? 1 : 0)
+              + (catalogue ? 1 : 0);
+      return sources == 1 && !partial;
+    }
+
+    private static boolean present(String value) {
+      return value != null && !value.isBlank();
     }
   }
 
@@ -97,10 +129,11 @@ public record CreateRecommendationRequest(
       Boolean bracketing) {
 
     /** Capability flags are optional; a missing flag means the camera doesn't have it. */
-    static boolean has(Boolean flag) {
+    public static boolean has(Boolean flag) {
       return Boolean.TRUE.equals(flag);
     }
 
+    @JsonIgnore
     @AssertTrue(message = "Highest ISO must be at least the lowest ISO.")
     public boolean isIsoRangeValid() {
       return isoMinimum == null || isoMaximum == null || isoMaximum >= isoMinimum;
@@ -132,6 +165,7 @@ public record CreateRecommendationRequest(
           Double minimumAperture,
       @Valid StabilisationInput stabilisation) {
 
+    @JsonIgnore
     @AssertTrue(message = "The longest focal length must be at least the shortest.")
     public boolean isFocalRangeValid() {
       return focalLengthMinimumMm == null
@@ -139,6 +173,7 @@ public record CreateRecommendationRequest(
           || focalLengthMaximumMm >= focalLengthMinimumMm;
     }
 
+    @JsonIgnore
     @AssertTrue(
         message = "The widest aperture at the long end can't be wider than at the short end.")
     public boolean isMaximumAperturesValid() {
@@ -147,6 +182,7 @@ public record CreateRecommendationRequest(
           || maximumApertureTele >= maximumApertureWide;
     }
 
+    @JsonIgnore
     @AssertTrue(message = "The narrowest aperture must be narrower than the widest.")
     public boolean isMinimumApertureValid() {
       return minimumAperture == null
@@ -162,12 +198,13 @@ public record CreateRecommendationRequest(
           @DecimalMax(value = "10", message = "Rated stops must be at most 10.")
           Double ratedStops) {
 
+    @JsonIgnore
     @AssertTrue(message = "Rated stops apply only to stabilised equipment.")
     public boolean isRatedStopsValid() {
       return ratedStops == null || presence == Stabilisation.Presence.YES;
     }
 
-    Stabilisation toStabilisation() {
+    public Stabilisation toStabilisation() {
       return new Stabilisation(presence, ratedStops);
     }
   }

@@ -47,12 +47,13 @@ Package by feature under `com.scenesense`:
 | `ai` | OpenAI implementation of `SceneAnalysisProvider`: Responses API client with retries ([ADR-0007](adr/0007-openai-http-client.md)), Structured Outputs request, output validation |
 
 | `photography` | The settings engine (Phase 5, [PHASE-5-PLAN](PHASE-5-PLAN.md)). Pure domain code with no Spring in its core: `exposure` (EV₁₀₀ and the third-stop scales), `equipment` (camera and lens specifications the engine needs), `intent` (versioned intent profiles), `engine` (scene adapter, planner, meter-loop solver, ranking, explanations), `model` (the recommendation, each value with status and evidence per ADR-0005). `PhotographyConfig` loads and validates `resources/photography/` at startup, including the generic equipment profiles (`equipment/generic.v1.json`). |
-| `recommendation` | The engine's API (Phase 5 step 2): `POST /recommendations` loads the caller's scene analysis (owner check), builds the equipment from a generic profile or the user's values, runs the engine and maps the result to DTOs. Nothing stored. Also `GET /intents` and `GET /equipment/generic-profiles`. |
+| `recommendation` | The engine's API (Phase 5 step 2): `POST /recommendations` loads the caller's scene analysis (owner check), builds the equipment (through `equipment.EquipmentResolver`) from a generic profile, the user's values, a saved kit or a catalogue pair, runs the engine and maps the result to DTOs. Nothing stored. Also `GET /intents` and `GET /equipment/generic-profiles`. |
 
 | `photography.catalogue` | The camera and lens catalogue (Phase 4, [PHASE-4-PLAN](PHASE-4-PLAN.md), [ADR-0009](adr/0009-catalogue-in-repo-files.md)). Pure domain code: bodies, lenses and mounts, each value group citing its manufacturer source, with verification status; whole-catalogue validation; mount and coverage compatibility, crop mode and built-in lenses (`Catalogue.pairing`); `CatalogueMapper` turns a pairing into the engine's camera and lens, filling unstated values from the generic floor and recording them (`EquipmentDetails`). Data: `resources/photography/catalogue/`. |
 | `catalogue` | The catalogue's read-only API: `/manufacturers`, `/cameras`, `/lenses`. `CatalogueProperties`: the index to load and whether unverified entries are offered (refused in `prod`). |
+| `equipment` | Saved kits (Phase 4 step 3): the `user_equipment` document, `/equipment` with owner-only lookups, limits and a per-user write allowance. `EquipmentResolver` turns every way of naming equipment (generic profile, values the user enters, a catalogue pair, a saved kit's parts) into the engine's camera and lens, and checks catalogue parts against what the server offers. `recommendation` uses it. |
 
-Later phases add saved equipment (Phase 4 step 3), `knowledge`, `history` and `feedback`, as in TDD §13.
+Later phases add `knowledge`, `history` and `feedback`, as in TDD §13.
 
 ### Request pipeline
 
@@ -79,6 +80,8 @@ Typed, validated `@ConfigurationProperties` per concern. An invalid value stops 
 | `scenesense.rate-limit` | `RateLimitProperties` |
 | `scenesense.mongodb` | `MongoProperties` |
 | `scenesense.analysis` | `SceneAnalysisProperties` |
+| `scenesense.equipment` | `EquipmentProperties` |
+| `scenesense.catalogue` | `CatalogueProperties` |
 | `scenesense.ai.openai` | `OpenAiProperties` |
 
 | Profile | Purpose |

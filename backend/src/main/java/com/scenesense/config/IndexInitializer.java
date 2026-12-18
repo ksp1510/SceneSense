@@ -3,6 +3,7 @@ package com.scenesense.config;
 import com.scenesense.analysis.AiUsageRecord;
 import com.scenesense.analysis.SceneAnalysis;
 import com.scenesense.auth.RefreshToken;
+import com.scenesense.equipment.UserEquipment;
 import com.scenesense.users.User;
 import java.time.Duration;
 import org.slf4j.Logger;
@@ -12,6 +13,8 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.index.Index;
+import org.springframework.data.mongodb.core.index.PartialIndexFilter;
+import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.stereotype.Component;
 
 /**
@@ -74,6 +77,19 @@ public class IndexInitializer implements ApplicationRunner {
             .named("ix_ai_usage_user_created"));
     aiUsage.createIndex(
         new Index().on("createdAt", Sort.Direction.DESC).named("ix_ai_usage_created"));
+    var equipment = mongoTemplate.indexOps(UserEquipment.class);
+    equipment.createIndex(
+        new Index()
+            .on("userId", Sort.Direction.ASC)
+            .on("nicknameKey", Sort.Direction.ASC)
+            .unique()
+            .named("ux_user_equipment_user_nickname"));
+    equipment.createIndex(
+        new Index()
+            .on("userId", Sort.Direction.ASC)
+            .unique()
+            .partial(PartialIndexFilter.of(Criteria.where("defaultKit").is(true)))
+            .named("ux_user_equipment_user_default"));
     log.info("MongoDB indexes verified");
   }
 }

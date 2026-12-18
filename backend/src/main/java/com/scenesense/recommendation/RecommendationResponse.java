@@ -36,6 +36,10 @@ public record RecommendationResponse(
   /** The equipment the recommendation was calculated for, and where its values came from. */
   public record EquipmentUsed(
       String genericProfileId,
+      String savedEquipmentId,
+      Integer lensIndex,
+      String cameraId,
+      String lensId,
       String cameraName,
       String cameraSource,
       String lensName,
@@ -79,10 +83,10 @@ public record RecommendationResponse(
 
   static RecommendationResponse from(
       String sceneAnalysisId,
-      String genericProfileId,
-      EquipmentProfile equipment,
+      RecommendationService.Equipment used,
       Double focalLengthMm,
       Recommendation r) {
+    EquipmentProfile equipment = used.profile();
     CameraSpec camera = equipment.camera();
     LensSpec lens = equipment.lens();
     return new RecommendationResponse(
@@ -92,7 +96,11 @@ public record RecommendationResponse(
         r.intentVersion(),
         r.heuristicsVersion(),
         new EquipmentUsed(
-            genericProfileId,
+            used.genericProfileId(),
+            used.savedEquipmentId(),
+            used.lensIndex(),
+            used.cameraId(),
+            used.lensId(),
             camera.name(),
             camera.source().name(),
             lens.name(),

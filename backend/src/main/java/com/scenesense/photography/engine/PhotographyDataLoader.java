@@ -85,7 +85,7 @@ public final class PhotographyDataLoader {
       lenses.addAll(read(resource, CatalogueFiles.LensFile.class).lenses());
     }
     try {
-      return new Catalogue(mounts, cameras, lenses);
+      return new Catalogue(index.version(), mounts, cameras, lenses);
     } catch (IllegalArgumentException e) {
       throw new IllegalStateException(
           "Invalid catalogue " + indexResource + ": " + e.getMessage(), e);
