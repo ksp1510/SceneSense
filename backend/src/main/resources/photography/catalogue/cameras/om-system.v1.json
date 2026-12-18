@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "manufacturer": "OM_SYSTEM",
+  "cameras": [
+    {
+      "id": "om-system-om-1-mark-ii",
+      "manufacturer": "OM_SYSTEM",
+      "model": "OM-1 Mark II",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FOUR_THIRDS",
+        "cropFactor": null,
+        "source": "sheet"
+      },
+      "mount": {
+        "lensMount": "MICRO_FOUR_THIRDS",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "sheet"
+      },
+      "iso": {
+        "nativeMinimum": 200,
+        "nativeMaximum": 102400,
+        "extendedMinimum": 80,
+        "extendedMaximum": null,
+        "source": "manual"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 60,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": 60,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "sheet"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "sheet"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "sheet"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "sheet"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 8.5,
+        "source": "sheet"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "sheet"
+      },
+      "sources": {
+        "sheet": {
+          "url": "https://my.omsystem.com/consumer/product_specs/SPECIFICATIONS_om-1-mark-ii_EN.pdf",
+          "title": "OM-1 Mark II Specifications (OM SYSTEM spec sheet PDF, 22.01.2024)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "manual": {
+          "url": "https://learning.omsystem.com/OM-1MarkII/zz_html_manual/en/specifications_319.html",
+          "title": "OM-1 Mark II Instruction Manual: Specifications",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18; the spec sheet PDF's text was extracted locally (pdftotext). Check: (1) '4/3'' Stacked BSI Live MOS sensor', '17.3 x 13.0 mm'; 'Lens mount Micro Four Thirds'. (2) ISO (manual) 'L80; L100; 200 – 102400 in steps of 1/3 or 1 EV': native 200–102400, LOW values as extended; the sheet says 'ISO LOW* - 102400' with '*approx. 80'. (3) Shutter 'Computerised focal-plane shutter', '1/8000 - 60 s', 'Bulb mode Up to 30 minutes'; silent mode 'Electronic shutter 1/32000 - 60 s'. (4) Stabilisation 'Sensor shift', 'Up to 8.5 EV steps* (Body only)', CIPA, '*When using M.Zuiko Digital ED 12-40mm F2.8 PRO II. Focal length: 40mm'. (5) Modes 'Programme automatic, Aperture priority, Shutter priority, Manual, Bulb, Time, ...'. (6) Focus modes 'Manual focus, Preset MF, Single AF, Continuous AF, ...'; AF targets 'All' as wide, 'Single target' as single point, Small/Cross/Middle/Large as zone, 'AF tracking ... in continuous AF mode' as tracking; Intelligent Subject Detection AF lists 'Human' (recorded as face/eye) and 'Birds, Cats, Dogs' (animal). (7) Metering 'ESP light metering, Spot metering, Centre weighted metering, Highlight, Shadow': ESP as evaluative, Highlight as highlight-weighted; Shadow not mapped. (8) Formats 'RAW 12 bit', 'JPEG'; 'Exposure bracketing 2 / 3 / 5 frames'."
+      }
+    }
+  ]
+}

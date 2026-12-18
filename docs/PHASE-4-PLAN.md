@@ -244,6 +244,8 @@ The frontend's response schemas accept the new evidence and source values. No sc
 
 **Panasonic (2026-12-18), all `UNVERIFIED`:** from Panasonic North America's spec sheets (help.na.panasonic.com) and, for the FZ1000 II's ISO, modes and focus (missing from the US sheet), Panasonic Japan's spec page. Entries: the Micro Four Thirds and L mounts; LUMIX G9II, S5II, FZ1000 II (with its built-in lens); LEICA DG 12-60mm F2.8-4.0 and LUMIX S 20-60mm F3.5-5.6. Points to check include: the S5II sheet mentions APS-C lenses but gives no crop factor, so no automatic crop is recorded; the S 20-60mm sheet doesn't state full-frame coverage.
 
+**OM System (2026-12-18), all `UNVERIFIED`:** the OM-1 Mark II from OM SYSTEM's spec-sheet PDF (text extracted locally) and its online manual, and the M.Zuiko Digital ED 12-40mm F2.8 PRO II from OM SYSTEM's US product page. **The OM-5 waits:** its product pages redirect to OM SYSTEM's US shop, which no longer lists it (the OM-5 Mark II has replaced it), its spec PDF is refused (HTTP 403) and its manual exceeds the fetch size limit. The owner may choose to replace it with the OM-5 Mark II in §7.
+
 **Model change:** extended ISO may go to 3,280,000 (the D7500 extends to ISO 1,640,000); the native range stays capped at 819,200.
 
 **Model change:** a body with no mechanical shutter leaves the mechanical fields null and records `electronicSlowestSeconds` and `electronicFastestSeconds`; the engine then plans with the electronic range.

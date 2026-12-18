@@ -8,6 +8,7 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 - **First catalogue entries**, drafted from Canon USA's pages and spec sheet read in the browser, all `UNVERIFIED` and so not offered in production: the Canon RF mount, the EOS R50 and the RF-S18-45mm F4.5-6.3 IS STM. Each entry's notes list what the owner should check, including a contradiction in Canon's R50 sheet and a minimum-aperture difference between two Canon sources ([PHASE-4-PLAN §13](docs/PHASE-4-PLAN.md#13-step-2-progress)).
 - **Sony entries (unverified):** the E mount, ZV-E10 II, α6700, α7 IV, RX10 IV and two E-mount kit lenses, from Sony USA's support spec pages and Sony's help guides.
+- **OM System entries (unverified):** the OM-1 Mark II and M.Zuiko Digital ED 12-40mm F2.8 PRO II. The OM-5 waits: its sources could not be read.
 - **Panasonic entries (unverified):** the Micro Four Thirds and L mounts, LUMIX G9II, S5II, FZ1000 II and two kit lenses, from Panasonic North America's spec sheets (and Panasonic Japan for the FZ1000 II).
 - **Fujifilm entries (unverified):** the X mount, X-S20, X-T5, X100VI and the XF18-55mmF2.8-4 R LM OIS, from Fujifilm's global spec pages.
 - **Nikon entries (unverified):** the Z and F mounts, Z50II, Z6III, D7500 and three kit lenses, from Nikon's online manuals and product pages. Extended ISO values may now reach 3,280,000.
