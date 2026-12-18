@@ -128,6 +128,56 @@
         "retired": false,
         "notes": "The X-T5 page gives 'Lens Mount FUJIFILM X mount' on an APS-C sensor; only APS-C coverage is recorded."
       }
+    },
+    {
+      "id": "MICRO_FOUR_THIRDS",
+      "name": "Micro Four Thirds",
+      "manufacturer": "PANASONIC",
+      "accepts": [
+        "FOUR_THIRDS"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/specifications-sheet-for-lumix-g-series-dc-g9m2/",
+          "title": "Features and Specifications - LUMIX G-Series - DC-G9M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Recorded under Panasonic as the first source; the mount is shared with OM System. The G9II sheet gives 'Micro Four Thirds mount' with a 17.3 x 13.0 mm sensor."
+      }
+    },
+    {
+      "id": "L_MOUNT",
+      "name": "L-Mount",
+      "manufacturer": "PANASONIC",
+      "accepts": [
+        "FULL_FRAME"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/specifications-sheet-lumix-s-series-dc-s5m2/",
+          "title": "Features and Specifications - Lumix S Series - DC-S5M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The S5II sheet gives 'L-Mount' on a full-frame sensor; only full-frame coverage is recorded (the sheet mentions APS-C/Super 35mm lenses but no crop factor)."
+      }
     }
   ]
 }

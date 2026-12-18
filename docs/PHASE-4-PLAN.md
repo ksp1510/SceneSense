@@ -242,6 +242,8 @@ The frontend's response schemas accept the new evidence and source values. No sc
 
 **Fujifilm (2026-12-18), all `UNVERIFIED`:** from fujifilm-x.com (global) spec and overview pages. Entries: the X mount; X-S20, X-T5, X100VI (with its built-in 23mm F2); XF18-55mmF2.8-4 R LM OIS. Points to check include: the P/A-mode shutter range (30 s) is recorded, though S/M modes reach 15 minutes; the XF18-55mm's 4-stop stabilisation comes from its overview page, not its spec table.
 
+**Panasonic (2026-12-18), all `UNVERIFIED`:** from Panasonic North America's spec sheets (help.na.panasonic.com) and, for the FZ1000 II's ISO, modes and focus (missing from the US sheet), Panasonic Japan's spec page. Entries: the Micro Four Thirds and L mounts; LUMIX G9II, S5II, FZ1000 II (with its built-in lens); LEICA DG 12-60mm F2.8-4.0 and LUMIX S 20-60mm F3.5-5.6. Points to check include: the S5II sheet mentions APS-C lenses but gives no crop factor, so no automatic crop is recorded; the S 20-60mm sheet doesn't state full-frame coverage.
+
 **Model change:** extended ISO may go to 3,280,000 (the D7500 extends to ISO 1,640,000); the native range stays capped at 819,200.
 
 **Model change:** a body with no mechanical shutter leaves the mechanical fields null and records `electronicSlowestSeconds` and `electronicFastestSeconds`; the engine then plans with the electronic range.

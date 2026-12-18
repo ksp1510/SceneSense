@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "manufacturer": "PANASONIC",
+  "cameras": [
+    {
+      "id": "panasonic-lumix-g9-ii",
+      "manufacturer": "PANASONIC",
+      "model": "LUMIX G9II (DC-G9M2)",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FOUR_THIRDS",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "MICRO_FOUR_THIRDS",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 25600,
+        "extendedMinimum": 50,
+        "extendedMaximum": null,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 60,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": 60,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 8.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/specifications-sheet-for-lumix-g-series-dc-g9m2/",
+          "title": "Features and Specifications - LUMIX G-Series - DC-G9M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) 'Live MOS sensor (17.3 x 13.0 mm)', 'Micro Four Thirds mount'. (2) Still ISO 'Auto / 50 (Extended ISO) / 100-25600'. (3) Shutter 'Still image : Bulb (Max. 30 minutes), 1/8,000 - 60'; electronic 'Bulb (Max. 60 sec), 1/32,000 - 60'. (4) 'B.I.S. (5-axis / 8.0-stop*)', CIPA, yaw/pitch, with the H-ES12060 at 60 mm; Dual I.S. 2 7.5 stops not modelled. (5) AF modes: 1-Area and Pinpoint as single point, Zone as zone, Full Area AF as wide, Tracking as tracking; Automatic Detection Human/Face/Eye as face/eye and Animal as animal. Focus modes AFS, AFC, MF. Metering 'Multiple / Center Weighted / Spot / Highlight Weighted'. The detection list is 'Human / Animal / Car / Motorcycle'. (6) Formats 'JPEG (DCF, Exif 2.31), RAW'; AE bracket 3, 5, 7 images."
+      }
+    },
+    {
+      "id": "panasonic-lumix-s5-ii",
+      "manufacturer": "PANASONIC",
+      "model": "LUMIX S5II (DC-S5M2)",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FULL_FRAME",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "L_MOUNT",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 51200,
+        "extendedMinimum": 50,
+        "extendedMaximum": 204800,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 60,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": 60,
+        "electronicFastestSeconds": 0.000125,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 5.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/specifications-sheet-lumix-s-series-dc-s5m2/",
+          "title": "Features and Specifications - Lumix S Series - DC-S5M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) '35mm full-frame (35.6mm x 23.8mm) CMOS sensor', 'L-Mount'. The sheet lists file sizes 'when using APS-C/Super 35mm lenses' but no crop factor, so no automatic crop is recorded. (2) ISO '[Normal] Auto / 50* / 100-51200 / 102400* / 204800*' (*extended). (3) Shutter 'Still image: Bulb (Max. 30 minutes), 1/8,000 - 60'; electronic 'Bulb (Max. 60 sec), 1/8,000 - 60'. (4) 'B.I.S. (5-axis / 5-stop*)', CIPA, yaw/pitch, with the S-R2060 at 60 mm; Dual I.S. 2 6.5 stops not modelled. (5) AF modes: 1-Area and Pinpoint as single point, Zone as zone, Full Area AF as wide, Tracking as tracking; Automatic Detection Human/Face/Eye as face/eye and Animal as animal. Focus modes AFS, AFC, MF. Metering 'Multiple / Center Weighted / Spot / Highlight Weighted'. (6) Formats 'JPEG (DCF, Exif 2.31), RAW'; AE bracket 3, 5, 7 images."
+      }
+    },
+    {
+      "id": "panasonic-lumix-fz1000-ii",
+      "manufacturer": "PANASONIC",
+      "model": "LUMIX FZ1000 II (DC-FZ1000M2)",
+      "type": "BRIDGE",
+      "sensor": {
+        "format": "ONE_INCH",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": null,
+        "builtInLensId": "panasonic-fz1000-ii-lens",
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 125,
+        "nativeMaximum": 12800,
+        "extendedMinimum": 80,
+        "extendedMaximum": 25600,
+        "source": "jp"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 60,
+        "mechanicalFastestSeconds": 0.00025,
+        "electronicSlowestSeconds": 1,
+        "electronicFastestSeconds": 6.25e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "jp"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION"
+        ],
+        "source": "jp"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": null,
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG"
+        ],
+        "bracketing": null,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-point-and-shoot-model-dc-fz1000m2/",
+          "title": "Features and Specifications - LUMIX Point and Shoot - DC-FZ1000M2 (Panasonic North America)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        },
+        "jp": {
+          "url": "https://panasonic.jp/dc/products/DC-FZ1000M2/spec.html",
+          "title": "DC-FZ1000M2 仕様・詳細情報 (Panasonic Japan)",
+          "documentVersion": null,
+          "region": "JP",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. The US sheet omits ISO, exposure modes, focus and bracketing; those come from Panasonic Japan's spec page (in Japanese). Check: (1) '1\" MOS sensor'. (2) ISO (JP) 'オート/i.ISO/80*/100*/125/.../12800/25600*' with * = extended. (3) Shutter 'B (Bulb) (Max. approx. 120 seconds), 60 seconds to 1/4000th of a second (Mechanical shutter)', '1 second to 1/16000th of a second (Electronic shutter)'. (4) Stabilisation is optical, in the lens (see the lens entry), so the body's group is empty. (5) Modes (JP) 'インテリジェントオート／P／A／S／M／...'. (6) Focus (JP) 'AFS/AFF, AFC, MF'; AF areas '追尾 / 顔・瞳認識 / 49点マルチ / カスタムマルチ / 1点 / ピンポイント': tracking, face/eye, 49-area as wide, custom multi as zone, 1-area and pinpoint as single point. (7) Metering 'Multiple / Center weighted / Spot'. (8) Formats 'RAW/JPEG' (US). Bracketing is left unstated because the formats group cites the US sheet, which does not list it; the JP page lists 'オートブラケット' 3/5/7 frames, max ±3 EV."
+      }
+    }
+  ]
+}
