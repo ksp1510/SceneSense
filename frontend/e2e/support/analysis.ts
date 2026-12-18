@@ -1,0 +1,35 @@
+/** Mock data for end-to-end tests only: a scene analysis as the API returns it. */
+export const analysis = {
+  id: "e2e-analysis",
+  createdAt: "2026-12-17T12:00:00Z",
+  schemaVersion: "scene-facts.v1",
+  additionalContext: "Test pattern on a screen",
+  image: { width: 1280, height: 720 },
+  facts: {
+    imageQuality: { usable: true, issues: [] },
+    sceneCategory: "STILL_LIFE",
+    sceneCategoryConfidence: "MEDIUM",
+    environment: "INDOOR",
+    primarySubject: {
+      description: "A coloured test pattern",
+      kind: "OBJECT",
+      approximateDistance: "CLOSE",
+      confidence: "HIGH",
+    },
+    secondarySubjects: [],
+    lighting: {
+      source: "INDOOR_ARTIFICIAL",
+      quality: "SOFT",
+      direction: "FRONT",
+      apparentBrightness: "BRIGHT",
+      contrast: "MEDIUM",
+      confidence: "LOW",
+    },
+    movement: { primarySubject: "STATIONARY", description: null, confidence: "HIGH" },
+    challenges: [],
+    compositionSuggestions: ["Fill the frame with the pattern"],
+    observations: ["Vertical colour bars"],
+    assumptions: ["The pattern is displayed on a screen"],
+    uncertainties: ["The light source can't be identified"],
+  },
+};

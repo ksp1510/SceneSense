@@ -33,6 +33,8 @@ public record EquipmentResponse(
   /**
    * @param index the lens's position in the kit, which recommendations name as {@code lensIndex}
    * @param cropMode the camera crops the frame for this lens
+   * @param focalLengthMinimumMm the lens's focal range, so a client can ask for a focal length;
+   *     null when the catalogue entry isn't available
    */
   public record LensDto(
       int index,
@@ -41,7 +43,9 @@ public record EquipmentResponse(
       String name,
       String source,
       boolean available,
-      boolean cropMode) {}
+      boolean cropMode,
+      Double focalLengthMinimumMm,
+      Double focalLengthMaximumMm) {}
 
   static EquipmentResponse from(UserEquipment kit, EquipmentResolver resolver) {
     PartView camera = resolver.describe(kit.camera());
@@ -66,7 +70,9 @@ public record EquipmentResponse(
                   lens.name(),
                   lens.source() == null ? null : lens.source().name(),
                   camera.available() && lens.available(),
-                  lens.cropMode());
+                  lens.cropMode(),
+                  lens.focalLengthMinimumMm(),
+                  lens.focalLengthMaximumMm());
             })
             .toList(),
         kit.catalogueVersionAtSave(),

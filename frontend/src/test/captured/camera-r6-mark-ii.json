@@ -1,0 +1,71 @@
+{
+  "id": "canon-eos-r6-mark-ii",
+  "manufacturer": "CANON",
+  "manufacturerName": "Canon",
+  "model": "EOS R6 Mark II",
+  "type": "MIRRORLESS",
+  "sensor": {
+    "format": "FULL_FRAME",
+    "cropFactor": null,
+    "source": "spec"
+  },
+  "mount": {
+    "lensMount": "CANON_RF",
+    "builtInLensId": null,
+    "autoCrop": [],
+    "source": "spec"
+  },
+  "iso": {
+    "nativeMinimum": 100.0,
+    "nativeMaximum": 102400.0,
+    "extendedMinimum": 50.0,
+    "extendedMaximum": 204800.0,
+    "source": "spec"
+  },
+  "shutter": {
+    "mechanicalSlowestSeconds": 30.0,
+    "mechanicalFastestSeconds": 1.25e-4,
+    "electronicSlowestSeconds": 30.0,
+    "electronicFastestSeconds": 6.25e-5,
+    "bulb": true,
+    "source": "spec"
+  },
+  "exposureModes": {
+    "values": ["APERTURE_PRIORITY", "MANUAL", "PROGRAM", "SHUTTER_PRIORITY"],
+    "source": "spec"
+  },
+  "autofocus": {
+    "focusModes": null,
+    "focusAreas": ["ANIMAL_DETECTION", "FACE_EYE_DETECTION", "SINGLE_POINT", "WIDE", "ZONE"],
+    "source": "spec"
+  },
+  "metering": {
+    "values": ["CENTRE_WEIGHTED", "EVALUATIVE", "SPOT"],
+    "source": "spec"
+  },
+  "stabilisation": {
+    "presence": "YES",
+    "ratedStops": null,
+    "source": "spec"
+  },
+  "imageFormats": {
+    "values": ["HEIF", "JPEG", "RAW"],
+    "bracketing": true,
+    "source": "spec"
+  },
+  "sources": [
+    {
+      "key": "spec",
+      "url": "https://downloads.canon.com/nw/camera/products/eos/r6-markii/R6-MarkII-SpecSheet.pdf",
+      "title": "EOS R6 Mark II specifications (PDF linked as 'View Full Details of Technical Specification' from https://www.usa.canon.com/shop/p/eos-r6-mark-ii)",
+      "documentVersion": null,
+      "region": "US",
+      "retrievedOn": "2026-12-18"
+    }
+  ],
+  "verification": {
+    "status": "UNVERIFIED",
+    "verifiedOn": null,
+    "retired": false
+  }
+}

@@ -320,3 +320,18 @@ Step 3a delivered §14.2. These details differ from the plan:
 | Default kit at most one, enforced in the service (§6.1) | The service, plus a partial unique index on `userId` where `defaultKit` is true | Two requests at the same moment can't both leave a default |
 
 Kit and lens limits and the per-user allowance are configuration (`scenesense.equipment`). The frontend still sends only generic or user-entered equipment; the screens come in step 3b.
+
+### 14.6 Step 3b as built
+
+Step 3b delivered §14.3. These details differ from the plan or add to it:
+
+| Plan | As built | Why |
+|---|---|---|
+| Kit lenses named by position only | The kit response also gives each lens's focal range (`focalLengthMinimumMm`, `focalLengthMaximumMm`) | The results screen asks for a focal length on a zoom; without the range a saved zoom would silently plan at its long end |
+| Edit at a kit's own path | `/equipment/edit?id=…` | A dynamic path segment can't be prerendered under the signed-in layout; a query parameter keeps the route a static shell, like `/equipment/new?welcome=1` |
+| A kit with a described camera | Holds that camera's one described lens; more lenses for it are a later change | The existing own-gear form describes a camera and a lens together |
+| Profile placeholder says preferences come with Phase 4 | It says no phase plans editing preferences yet | No plan covers them (§14.4) |
+| — | The Home screen's "Being built" list drops Phase 5's intents, which shipped in Phase 5 step 3 | It claimed finished work was still coming |
+
+A remembered kit that is deleted or changed elsewhere is forgotten when a recommendation reports it missing, and the default kit or a fresh choice is used next. Sign-out clears the cached kits, so the next person on the device never sees them. The Playwright tests ran locally with an installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`). The request bodies the app builds (a catalogue kit with a described lens, browser gear moved to the account) were also sent to a local API with the real catalogue: create, rename, make default and delete behaved as specified, and the responses parsed with the app's schemas.
+

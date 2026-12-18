@@ -30,7 +30,7 @@ describe("RegisterForm", () => {
     expect(screen.getByText("Passwords do not match.")).toBeInTheDocument();
   });
 
-  it("registers, signs in and goes home", async () => {
+  it("registers, signs in and goes on to add equipment", async () => {
     let registered: unknown = null;
     server.use(
       http.post("*/api/v1/auth/register", async ({ request }) => {
@@ -44,7 +44,9 @@ describe("RegisterForm", () => {
     await fill(user);
     await user.click(screen.getByRole("button", { name: "Create account" }));
 
-    await waitFor(() => expect(navigation.router.replace).toHaveBeenCalledWith("/home"));
+    await waitFor(() =>
+      expect(navigation.router.replace).toHaveBeenCalledWith("/equipment/new?welcome=1"),
+    );
     expect(registered).toEqual({
       displayName: "Ada",
       email: "ada@example.com",

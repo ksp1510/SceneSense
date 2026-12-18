@@ -258,7 +258,7 @@ Response `201 Created`, with `Location: /api/v1/equipment/{id}`:
   "id": "…", "nickname": "Travel kit", "isDefault": true,
   "camera": { "catalogueId": "canon-eos-r6-mark-ii", "userEntered": null, "name": "Canon EOS R6 Mark II", "source": "MANUFACTURER_VERIFIED", "available": true },
   "lenses": [
-    { "index": 0, "catalogueId": "canon-rf24-105mm-f4-7-1-is-stm", "userEntered": null, "name": "Canon RF24-105mm F4-7.1 IS STM", "source": "MANUFACTURER_VERIFIED", "available": true, "cropMode": false },
+    { "index": 0, "catalogueId": "canon-rf24-105mm-f4-7-1-is-stm", "userEntered": null, "name": "Canon RF24-105mm F4-7.1 IS STM", "source": "MANUFACTURER_VERIFIED", "available": true, "cropMode": false, "focalLengthMinimumMm": 24.0, "focalLengthMaximumMm": 105.0 },
     { "index": 1, "catalogueId": null, "userEntered": { "…": "…" }, "name": "Old 50", "source": "USER_INPUT", "available": true, "cropMode": false }
   ],
   "catalogueVersionAtSave": 1, "createdAt": "…", "updatedAt": "…"
@@ -267,6 +267,7 @@ Response `201 Created`, with `Location: /api/v1/equipment/{id}`:
 
 - `source`: `MANUFACTURER_VERIFIED`, `MANUFACTURER_UNVERIFIED` or `USER_INPUT`; null, with `name` null and `available` false, when the catalogue entry isn't offered here (an unverified entry saved where those were shown).
 - `available`: the part can be used for recommendations. A lens is available only when its camera is too.
+- `focalLengthMinimumMm`, `focalLengthMaximumMm` (lenses): the lens's focal range, so a client can ask for a focal length; null when the entry isn't available.
 - `index`: what `POST /recommendations` takes as `lensIndex`. It follows the order of `lenses` and changes when the kit is replaced.
 
 ### GET /equipment/{id}

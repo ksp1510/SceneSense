@@ -67,6 +67,9 @@ class EquipmentIT extends IntegrationTest {
         .andExpect(jsonPath("$.lenses[1].cropMode").value(true))
         .andExpect(jsonPath("$.lenses[2].source").value("USER_INPUT"))
         .andExpect(jsonPath("$.lenses[2].name").value("Old prime"))
+        .andExpect(jsonPath("$.lenses[2].focalLengthMinimumMm").value(50.0))
+        .andExpect(jsonPath("$.lenses[2].focalLengthMaximumMm").value(50.0))
+        .andExpect(jsonPath("$.lenses[0].focalLengthMaximumMm").isNumber())
         .andExpect(jsonPath("$.lenses[2].userEntered.focalLengthMinimumMm").value(50.0))
         .andExpect(jsonPath("$.lenses[*].available", everyItem(org.hamcrest.Matchers.is(true))));
 
@@ -417,7 +420,8 @@ class EquipmentIT extends IntegrationTest {
         .andExpect(jsonPath("$.camera.available").value(true))
         .andExpect(jsonPath("$.lenses[0].available").value(false))
         .andExpect(jsonPath("$.lenses[0].name").value(nullValue()))
-        .andExpect(jsonPath("$.lenses[0].source").value(nullValue()));
+        .andExpect(jsonPath("$.lenses[0].source").value(nullValue()))
+        .andExpect(jsonPath("$.lenses[0].focalLengthMinimumMm").value(nullValue()));
 
     String analysis = EquipmentTestSupport.storeAnalysis(mongo, session.userId());
     api.recommend(session, analysis, "{\"savedEquipmentId\": \"" + saved.id() + "\"}")

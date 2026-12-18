@@ -4,6 +4,14 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 4 step 3b, equipment screens
+
+- **Add equipment** after registration (skippable) and from Profile and Home: manufacturer, camera and the lenses that fit it from the catalogue, each with its Verified or Unverified badge and source links, or the user's own camera and lens, and a lens the catalogue doesn't list. Says so when the catalogue has nothing yet.
+- **Profile → My equipment:** kits with where each part's values come from, edit, make default, and delete after an inline confirmation. Replaces the browser-only equipment settings.
+- **Results screen picker:** a lens of a saved kit, the gear on this device, or a generic profile; the default kit is used until another is chosen, and a kit removed elsewhere is forgotten.
+- **Moving browser gear:** an offer to save the camera and lens entered on this device to the account.
+- **API:** kit lenses include their focal range.
+
 ### Added: Phase 4 step 3a, saved equipment (backend)
 
 - **Saved kits** ([PHASE-4-PLAN §14](docs/PHASE-4-PLAN.md#14-step-3-plan-saved-equipment-approved-2026-12-18)): a `user_equipment` collection and `/equipment` (list, create, read, replace, delete, set default). A kit is one camera and 1–10 lenses, each a catalogue entry or values the user enters; catalogue parts are stored by id. Lenses are checked against the camera; nicknames are unique per user; at most 10 kits and one default per user (backed by unique indexes); another user's kit is 404; writes have a per-user hourly allowance.

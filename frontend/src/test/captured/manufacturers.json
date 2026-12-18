@@ -1,0 +1,30 @@
+[
+  {
+    "id": "CANON",
+    "name": "Canon"
+  },
+  {
+    "id": "SONY",
+    "name": "Sony"
+  },
+  {
+    "id": "NIKON",
+    "name": "Nikon"
+  },
+  {
+    "id": "FUJIFILM",
+    "name": "Fujifilm"
+  },
+  {
+    "id": "PANASONIC",
+    "name": "Panasonic"
+  },
+  {
+    "id": "OM_SYSTEM",
+    "name": "OM System"
+  },
+  {
+    "id": "RICOH",
+    "name": "Ricoh"
+  }
+]
