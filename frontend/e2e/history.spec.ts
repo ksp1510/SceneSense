@@ -146,3 +146,60 @@ test("opens history, an analysis and its saved settings; stars, gives feedback, 
   await expect(page).toHaveURL(new RegExp(`/history/analysis\\?id=${analysisId}`));
   await expect(page.getByText(/None saved for this scene/)).toBeVisible();
 });
+
+test("compares two saved settings of one scene", async ({ page }) => {
+  const analysisId = detail.id;
+  const first = savedRecommendation;
+  const second = {
+    ...savedRecommendation,
+    id: "e2e-saved-2",
+    intent: "BOKEH",
+    createdAt: "2026-12-18T17:30:00.000Z",
+    recommendation: {
+      ...savedRecommendation.recommendation,
+      intent: "BOKEH",
+      settings: savedRecommendation.recommendation.settings.map((s) =>
+        s.setting === "APERTURE" ? { ...s, value: "4", display: "f/4" } : s,
+      ),
+    },
+  };
+  const summary = (s: {
+    id: string;
+    createdAt: string;
+    intent: string;
+    equipmentLabel: string;
+    engineVersion: string;
+  }) => ({
+    id: s.id,
+    createdAt: s.createdAt,
+    intent: s.intent,
+    equipmentLabel: s.equipmentLabel,
+    engineVersion: s.engineVersion,
+    favourite: false,
+    hasFeedback: false,
+  });
+  await page.route(`**/api/v1/scene-analyses/${analysisId}`, (route) =>
+    route.fulfill({
+      json: {
+        ...detail,
+        hasThumbnail: false,
+        savedRecommendations: [summary(second), summary(first)],
+      },
+    }),
+  );
+  await page.route("**/api/v1/saved-recommendations/*", (route) =>
+    route.fulfill({
+      json: route.request().url().endsWith(second.id) ? second : first,
+    }),
+  );
+
+  await page.goto(`/history/analysis?id=${analysisId}`);
+  await page.getByRole("link", { name: "Compare", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Compare saved settings" })).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("1 difference.");
+  const aperture = page.getByRole("row", { name: /^Aperture/ });
+  await expect(aperture).toContainText("Differs");
+  await expect(aperture).toContainText("f/4");
+  await page.getByRole("checkbox", { name: "Show only differences" }).check();
+  await expect(page.getByRole("row")).toHaveCount(2);
+});
