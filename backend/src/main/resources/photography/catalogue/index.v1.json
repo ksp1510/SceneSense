@@ -4,11 +4,13 @@
   "cameras": [
     "photography/catalogue/cameras/canon.v1.json",
     "photography/catalogue/cameras/sony.v1.json",
-    "photography/catalogue/cameras/nikon.v1.json"
+    "photography/catalogue/cameras/nikon.v1.json",
+    "photography/catalogue/cameras/fujifilm.v1.json"
   ],
   "lenses": [
     "photography/catalogue/lenses/canon.v1.json",
     "photography/catalogue/lenses/sony.v1.json",
-    "photography/catalogue/lenses/nikon.v1.json"
+    "photography/catalogue/lenses/nikon.v1.json",
+    "photography/catalogue/lenses/fujifilm.v1.json"
   ]
 }

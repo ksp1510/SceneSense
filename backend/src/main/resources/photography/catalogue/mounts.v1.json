@@ -103,6 +103,31 @@
         "retired": false,
         "notes": "The D7500 (DX, F mount) is 'Compatible with AF NIKKOR lenses, including type G, E, and D lenses' and its picture-angle row refers to 'lenses with FX format angle of view', so both DX and FX lenses are recorded; restrictions for PC, non-CPU and other lenses are not modelled."
       }
+    },
+    {
+      "id": "FUJIFILM_X",
+      "name": "Fujifilm X",
+      "manufacturer": "FUJIFILM",
+      "accepts": [
+        "APS_C"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+          "title": "X-T5 specifications (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The X-T5 page gives 'Lens Mount FUJIFILM X mount' on an APS-C sensor; only APS-C coverage is recorded."
+      }
     }
   ]
 }

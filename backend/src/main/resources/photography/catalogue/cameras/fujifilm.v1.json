@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "manufacturer": "FUJIFILM",
+  "cameras": [
+    {
+      "id": "fujifilm-x-s20",
+      "manufacturer": "FUJIFILM",
+      "model": "X-S20",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "FUJIFILM_X",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 160,
+        "nativeMaximum": 12800,
+        "extendedMinimum": 80,
+        "extendedMaximum": 51200,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.00025,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 7.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.fujifilm-x.com/global/products/cameras/x-s20/specifications/",
+          "title": "X-S20 specifications (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Sensor '23.5mm x 15.6mm (APS-C) X-Trans CMOS 4'; mount 'FUJIFILM X mount'. (2) ISO standard output 'ISO160~12800', extended ISO80/100/125 and ISO25600/51200. (3) Shutter: the P and A mode ranges are recorded ('30sec. to ...'); S/M modes reach 15 min and Bulb 'up to 60min.' with the mechanical shutter. Mechanical 1/4000, electronic 1/32000. (4) Stabilisation: sensor shift, 5-axis, '7.0 stops' (CIPA, pitch/yaw only, with XF35mmF1.4 R). (5) Focus: Single AF, Continuous AF, MF; AF frame selection Single Point as single point, Zone as zone, Wide/Tracking as wide and tracking, Face/eye detection as face/eye, Subject detection (Animal/Bird/...) as animal. Metering 'Multi / Spot / Average / Center Weighted': Multi as evaluative; Average has no engine equivalent. (6) Formats JPEG, HEIF, RAW; AE bracketing 2/3/5 frames."
+      }
+    },
+    {
+      "id": "fujifilm-x-t5",
+      "manufacturer": "FUJIFILM",
+      "model": "X-T5",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "FUJIFILM_X",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 125,
+        "nativeMaximum": 12800,
+        "extendedMinimum": 64,
+        "extendedMaximum": 51200,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 5.555555555555556e-06,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 7.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.fujifilm-x.com/global/products/cameras/x-t5/specifications/",
+          "title": "X-T5 specifications (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Sensor '23.5mm x 15.7mm (APS-C) X-Trans CMOS 5 HR'; mount 'FUJIFILM X mount'. (2) ISO standard output 'ISO125~12800', extended ISO64/80/100 and ISO25600/51200. (3) Shutter: the P and A mode ranges are recorded ('30sec. to ...'); S/M modes reach 15 min and Bulb 'up to 60min.' with the mechanical shutter. Mechanical 1/8000, electronic 1/180000. (4) Stabilisation: sensor shift, 5-axis, '7.0 stops' (CIPA, pitch/yaw only, with XF35mmF1.4 R). (5) Focus: Single AF, Continuous AF, MF; AF frame selection Single Point as single point, Zone as zone, Wide/Tracking as wide and tracking, Face/eye detection as face/eye, Subject detection (Animal/Bird/...) as animal. Metering 'Multi / Spot / Average / Center Weighted': Multi as evaluative; Average has no engine equivalent. (6) Formats JPEG, HEIF, RAW; AE bracketing 2/3/5 frames."
+      }
+    },
+    {
+      "id": "fujifilm-x100vi",
+      "manufacturer": "FUJIFILM",
+      "model": "X100VI",
+      "type": "COMPACT",
+      "sensor": {
+        "format": "APS_C",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": null,
+        "builtInLensId": "fujifilm-x100vi-lens",
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 125,
+        "nativeMaximum": 12800,
+        "extendedMinimum": 64,
+        "extendedMaximum": 51200,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.00025,
+        "electronicSlowestSeconds": 30,
+        "electronicFastestSeconds": 5.555555555555556e-06,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 6.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://www.fujifilm-x.com/global/products/cameras/x100vi/specifications/",
+          "title": "X100VI specifications (Fujifilm X Series global site)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Sensor '23.5mm x 15.7mm (APS-C) X-Trans CMOS 5 HR'; fixed 23mm lens (separate entry). (2) ISO standard output 'ISO125~12800', extended ISO64/80/100 and ISO25600/51200. (3) Shutter: the P and A mode ranges are recorded ('30sec. to ...'); S/M modes reach 15 min and Bulb 'up to 60min.' with the mechanical shutter. Mechanical 1/4000, electronic 1/180000. (4) Stabilisation: sensor shift, 5-axis, '6.0 stops' (CIPA, pitch/yaw only, 'When shooting with EVF/LCD'). (5) Focus: Single AF, Continuous AF, MF; AF frame selection Single Point as single point, Zone as zone, Wide/Tracking as wide and tracking, Face/eye detection as face/eye, Subject detection (Animal/Bird/...) as animal. Metering 'Multi / Spot / Average / Center Weighted': Multi as evaluative; Average has no engine equivalent. (6) Formats JPEG, HEIF, RAW; AE bracketing 2/3/5 frames. (7) The built-in 4-stop ND filter is not modelled."
+      }
+    }
+  ]
+}

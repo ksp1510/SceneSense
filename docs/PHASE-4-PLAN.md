@@ -240,6 +240,8 @@ The frontend's response schemas accept the new evidence and source values. No sc
 
 **Nikon (2026-12-18), all `UNVERIFIED`:** from Nikon's online manuals (onlinemanual.nikonimglib.com) and imaging.nikon.com lens pages. Entries: the Z and F mounts; Z50II, Z6III, D7500; NIKKOR Z DX 16-50mm f/3.5-6.3 VR, NIKKOR Z 24-70mm f/4 S, AF-S DX NIKKOR 18-140mm f/3.5-5.6G ED VR. Points to check include: Nikon's spec pages list no face, eye or subject detection in the AF-area row, so none is recorded; the Z50II and D7500 pages list no in-body VR, so their stabilisation is left empty rather than recorded as absent; Nikon USA's store lists a different minimum aperture for the Z DX 16-50mm.
 
+**Fujifilm (2026-12-18), all `UNVERIFIED`:** from fujifilm-x.com (global) spec and overview pages. Entries: the X mount; X-S20, X-T5, X100VI (with its built-in 23mm F2); XF18-55mmF2.8-4 R LM OIS. Points to check include: the P/A-mode shutter range (30 s) is recorded, though S/M modes reach 15 minutes; the XF18-55mm's 4-stop stabilisation comes from its overview page, not its spec table.
+
 **Model change:** extended ISO may go to 3,280,000 (the D7500 extends to ISO 1,640,000); the native range stays capped at 819,200.
 
 **Model change:** a body with no mechanical shutter leaves the mechanical fields null and records `electronicSlowestSeconds` and `electronicFastestSeconds`; the engine then plans with the electronic range.
