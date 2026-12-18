@@ -61,4 +61,4 @@ Phase 4 adds a camera and lens catalogue drafted from manufacturer documents and
 
 - `EQUIPMENT_SPEC` is used only when the body, the lens and the mount the pairing relies on are all verified (`MANUFACTURER_VERIFIED`).
 - `UNVERIFIED_EQUIPMENT_SPEC` is added for entries not yet verified (`MANUFACTURER_UNVERIFIED`). They're offered only where `CATALOGUE_SHOW_UNVERIFIED` is on, which the `prod` profile refuses.
-- When the manufacturer doesn't state a camera value, it's filled from the generic floor. Every value limited by the equipment then also carries `GENERIC_PROFILE`, and a notice names the filled values.
+- When the manufacturer doesn't state a camera value, it's filled from the generic floor, and a notice names the filled values. If a filled value is an ISO or shutter limit, every value limited by the equipment also carries `GENERIC_PROFILE`.

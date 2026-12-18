@@ -116,6 +116,30 @@ class CatalogueMapperTest {
   }
 
   @Test
+  void aFilledCapabilityIsNamedButDoesNotMakeTheExposureGeneric() {
+    Catalogue c =
+        CatalogueFixtures.changed(f ->
+            ((tools.jackson.databind.node.ObjectNode)
+                    f.camera("example-full-frame-body").get("imageFormats"))
+                .putNull("bracketing"));
+    var camera = c.camera("example-full-frame-body", false).orElseThrow();
+    var lens = c.lens("example-full-frame-zoom", false).orElseThrow();
+    var gear = mapper.profile(c.pairing(camera, lens, false).orElseThrow());
+
+    assertThat(gear.details().filledFromGeneric()).containsExactly(CameraField.BRACKETING);
+    var r = recommend(gear, MeterReading.of(8, 1 / 125.0, 100));
+    for (Setting s : new Setting[] {Setting.APERTURE, Setting.SHUTTER_SPEED, Setting.ISO}) {
+      assertThat(r.setting(s).evidence())
+          .as(s.name())
+          .doesNotContain(EvidenceSource.GENERIC_PROFILE);
+    }
+    assertThat(r.assumptions())
+        .filteredOn(n -> n.code().equals("EQUIPMENT_VALUES_FILLED"))
+        .singleElement()
+        .satisfies(n -> assertThat(n.message()).contains("exposure bracketing"));
+  }
+
+  @Test
   void anUnverifiedEntryIsNeverAManufacturerSpecification() {
     var gear = profile("example-full-frame-body", "example-unverified-prime");
 
