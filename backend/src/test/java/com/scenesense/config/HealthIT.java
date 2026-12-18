@@ -59,5 +59,15 @@ class HealthIT extends IntegrationTest {
           assertThat(i.getName()).isEqualTo("ttl_refresh_tokens_expires_at");
           assertThat(i.getExpireAfter()).hasValueSatisfying(d -> assertThat(d).isZero());
         });
+    assertThat(mongo.indexOps(com.scenesense.equipment.UserEquipment.class).getIndexInfo())
+        .anySatisfy(i -> {
+          assertThat(i.getName()).isEqualTo("ux_user_equipment_user_nickname");
+          assertThat(i.isUnique()).isTrue();
+        })
+        .anySatisfy(i -> {
+          assertThat(i.getName()).isEqualTo("ux_user_equipment_user_default");
+          assertThat(i.isUnique()).isTrue();
+          assertThat(i.getPartialFilterExpression()).contains("defaultKit");
+        });
   }
 }

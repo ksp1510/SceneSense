@@ -77,6 +77,87 @@ class EquipmentIT extends IntegrationTest {
   }
 
   @Test
+  void aKitReadBackCanBeSavedUnchanged() throws Exception {
+    String created =
+        api.create(session, kit("Described", EquipmentTestSupport.USER_CAMERA, USER_LENS))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    String id = com.jayway.jsonpath.JsonPath.read(created, "$.id");
+    // The values the user entered come back as sent, with nothing added.
+    api.get(session, "/api/v1/equipment/" + id)
+        .andExpect(jsonPath("$.camera.userEntered.isoRangeValid").doesNotExist())
+        .andExpect(jsonPath("$.lenses[0].userEntered.focalRangeValid").doesNotExist())
+        .andExpect(jsonPath("$.lenses[0].userEntered.minimumApertureValid").doesNotExist())
+        .andExpect(jsonPath("$.camera.userEntered", org.hamcrest.Matchers.aMapWithSize(13)))
+        .andExpect(jsonPath("$.lenses[0].userEntered", org.hamcrest.Matchers.aMapWithSize(7)));
+    // Nor are the checks stored.
+    org.bson.Document stored =
+        mongo.getCollection("user_equipment").find(new org.bson.Document()).first();
+    assertThat(
+            stored
+                .get("camera", org.bson.Document.class)
+                .get("userEntered", org.bson.Document.class))
+        .doesNotContainKey("isoRangeValid");
+
+    // The edit flow: send the camera and lenses back as read.
+    var json = tools.jackson.databind.json.JsonMapper.builder().build().readTree(created);
+    String body =
+        "{\"nickname\": \"Described\", \"camera\": "
+            + json.get("camera")
+            + ", \"lenses\": "
+            + json.get("lenses")
+            + "}";
+    api.put(session, "/api/v1/equipment/" + id, body)
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.camera.userEntered.isoMaximum").value(51200.0))
+        .andExpect(jsonPath("$.lenses[0].userEntered.name").value("Old prime"));
+  }
+
+  @Test
+  void signInIsRequired() throws Exception {
+    mvc.perform(
+            org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(
+                "/api/v1/equipment"))
+        .andExpect(status().isUnauthorized());
+    mvc.perform(
+            org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post(
+                    "/api/v1/equipment")
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .content(FULL_FRAME_KIT))
+        .andExpect(status().isUnauthorized());
+  }
+
+  @Test
+  void theDatabaseRefusesASecondDefaultOrADuplicateNickname() {
+    mongo.insert(stored("One", "one", true));
+    org.assertj.core.api.Assertions.assertThatThrownBy(
+            () -> mongo.insert(stored("Two", "two", true)))
+        .isInstanceOf(org.springframework.dao.DuplicateKeyException.class);
+    org.assertj.core.api.Assertions.assertThatThrownBy(
+            () -> mongo.insert(stored("ONE", "one", false)))
+        .isInstanceOf(org.springframework.dao.DuplicateKeyException.class);
+    // Kits that aren't the default don't collide.
+    mongo.insert(stored("Three", "three", false));
+    mongo.insert(stored("Four", "four", false));
+  }
+
+  private UserEquipment stored(String nickname, String key, boolean isDefault) {
+    return new UserEquipment(
+        null,
+        session.userId(),
+        nickname,
+        key,
+        new CameraPart("example-full-frame-body", null),
+        List.of(new LensPart("example-full-frame-zoom", null)),
+        isDefault,
+        1,
+        Instant.now(),
+        Instant.now());
+  }
+
+  @Test
   void keepsAtMostOneDefault() throws Exception {
     String first = api.createId(session, FULL_FRAME_KIT);
     String second =

@@ -1,5 +1,6 @@
 package com.scenesense.recommendation;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.scenesense.photography.equipment.SensorFormat;
 import com.scenesense.photography.equipment.Stabilisation;
 import com.scenesense.photography.intent.CreativeIntent;
@@ -67,6 +68,7 @@ public record CreateRecommendationRequest(
       @Size(max = 64) String cameraId,
       @Size(max = 64) String lensId) {
 
+    @JsonIgnore
     @AssertTrue(
         message =
             "Choose one: a generic profile, your own camera and lens, a saved kit, or a catalogue"
@@ -131,6 +133,7 @@ public record CreateRecommendationRequest(
       return Boolean.TRUE.equals(flag);
     }
 
+    @JsonIgnore
     @AssertTrue(message = "Highest ISO must be at least the lowest ISO.")
     public boolean isIsoRangeValid() {
       return isoMinimum == null || isoMaximum == null || isoMaximum >= isoMinimum;
@@ -162,6 +165,7 @@ public record CreateRecommendationRequest(
           Double minimumAperture,
       @Valid StabilisationInput stabilisation) {
 
+    @JsonIgnore
     @AssertTrue(message = "The longest focal length must be at least the shortest.")
     public boolean isFocalRangeValid() {
       return focalLengthMinimumMm == null
@@ -169,6 +173,7 @@ public record CreateRecommendationRequest(
           || focalLengthMaximumMm >= focalLengthMinimumMm;
     }
 
+    @JsonIgnore
     @AssertTrue(
         message = "The widest aperture at the long end can't be wider than at the short end.")
     public boolean isMaximumAperturesValid() {
@@ -177,6 +182,7 @@ public record CreateRecommendationRequest(
           || maximumApertureTele >= maximumApertureWide;
     }
 
+    @JsonIgnore
     @AssertTrue(message = "The narrowest aperture must be narrower than the widest.")
     public boolean isMinimumApertureValid() {
       return minimumAperture == null
@@ -192,6 +198,7 @@ public record CreateRecommendationRequest(
           @DecimalMax(value = "10", message = "Rated stops must be at most 10.")
           Double ratedStops) {
 
+    @JsonIgnore
     @AssertTrue(message = "Rated stops apply only to stabilised equipment.")
     public boolean isRatedStopsValid() {
       return ratedStops == null || presence == Stabilisation.Presence.YES;

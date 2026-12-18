@@ -1,5 +1,6 @@
 package com.scenesense.equipment;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.scenesense.recommendation.CreateRecommendationRequest.CameraInput;
 import com.scenesense.recommendation.CreateRecommendationRequest.LensInput;
 import jakarta.validation.Valid;
@@ -36,11 +37,13 @@ public record UserEquipment(
       @Size(max = 64, message = "Catalogue id must be at most 64 characters.") String catalogueId,
       @Valid CameraInput userEntered) {
 
+    @JsonIgnore
     @AssertTrue(message = "Choose a camera from the catalogue, or describe your own.")
     public boolean isOneSource() {
       return (catalogueId == null || catalogueId.isBlank()) != (userEntered == null);
     }
 
+    @JsonIgnore
     public boolean fromCatalogue() {
       return userEntered == null;
     }
@@ -51,11 +54,13 @@ public record UserEquipment(
       @Size(max = 64, message = "Catalogue id must be at most 64 characters.") String catalogueId,
       @Valid LensInput userEntered) {
 
+    @JsonIgnore
     @AssertTrue(message = "Choose a lens from the catalogue, or describe your own.")
     public boolean isOneSource() {
       return (catalogueId == null || catalogueId.isBlank()) != (userEntered == null);
     }
 
+    @JsonIgnore
     public boolean fromCatalogue() {
       return userEntered == null;
     }
