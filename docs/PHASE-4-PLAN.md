@@ -333,5 +333,5 @@ Step 3b delivered §14.3. These details differ from the plan or add to it:
 | Profile placeholder says preferences come with Phase 4 | It says no phase plans editing preferences yet | No plan covers them (§14.4) |
 | — | The Home screen's "Being built" list drops Phase 5's intents, which shipped in Phase 5 step 3 | It claimed finished work was still coming |
 
-A remembered kit that is deleted or changed elsewhere is forgotten when a recommendation reports it missing, and the default kit or a fresh choice is used next. Sign-out clears the cached kits, so the next person on the device never sees them. The Playwright tests ran locally with an installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`).
+A remembered kit that is deleted or changed elsewhere is forgotten when a recommendation reports it missing, and the default kit or a fresh choice is used next. Sign-out clears the cached kits, so the next person on the device never sees them. The Playwright tests ran locally with an installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`). The request bodies the app builds (a catalogue kit with a described lens, browser gear moved to the account) were also sent to a local API with the real catalogue: create, rename, make default and delete behaved as specified, and the responses parsed with the app's schemas.
 
