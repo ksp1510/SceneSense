@@ -4,6 +4,12 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 4 step 3a, saved equipment (backend)
+
+- **Saved kits** ([PHASE-4-PLAN §14](docs/PHASE-4-PLAN.md#14-step-3-plan-saved-equipment-approved-2026-12-18)): a `user_equipment` collection and `/equipment` (list, create, read, replace, delete, set default). A kit is one camera and 1–10 lenses, each a catalogue entry or values the user enters; catalogue parts are stored by id. Lenses are checked against the camera; nicknames are unique per user; at most 10 kits and one default per user (backed by unique indexes); another user's kit is 404; writes have a per-user hourly allowance.
+- **Recommendations by saved kit or catalogue id:** `equipment` also takes `{ savedEquipmentId, lensIndex }` or `{ cameraId, lensId }`, and the response says which was used. A catalogue body can be used with a lens the user describes.
+- **Unverified entries** stay where they're shown (local review): a kit saved with one there still loads elsewhere, with that part unavailable.
+
 ### Added: Phase 4 step 2, first catalogue entries (unverified)
 
 - **First catalogue entries**, drafted from Canon USA's pages and spec sheet read in the browser, all `UNVERIFIED` and so not offered in production: the Canon RF mount, the EOS R50 and the RF-S18-45mm F4.5-6.3 IS STM. Each entry's notes list what the owner should check, including a contradiction in Canon's R50 sheet and a minimum-aperture difference between two Canon sources ([PHASE-4-PLAN §13](docs/PHASE-4-PLAN.md#13-step-2-progress)).

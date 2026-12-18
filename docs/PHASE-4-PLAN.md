@@ -259,7 +259,7 @@ The frontend's response schemas accept the new evidence and source values. No sc
 **How to verify an entry:** open each cited source, check every value in the groups that cite it, and resolve the points in `verification.notes`. Then set `status` to `VERIFIED` with `verifiedBy` and `verifiedOn`, and clear or update the notes. The tests check that only verified entries are offered in production, that no source is test data, and that every unverified entry says what to check.
 
 
-## 14. Step 3 plan: saved equipment (proposed)
+## 14. Step 3 plan: saved equipment (approved 2026-12-18)
 
 Step 3 delivers §6: kits saved to the account, recommendations by saved kit or catalogue id, and the screens that use them. It is split into two pull requests: **3a**, the backend, then **3b**, the screens.
 
@@ -306,3 +306,17 @@ Step 3 delivers §6: kits saved to the account, recommendations by saved kit or 
 - Manufacturer mode names (step 4).
 - Editing preferences: the Profile placeholder mentions them, but no plan covers them yet. The placeholder text will say so instead of promising Phase 4.
 - Choosing a focal length per lens in a kit: the existing focal-length control stays as it is.
+
+### 14.5 Step 3a as built
+
+Step 3a delivered §14.2. These details differ from the plan:
+
+| Plan | As built | Why |
+|---|---|---|
+| Recommendations name a kit lens by `lensId` (S7) | `lensIndex`, the lens's position in the kit; default 0 | Kit lenses have no id of their own; the position is what the kit response returns as `index` |
+| Each part a catalogue reference or user-entered, in any mix (S1, §6.1) | A catalogue body takes catalogue lenses that fit it or lenses the user describes; a body the user describes takes only described lenses | There is no mount to check a catalogue lens against on a described body. A catalogue body with a described lens is the common case while the catalogue holds mostly kit lenses: the body's values and format are used, with no crop mode, since the lens's coverage isn't known. |
+| Writes share the existing per-user rate limiter (S2) | Their own allowance, `scenesense.equipment.writes-per-user` (60 an hour) | There was no general per-user limiter, only the analysis allowance, which counts AI calls |
+| The response gains each part's verification status (S7) | The existing `cameraSource` and `lensSource` carry it (`MANUFACTURER_VERIFIED`, `MANUFACTURER_UNVERIFIED`, `USER_INPUT`, `GENERIC`) | No second field saying the same thing |
+| Default kit at most one, enforced in the service (§6.1) | The service, plus a partial unique index on `userId` where `defaultKit` is true | Two requests at the same moment can't both leave a default |
+
+Kit and lens limits and the per-user allowance are configuration (`scenesense.equipment`). The frontend still sends only generic or user-entered equipment; the screens come in step 3b.

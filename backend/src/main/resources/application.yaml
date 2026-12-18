@@ -67,6 +67,12 @@ scenesense:
     per-user:
       capacity: ${ANALYSIS_RATE_LIMIT_PER_USER_PER_HOUR:30}
       period: 1h
+  equipment:
+    max-kits-per-user: 10
+    max-lenses-per-kit: 10
+    writes-per-user:
+      capacity: ${EQUIPMENT_RATE_LIMIT_WRITES_PER_USER_PER_HOUR:60}
+      period: 1h
   catalogue:
     index: ${CATALOGUE_INDEX:photography/catalogue/index.v1.json}
     # Offer entries nobody has checked yet (PHASE-4-PLAN D4): local review only, refused in prod.

@@ -54,6 +54,49 @@ class CatalogueMapperTest {
     return notices.stream().map(Notice::code).toList();
   }
 
+  private static com.scenesense.photography.equipment.LensSpec userLens(String mount) {
+    return new com.scenesense.photography.equipment.LensSpec(
+        "Old prime",
+        com.scenesense.photography.equipment.SpecSource.USER_INPUT,
+        mount,
+        50,
+        50,
+        1.8,
+        1.8,
+        22,
+        com.scenesense.photography.equipment.Stabilisation.UNKNOWN);
+  }
+
+  @Test
+  void aBodyWithTheUsersOwnLensKeepsTheBodysValuesAndFormat() {
+    var body = catalogue.camera("example-full-frame-body", false).orElseThrow();
+    var mount = catalogue.mount(body.mount().lensMount()).orElseThrow();
+    var gear = mapper.profile(body, mount, userLens(mount.id()));
+
+    assertThat(gear.camera().source())
+        .isEqualTo(com.scenesense.photography.equipment.SpecSource.MANUFACTURER_VERIFIED);
+    assertThat(gear.camera().sensorFormat()).isEqualTo(body.sensor().format());
+    assertThat(gear.lens().source())
+        .isEqualTo(com.scenesense.photography.equipment.SpecSource.USER_INPUT);
+    // The lens's coverage isn't known, so the body never crops for it.
+    assertThat(gear.details().cropMode()).isFalse();
+    var r = recommend(gear, null);
+    assertThat(codes(r.assumptions())).doesNotContain("GENERIC_EQUIPMENT", "CROP_MODE");
+  }
+
+  @Test
+  void theUsersOwnLensMustCarryTheBodysMount() {
+    var body = catalogue.camera("example-full-frame-body", false).orElseThrow();
+    var mount = catalogue.mount(body.mount().lensMount()).orElseThrow();
+    org.assertj.core.api.Assertions.assertThatThrownBy(
+            () -> mapper.profile(body, mount, userLens("Not specified")))
+        .isInstanceOf(IllegalArgumentException.class);
+    var compact = catalogue.camera("example-compact", false).orElseThrow();
+    org.assertj.core.api.Assertions.assertThatThrownBy(
+            () -> mapper.profile(compact, mount, userLens(mount.id())))
+        .isInstanceOf(IllegalArgumentException.class);
+  }
+
   @Test
   void aVerifiedPairingIsAManufacturerSpecification() {
     var gear = profile("example-full-frame-body", "example-full-frame-zoom");
