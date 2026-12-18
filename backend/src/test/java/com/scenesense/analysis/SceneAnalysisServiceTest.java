@@ -56,7 +56,13 @@ class SceneAnalysisServiceTest {
   private final RateLimiter rateLimiter = mock(RateLimiter.class);
   private final SceneAnalysisProperties properties =
       new SceneAnalysisProperties(
-          DataSize.ofMegabytes(2), 2048, 256, 20, new RateLimitPolicy(30, Duration.ofHours(1)));
+          DataSize.ofMegabytes(2),
+          2048,
+          256,
+          20,
+          new RateLimitPolicy(30, Duration.ofHours(1)),
+          DataSize.ofKilobytes(40),
+          320);
   private final SceneAnalysisService service =
       new SceneAnalysisService(
           provider,
@@ -88,7 +94,10 @@ class SceneAnalysisServiceTest {
               a.model(),
               a.promptVersion(),
               a.schemaVersion(),
-              a.providerResponseId());
+              a.providerResponseId(),
+              a.note(),
+              a.thumbnail(),
+              a.updatedAt());
         });
   }
 

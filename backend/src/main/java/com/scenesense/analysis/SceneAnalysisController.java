@@ -1,12 +1,11 @@
 package com.scenesense.analysis;
 
 import java.net.URI;
+import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -32,14 +31,12 @@ public class SceneAnalysisController {
   public ResponseEntity<SceneAnalysisResponse> create(
       @AuthenticationPrincipal Jwt jwt,
       @RequestPart(name = "image", required = false) MultipartFile image,
-      @RequestParam(name = "additionalContext", required = false) String additionalContext) {
-    SceneAnalysis analysis = service.create(jwt.getSubject(), image, additionalContext);
+      @RequestParam(name = "additionalContext", required = false) String additionalContext,
+      @RequestPart(name = "thumbnail", required = false) MultipartFile thumbnail,
+      @RequestParam(name = "keepThumbnail", defaultValue = "false") boolean keepThumbnail) {
+    SceneAnalysis analysis =
+        service.create(jwt.getSubject(), image, additionalContext, thumbnail, keepThumbnail);
     return ResponseEntity.created(URI.create("/api/v1/scene-analyses/" + analysis.id()))
-        .body(SceneAnalysisResponse.from(analysis));
-  }
-
-  @GetMapping("/{id}")
-  public SceneAnalysisResponse get(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
-    return SceneAnalysisResponse.from(service.get(jwt.getSubject(), id));
+        .body(SceneAnalysisResponse.from(analysis, List.of()));
   }
 }

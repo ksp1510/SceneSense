@@ -4,6 +4,14 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 7 step 7a, history (backend)
+
+- `GET /scene-analyses`: the user's analyses, newest first, with cursor paging, a favourites filter and saved counts. `GET /scene-analyses/{id}` adds the note, whether a thumbnail was kept and the saved recommendations.
+- Notes on an analysis; a thumbnail kept only when the user chooses to (`keepThumbnail`), served privately and removable.
+- Saved recommendations: the server runs the engine and stores the request and response as shown; favourites; feedback (FR-09 outcomes, stored for review only).
+- Deletion: one analysis with everything attached, one saved recommendation, or all history; cost records are kept but unlinked. Deletion is never rate-limited.
+- New collection `saved_recommendations`; `HISTORY_RATE_LIMIT_WRITES_PER_USER_PER_HOUR`.
+
 ### Added: Phase 4 step 4, manufacturer names
 
 - A recommendation for a catalogue camera shows the maker's own name for the shooting mode, focus mode and metering mode ("On your camera: Av"), with its source. Generic and user-entered cameras keep the neutral terms.

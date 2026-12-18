@@ -96,6 +96,8 @@ Content type: `multipart/form-data`. Synchronous: the response arrives when the 
 |---|---|
 | `image` | Required. JPEG only, detected from the bytes (the declared type is ignored). At most 2 MB, at most 2048 px on the long edge, at least 256 px on the short edge, and fully decodable. |
 | `additionalContext` | Optional description of the scene, at most 500 characters. Treated as untrusted context by the model. |
+| `thumbnail` | Optional small JPEG of the frame, kept in the user's history (PHASE-7-PLAN H4). Accepted only with `keepThumbnail=true`. At most 40 KB and 320 px on the long edge, checked like `image`. Checked before the model is called. |
+| `keepThumbnail` | `true` only when the user chose to keep a thumbnail for this analysis. Default `false`; `true` without a `thumbnail` part is a 400. |
 
 Limited to 30 analyses per user per hour (`ANALYSIS_RATE_LIMIT_PER_USER_PER_HOUR`).
 
@@ -108,6 +110,9 @@ Response `201 Created`, with `Location: /api/v1/scene-analyses/{id}`:
   "schemaVersion": "scene-facts.v1",
   "additionalContext": "Kids playing football",
   "image": { "width": 1536, "height": 1152 },
+  "note": null,
+  "hasThumbnail": false,
+  "savedRecommendations": [],
   "facts": {
     "imageQuality": { "usable": true, "issues": [] },
     "sceneCategory": "LANDSCAPE",
@@ -143,7 +148,86 @@ Response `201 Created`, with `Location: /api/v1/scene-analyses/{id}`:
 
 Returns one analysis in the same shape. Only its owner can read it: anyone else gets `404 RESOURCE_NOT_FOUND`, the same as for an id that doesn't exist.
 
-Listing and deleting analyses arrive with history (Phase 7).
+- `note`: the user's note, or null.
+- `hasThumbnail`: whether a thumbnail was kept with consent; fetch it from `/thumbnail`.
+- `savedRecommendations`: the recommendations the user saved for this scene, newest first, without their snapshots: `{ "id", "createdAt", "intent", "equipmentLabel", "engineVersion", "favourite", "hasFeedback" }`.
+
+## History
+
+The caller's analyses and saved recommendations (Phase 7, [PHASE-7-PLAN](PHASE-7-PLAN.md)). Sign-in required; another user's analysis or saved recommendation is 404 for every method. Saving, notes, stars and feedback share a per-user allowance (`HISTORY_RATE_LIMIT_WRITES_PER_USER_PER_HOUR`, default 60; over it, 429 `RATE_LIMITED` with `Retry-After`). **Deletion is never limited.**
+
+### GET /scene-analyses
+
+History, newest first. Query: `limit` (1–50, default 20), `cursor` (from the previous page's `nextCursor`), `favourites=true` (only analyses with a starred saved recommendation).
+
+```json
+{
+  "items": [
+    { "id": "…", "createdAt": "2026-12-16T10:00:00Z", "sceneCategory": "LANDSCAPE", "primarySubject": "Snow-capped mountain range",
+      "hasThumbnail": true, "noteExcerpt": "Golden hour on the ridge", "savedCount": 2, "favouriteCount": 1 }
+  ],
+  "nextCursor": "MTc2NTg…",
+  "total": 23
+}
+```
+
+`nextCursor` is null on the last page; `noteExcerpt` is the first 120 characters. A cursor that can't be read is 400 with `details[0].field` = `cursor`.
+
+### PUT /scene-analyses/{id}/note
+
+`{ "note": "…" }`, trimmed, at most 1,000 characters; blank or null clears it. Returns the analysis as `GET /scene-analyses/{id}`.
+
+### GET /scene-analyses/{id}/thumbnail
+
+The thumbnail JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-cache, private`). 404 when none was kept. It needs the bearer token, so a browser fetches it and shows it from a blob URL.
+
+### DELETE /scene-analyses/{id}/thumbnail
+
+Removes the thumbnail. `204`.
+
+### DELETE /scene-analyses/{id}
+
+Deletes the analysis with its saved recommendations, note, feedback and thumbnail. Usage records for its cost stay, without the link to it. `204`.
+
+### DELETE /scene-analyses?confirm=all
+
+Deletes all of the caller's analyses and saved recommendations. Without `confirm=all`: 400. `204`.
+
+### POST /saved-recommendations
+
+Keeps a recommendation. The body is the same as `POST /recommendations`; the server runs the engine for it and stores the request and the response it produced, so a client can't store settings of its own. Errors are those of `POST /recommendations`, plus 409 `CONFLICT` at 50 saved recommendations for one analysis.
+
+Response `201 Created`, with `Location: /api/v1/saved-recommendations/{id}`:
+
+```json
+{
+  "id": "…", "sceneAnalysisId": "…", "createdAt": "…", "updatedAt": "…",
+  "favourite": false, "intent": "BALANCED",
+  "equipmentLabel": "Canon EOS R6 Mark II with Canon RF24-105mm F4-7.1 IS STM",
+  "engineVersion": "photography-engine.v1",
+  "request": { "sceneAnalysisId": "…", "intent": "BALANCED", "focalLengthMm": null, "meterReading": null, "equipment": { … } },
+  "recommendation": { … as POST /recommendations returned it when saved … },
+  "feedback": null
+}
+```
+
+The snapshot is never recalculated: getting settings again uses today's engine through `POST /recommendations`.
+
+### GET /saved-recommendations/{id}
+
+One saved recommendation, as above.
+
+### PUT /saved-recommendations/{id}/favourite
+
+`{ "favourite": true }`. Returns the saved recommendation.
+
+### PUT /saved-recommendations/{id}/feedback
+
+`{ "outcomes": ["TOO_DARK", "TOO_MUCH_NOISE"], "comment": "Indoors" }`. `outcomes`: one or more of `WORKED`, `TOO_BRIGHT`, `TOO_DARK`, `SUBJECT_BLURRY`, `BACKGROUND_NOT_BLURRED_ENOUGH`, `SUBJECT_OUT_OF_FOCUS`, `TOO_MUCH_NOISE`; `WORKED` can't be combined with another. `comment`: optional, at most 500 characters. Replaces any earlier feedback. Feedback is stored for review and never changes recommendations. Returns the saved recommendation.
+
+### DELETE /saved-recommendations/{id}
+
+`204`.
 
 ## Recommendations
 

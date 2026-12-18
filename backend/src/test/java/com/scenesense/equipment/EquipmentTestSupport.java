@@ -113,6 +113,9 @@ final class EquipmentTestSupport {
                 "test-model",
                 "scene-analysis.v1",
                 "scene-facts.v1",
+                null,
+                null,
+                null,
                 null))
         .id();
   }

@@ -58,5 +58,8 @@ public abstract class IntegrationTest {
     mongo.remove(
         new org.springframework.data.mongodb.core.query.Query(),
         com.scenesense.equipment.UserEquipment.class);
+    mongo.remove(
+        new org.springframework.data.mongodb.core.query.Query(),
+        com.scenesense.history.SavedRecommendation.class);
   }
 }

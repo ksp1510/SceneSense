@@ -4,6 +4,7 @@ import com.scenesense.analysis.AiUsageRecord;
 import com.scenesense.analysis.SceneAnalysis;
 import com.scenesense.auth.RefreshToken;
 import com.scenesense.equipment.UserEquipment;
+import com.scenesense.history.SavedRecommendation;
 import com.scenesense.users.User;
 import java.time.Duration;
 import org.slf4j.Logger;
@@ -90,6 +91,19 @@ public class IndexInitializer implements ApplicationRunner {
             .unique()
             .partial(PartialIndexFilter.of(Criteria.where("defaultKit").is(true)))
             .named("ux_user_equipment_user_default"));
+    var savedRecommendations = mongoTemplate.indexOps(SavedRecommendation.class);
+    savedRecommendations.createIndex(
+        new Index()
+            .on("userId", Sort.Direction.ASC)
+            .on("sceneAnalysisId", Sort.Direction.ASC)
+            .on("createdAt", Sort.Direction.DESC)
+            .named("ix_saved_recommendations_user_analysis"));
+    savedRecommendations.createIndex(
+        new Index()
+            .on("userId", Sort.Direction.ASC)
+            .on("favourite", Sort.Direction.ASC)
+            .on("createdAt", Sort.Direction.DESC)
+            .named("ix_saved_recommendations_user_favourite"));
     log.info("MongoDB indexes verified");
   }
 }

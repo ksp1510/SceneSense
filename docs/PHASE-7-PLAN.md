@@ -1,6 +1,6 @@
 # SceneSense: Phase 7 plan (history and feedback)
 
-**Status:** proposed 2026-12-18; awaiting the owner's approval of H1–H9.
+**Status:** approved by the owner on 2026-12-18, including H1–H9. Step 7a (history backend) implemented on 2026-12-18; see §10.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §6 (History, screen 12) and §9 (camera privacy); [PRD](PRD.md) §3.F, FR-08, FR-09; [TDD](TDD.md) §10 (endpoints), §14 (data privacy), Phase 7; [DATABASE-SCHEMA](DATABASE-SCHEMA.md) (`scene_analyses`, `ai_usage`).
 
 ## 1. Goal and scope
@@ -134,3 +134,20 @@ API-SPECIFICATION, DATABASE-SCHEMA, ARCHITECTURE, UI-DESIGN-GUIDE, TESTING-STRAT
 | Users believe deleted data lingers in backups | Privacy copy says deletion is immediate in the app; backups follow Atlas's schedule (stated in DEPLOYMENT) |
 | Snapshots diverge from today's engine and confuse users | The saved view says when it was saved and flags a changed engine version (§5) |
 | Feedback is mistaken for automatic learning | Copy says feedback helps improve SceneSense, not that it changes the next result (H8) |
+
+## 10. Step 7a as built
+
+Step 7a delivered §3 and §4. These details differ from the plan or add to it:
+
+| Plan | As built | Why |
+|---|---|---|
+| `POST /saved-recommendations` takes `{ sceneAnalysisId, request }` | It takes the same body as `POST /recommendations` | One request shape for both; the analysis id is already in it |
+| A write allowance for history writes (H9) | Saving, notes, stars and feedback share it; **deletions are never limited** | A user must always be able to remove their data (H6) |
+| Feedback outcomes as checkboxes (H8) | `WORKED` can't be combined with a problem outcome | The combination contradicts itself |
+| — | The history list gives `total`, for "Delete all (23)" and the empty state | The confirmation names what goes (H6) |
+| — | `GET /scene-analyses/{id}` moved from the analysis controller to the history controller | It now assembles the note and saved summaries; creating an analysis stays in `analysis` |
+
+The thumbnail is checked like the frame (JPEG signature, full decode) with its own limits: at most 40 KB, at most 320 px on the long edge, at least 16 px on the short edge. Because it needs the bearer token, the web app will fetch it and show it from a blob URL (step 7b).
+
+Tests: `HistoryIT` (10), `HistoryLimitsIT` (1), two new thumbnail tests in `SceneAnalysisIT`, the new indexes in `HealthIT`. Full backend run: 284 unit and 84 integration tests pass.
+

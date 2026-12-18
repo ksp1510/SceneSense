@@ -21,7 +21,9 @@ class ImageValidatorTest {
               2048,
               256,
               500,
-              new RateLimitPolicy(30, Duration.ofHours(1))));
+              new RateLimitPolicy(30, Duration.ofHours(1)),
+              DataSize.ofKilobytes(40),
+              320));
 
   private static MockMultipartFile file(byte[] bytes, String contentType) {
     return new MockMultipartFile("image", "frame.jpg", contentType, bytes);

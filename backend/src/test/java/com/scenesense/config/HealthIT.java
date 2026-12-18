@@ -69,5 +69,9 @@ class HealthIT extends IntegrationTest {
           assertThat(i.isUnique()).isTrue();
           assertThat(i.getPartialFilterExpression()).contains("defaultKit");
         });
+    assertThat(mongo.indexOps(com.scenesense.history.SavedRecommendation.class).getIndexInfo())
+        .extracting(i -> i.getName())
+        .contains(
+            "ix_saved_recommendations_user_analysis", "ix_saved_recommendations_user_favourite");
   }
 }
