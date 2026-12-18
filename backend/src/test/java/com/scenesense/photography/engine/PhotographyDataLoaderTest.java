@@ -52,8 +52,21 @@ class PhotographyDataLoaderTest {
   }
 
   @Test
-  void unconfiguredIntentsAreRefused() {
+  void everyIntentIsConfigured() {
     IntentCatalog catalog = loader.intents();
+    for (CreativeIntent intent : CreativeIntent.values()) {
+      assertThat(catalog.isConfigured(intent)).as(intent.name()).isTrue();
+      assertThat(catalog.get(intent).intentId()).isEqualTo(intent);
+    }
+  }
+
+  @Test
+  void aCatalogueWithoutAnIntentRefusesIt() {
+    IntentCatalog catalog =
+        loader.intents(
+            List.of(
+                "photography/intents/balanced.v1.json",
+                "photography/intents/maximum-sharpness.v1.json"));
     var unconfigured =
         EnumSet.complementOf(EnumSet.of(CreativeIntent.BALANCED, CreativeIntent.MAXIMUM_SHARPNESS));
 

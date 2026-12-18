@@ -9,6 +9,7 @@ import java.util.List;
  * stays interpretable after any of them change.
  *
  * @param priorities the intent's weights after the scene's adaptive rules
+ * @param shutterTarget a blur intent's target shutter speed; null for other intents
  * @param meteredExposure the meter reading it was solved from; null without one
  * @param warnings shown before the settings; the first is the most important
  */
@@ -20,6 +21,7 @@ public record Recommendation(
     Priorities priorities,
     List<SettingRecommendation> settings,
     ShutterFloor shutterFloor,
+    ShutterTarget shutterTarget,
     MeteredExposure meteredExposure,
     List<Notice> warnings,
     List<Notice> assumptions,

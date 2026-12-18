@@ -53,6 +53,19 @@ public record ShotConditions(
     challenges = Collections.unmodifiableSet(copy);
   }
 
+  /** The same scene, planned for different movement (an intent's assumption). */
+  public ShotConditions withMotion(Motion planned) {
+    return new ShotConditions(
+        category,
+        subjectKind,
+        distance,
+        planned,
+        reportedMotion,
+        lightSource,
+        challenges,
+        imageUsable);
+  }
+
   /** People and animals: never perfectly still. */
   public boolean livingSubject() {
     return LIVING_SUBJECTS.contains(subjectKind);

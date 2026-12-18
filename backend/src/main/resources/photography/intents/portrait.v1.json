@@ -1,0 +1,34 @@
+{
+  "intentId": "PORTRAIT",
+  "version": 1,
+  "name": "Portrait",
+  "description": "A person sharp at the eyes, separated from the background, with natural skin tones.",
+  "isDefault": false,
+  "priorities": {
+    "subjectSharpness": 0.30,
+    "exposurePreservation": 0.20,
+    "depthOfField": 0.25,
+    "noiseControl": 0.15,
+    "naturalColor": 0.10
+  },
+  "adaptiveRules": [
+    { "condition": "HIGH_DYNAMIC_RANGE", "multiply": { "EXPOSURE_PRESERVATION": 1.3 }, "reason": "Bright backgrounds behind a face clip easily." },
+    { "condition": "LOW_LIGHT", "multiply": { "SUBJECT_SHARPNESS": 1.2 }, "reason": "In low light a sharp face matters more than a little noise." }
+  ],
+  "apertureStrategy": "INTENT_TARGET",
+  "apertureTarget": { "fNumber": 2.8, "largeSensorFNumber": null, "groupFNumber": 5.6 },
+  "apertureReason": "f/2.8 blurs the background while keeping both eyes sharp at head-and-shoulders distance; a group needs f/5.6 so every face is sharp. Never wider than the lens allows.",
+  "shakeMultiplier": 1.0,
+  "motionFloorMultiplier": 1.0,
+  "assumedMinimumMotion": null,
+  "iso": { "ceilingStops": 2, "movingSubjectCeilingStops": 3, "lowLightCeilingStops": 3 },
+  "allowApertureOpening": false,
+  "prefersTripod": false,
+  "preferences": { "exposureMode": null, "focusMode": null, "focusAreas": [] },
+  "whenTooBright": "STOP_DOWN",
+  "blurTargets": null,
+  "sceneFit": { "anyOf": ["PERSON_SUBJECT", "ANIMAL_SUBJECT"], "notice": "No person or animal was detected, so the main subject is treated as the portrait subject." },
+  "advice": [
+    { "code": "PORTRAIT_LIGHT", "message": "Turn the person towards soft light, such as a window or open shade, and keep the background further away than they are from you." }
+  ]
+}

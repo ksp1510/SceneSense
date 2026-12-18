@@ -121,7 +121,7 @@ test("recommends camera settings, then exact ones from the meter reading", async
   await expect(page.getByRole("heading", { name: "Scene analysis" })).toBeFocused();
 
   await page.getByLabel("Your equipment").selectOption("aps-c-kit-zoom");
-  await expect(page.getByRole("radio", { name: /Balanced/ })).toBeChecked();
+  await expect(page.getByLabel("Creative intent")).toHaveValue("BALANCED");
   await page.getByRole("button", { name: "Get camera settings" }).click();
 
   const shutter = page.getByRole("article", { name: "Shutter speed" });

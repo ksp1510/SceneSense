@@ -12,6 +12,8 @@ import com.scenesense.photography.exposure.Stop;
  * @param floorUnreachable even at maximum ISO and aperture, the shutter is slower than motion needs
  * @param exposureShortfallThirds positive: too bright for the equipment (ND filter needed);
  *     negative: too dark (beyond the slowest shutter speed)
+ * @param ndFilterStops the neutral density filter, in whole stops, these settings assume; 0 for
+ *     none. The shutter speed already allows for a filter stronger than strictly needed
  */
 public record ExposureSolution(
     Stop aperture,
@@ -21,4 +23,5 @@ public record ExposureSolution(
     boolean isoAboveIntentCeiling,
     boolean apertureOpenedForShutter,
     boolean floorUnreachable,
-    int exposureShortfallThirds) {}
+    int exposureShortfallThirds,
+    int ndFilterStops) {}

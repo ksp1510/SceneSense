@@ -1,0 +1,33 @@
+{
+  "intentId": "BOKEH",
+  "version": 1,
+  "name": "Bokeh",
+  "description": "The subject sharp against a soft, blurred background: the widest aperture, kept even in bright light.",
+  "isDefault": false,
+  "priorities": {
+    "subjectSharpness": 0.25,
+    "exposurePreservation": 0.20,
+    "depthOfField": 0.35,
+    "noiseControl": 0.15,
+    "naturalColor": 0.05
+  },
+  "adaptiveRules": [
+    { "condition": "HIGH_DYNAMIC_RANGE", "multiply": { "EXPOSURE_PRESERVATION": 1.3 }, "reason": "Bright backgrounds clip easily at wide apertures." }
+  ],
+  "apertureStrategy": "WIDE_OPEN",
+  "apertureTarget": null,
+  "apertureReason": "The widest aperture gives the shallowest depth of field and the softest background. It stays wide even in bright light: an ND filter takes away the extra light instead.",
+  "shakeMultiplier": 1.0,
+  "motionFloorMultiplier": 1.0,
+  "assumedMinimumMotion": null,
+  "iso": { "ceilingStops": 1, "movingSubjectCeilingStops": 3, "lowLightCeilingStops": 3 },
+  "allowApertureOpening": false,
+  "prefersTripod": false,
+  "preferences": { "exposureMode": null, "focusMode": null, "focusAreas": [] },
+  "whenTooBright": "KEEP_APERTURE",
+  "blurTargets": null,
+  "sceneFit": { "anyOf": ["NEAR_SUBJECT"], "notice": "The subject looks far away or the scene is a landscape: at a distance even the widest aperture blurs the background only a little." },
+  "advice": [
+    { "code": "BOKEH_DISTANCE", "message": "For more background blur: get closer to the subject, use the longest focal length, and keep the background far behind the subject." }
+  ]
+}

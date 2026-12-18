@@ -30,7 +30,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The engine at the edges of what the API accepts (PHASE-5-PLAN §6.2): every scene category and
- * subject, both intents, with and without meter readings, on generic profiles and on unusual
+ * subject, every intent, with and without meter readings, on generic profiles and on unusual
  * user-entered equipment. Nothing may throw, and every fixed exposure value must be within the
  * equipment's limits (or be marked unsupported).
  */
@@ -67,8 +67,7 @@ class EngineEdgeCasesTest {
                 .light(lights[index % lights.length])
                 .build();
         for (EquipmentProfile gear : equipment) {
-          for (CreativeIntent intent :
-              List.of(CreativeIntent.BALANCED, CreativeIntent.MAXIMUM_SHARPNESS)) {
+          for (CreativeIntent intent : CreativeIntent.values()) {
             for (MeterReading meter : METER_READINGS) {
               String context =
                   "%s/%s on %s + %s, %s, meter %s"
@@ -92,7 +91,7 @@ class EngineEdgeCasesTest {
         }
       }
     }
-    assertThat(runs).isGreaterThan(10_000);
+    assertThat(runs).isGreaterThan(50_000);
   }
 
   private static void checkWithinLimits(Recommendation r, EquipmentProfile gear, String context) {
@@ -135,6 +134,10 @@ class EngineEdgeCasesTest {
       }
     }
     assertThat(r.setting(Setting.SHUTTER_SPEED)).as(context).isNotNull();
+    // ADR-0005: no meter reading, no shutter speed, whatever the intent.
+    if (r.meteredExposure() == null) {
+      assertThat(r.setting(Setting.SHUTTER_SPEED).code()).as(context).isNull();
+    }
   }
 
   private static void iso(double value, CameraSpec camera, String context) {
@@ -160,7 +163,7 @@ class EngineEdgeCasesTest {
   }
 
   /** User-entered equipment the API accepts, at its edges. */
-  private static List<EquipmentProfile> unusualEquipment() {
+  static List<EquipmentProfile> unusualEquipment() {
     return List.of(
         // 1-inch body: the diffraction cap (about f/5.9) is wider than the lens's long end.
         gear(

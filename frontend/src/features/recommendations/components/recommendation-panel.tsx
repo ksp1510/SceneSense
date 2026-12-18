@@ -81,25 +81,14 @@ export function RecommendationPanel({ sceneAnalysisId }: { sceneAnalysisId: stri
         )}
 
         {intents.data && intents.data.length > 0 ? (
-          <fieldset className="grid gap-2">
-            <legend className="mb-1 text-sm font-medium">Creative intent</legend>
-            {intents.data.map((i) => (
-              <label key={i.id} className="flex items-start gap-2 text-sm">
-                <input
-                  type="radio"
-                  name={`${ids}-intent`}
-                  value={i.id}
-                  checked={selectedIntent === i.id}
-                  onChange={() => setIntent(i.id)}
-                  className="mt-1"
-                />
-                <span>
-                  <span className="font-medium">{i.name}</span>
-                  <span className="block text-muted-foreground">{i.description}</span>
-                </span>
-              </label>
-            ))}
-          </fieldset>
+          <SelectField
+            id={`${ids}-intent`}
+            label="Creative intent"
+            options={intents.data.map((i) => ({ value: i.id, label: i.name }))}
+            value={selectedIntent ?? ""}
+            onChange={(e) => setIntent(e.target.value)}
+            hint={intents.data.find((i) => i.id === selectedIntent)?.description}
+          />
         ) : null}
 
         {isZoom && range ? (

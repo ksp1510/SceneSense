@@ -1,8 +1,12 @@
 package com.scenesense.photography.engine;
 
 import com.scenesense.analysis.scene.SceneFacts.Challenge;
+import com.scenesense.analysis.scene.SceneFacts.Distance;
 import com.scenesense.analysis.scene.SceneFacts.LightSource;
+import com.scenesense.analysis.scene.SceneFacts.Motion;
 import com.scenesense.analysis.scene.SceneFacts.SceneCategory;
+import com.scenesense.analysis.scene.SceneFacts.SubjectKind;
+import com.scenesense.photography.engine.ExposurePlan.BlurKind;
 import com.scenesense.photography.engine.ExposurePlan.SubjectLimit;
 import com.scenesense.photography.equipment.CameraSpec;
 import com.scenesense.photography.equipment.ExposureMode;
@@ -16,6 +20,8 @@ import com.scenesense.photography.intent.IntentCatalog;
 import com.scenesense.photography.intent.IntentProfile;
 import com.scenesense.photography.intent.IntentProfile.ApertureStrategy;
 import com.scenesense.photography.intent.IntentProfile.Condition;
+import com.scenesense.photography.intent.IntentProfile.FitCondition;
+import com.scenesense.photography.intent.IntentProfile.WhenTooBright;
 import com.scenesense.photography.intent.Priorities;
 import com.scenesense.photography.intent.Priorities.Priority;
 import com.scenesense.photography.model.Alternative;
@@ -29,6 +35,7 @@ import com.scenesense.photography.model.Setting;
 import com.scenesense.photography.model.SettingRecommendation;
 import com.scenesense.photography.model.SettingStatus;
 import com.scenesense.photography.model.ShutterFloor;
+import com.scenesense.photography.model.ShutterTarget;
 import com.scenesense.photography.model.WhiteBalance;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -67,18 +74,28 @@ public final class PhotographyEngine {
   }
 
   public Recommendation recommend(RecommendationRequest request) {
-    ShotConditions scene = SceneFactsAdapter.adapt(request.facts());
     IntentProfile intent =
         request.intent() == null ? intents.defaultProfile() : intents.get(request.intent());
+    ShotConditions scene = SceneFactsAdapter.adapt(request.facts());
+    // An intent may plan for more movement than the frame shows (animals, sudden action).
+    Motion assumed = intent.assumedMinimumMotion();
+    boolean motionAssumedByIntent = assumed != null && scene.motion().compareTo(assumed) < 0;
+    if (motionAssumedByIntent) {
+      scene = scene.withMotion(assumed);
+    }
     Priorities priorities = adaptPriorities(intent, scene);
     ResolvedEquipment gear =
         ResolvedEquipment.resolve(request.equipment(), request.focalLengthMm(), heuristics);
     ExposurePlan plan = planner.plan(intent, scene, gear);
     MeterReading reading = request.meterReading();
     ExposureSolution solution =
-        reading == null ? null : ExposureSolver.solve(reading, intent, plan, gear);
+        reading == null
+            ? null
+            : intent.blurIntent()
+                ? ExposureSolver.solveForBlur(reading, plan, gear)
+                : ExposureSolver.solve(reading, intent, plan, gear);
 
-    var builder = new Builder(intent, scene, gear, plan, solution);
+    var builder = new Builder(intent, scene, gear, plan, solution, motionAssumedByIntent);
     List<SettingRecommendation> settings =
         List.of(
             builder.shootingMode(),
@@ -92,9 +109,11 @@ public final class PhotographyEngine {
             builder.compensation());
     List<Notice> advice = builder.equipmentAdvice();
     List<Alternative> alternatives =
-        reading == null
-            ? builder.stopAlternatives()
-            : rankedAlternatives(reading, intent, priorities, plan, gear, solution);
+        intent.blurIntent()
+            ? builder.blurAlternatives()
+            : reading == null
+                ? builder.stopAlternatives()
+                : rankedAlternatives(reading, intent, priorities, plan, gear, solution);
 
     MeteredExposure metered =
         reading == null
@@ -117,6 +136,7 @@ public final class PhotographyEngine {
         priorities,
         settings,
         builder.shutterFloor(),
+        builder.shutterTarget(),
         metered,
         builder.warnings,
         builder.assumptions(),
@@ -141,6 +161,31 @@ public final class PhotographyEngine {
       case DEPTH_SCENE -> scene.depthScene();
       case LOW_LIGHT -> scene.lowLight();
       case HIGH_DYNAMIC_RANGE -> scene.highDynamicRange();
+    };
+  }
+
+  /** Whether the scene is one the intent is meant for (CREATIVE-INTENTS §2 E6). */
+  static boolean fits(IntentProfile intent, ShotConditions scene) {
+    return intent.sceneFit() == null
+        || intent.sceneFit().anyOf().stream().anyMatch(c -> holds(c, scene));
+  }
+
+  private static boolean holds(FitCondition condition, ShotConditions scene) {
+    boolean landscape =
+        EnumSet.of(SceneCategory.LANDSCAPE, SceneCategory.CITYSCAPE, SceneCategory.ARCHITECTURE)
+            .contains(scene.category());
+    return switch (condition) {
+      case LANDSCAPE_SCENE -> landscape;
+      case PERSON_SUBJECT ->
+          EnumSet.of(SubjectKind.PERSON, SubjectKind.PEOPLE).contains(scene.subjectKind())
+              || EnumSet.of(SceneCategory.PORTRAIT, SceneCategory.GROUP).contains(scene.category());
+      case ANIMAL_SUBJECT ->
+          EnumSet.of(SubjectKind.ANIMAL, SubjectKind.BIRD).contains(scene.subjectKind())
+              || EnumSet.of(SceneCategory.WILDLIFE, SceneCategory.PET).contains(scene.category());
+      case LOW_LIGHT -> scene.lowLight();
+      case MOVING_SUBJECT -> scene.reportedMotion() != Motion.STATIONARY;
+      case NEAR_SUBJECT ->
+          !landscape && scene.distance() != Distance.FAR && scene.distance() != Distance.VERY_FAR;
     };
   }
 
@@ -250,6 +295,7 @@ public final class PhotographyEngine {
     private final ExposureSolution solution;
     private final CameraSpec camera;
     private final Set<EvidenceSource> equipment;
+    private final boolean motionAssumedByIntent;
     private final List<Notice> warnings = new ArrayList<>();
 
     Builder(
@@ -257,8 +303,10 @@ public final class PhotographyEngine {
         ShotConditions scene,
         ResolvedEquipment gear,
         ExposurePlan plan,
-        ExposureSolution solution) {
+        ExposureSolution solution,
+        boolean motionAssumedByIntent) {
       this.intent = intent;
+      this.motionAssumedByIntent = motionAssumedByIntent;
       this.scene = scene;
       this.gear = gear;
       this.plan = plan;
@@ -320,6 +368,9 @@ public final class PhotographyEngine {
                 "At %s the photograph will blur if hand-held. Use a tripod or a steady support."
                     .formatted(solution.shutter().display())));
       }
+      if (solution.ndFilterStops() > 0) {
+        warnings.add(new Notice("ND_FILTER_NEEDED", ndWarning()));
+      }
       if (solution.exposureShortfallThirds() > 0) {
         warnings.add(
             new Notice(
@@ -337,6 +388,10 @@ public final class PhotographyEngine {
 
     List<Notice> assumptions() {
       List<Notice> notes = new ArrayList<>();
+      boolean fits = fits(intent, scene);
+      if (!fits) {
+        notes.add(new Notice("INTENT_SCENE_MISMATCH", intent.sceneFit().notice()));
+      }
       if (gear.focalLengthAssumed()) {
         notes.add(
             new Notice(
@@ -351,7 +406,15 @@ public final class PhotographyEngine {
                 "Between the ends of this zoom, the maximum aperture is taken as the long-end value (%s), because manufacturers don't publish the values in between. Your camera may allow slightly wider."
                     .formatted(gear.maximumAperture().display())));
       }
-      if (scene.motionRaised()) {
+      if (motionAssumedByIntent) {
+        if (fits) {
+          notes.add(
+              new Notice(
+                  "INTENT_ASSUMES_MOVEMENT",
+                  "%s plans for at least %s movement whatever the frame shows, so a sudden movement doesn't blur the photograph."
+                      .formatted(intent.name(), scene.motion().name().toLowerCase())));
+        }
+      } else if (scene.motionRaised()) {
         notes.add(
             new Notice(
                 "MOVEMENT_ASSUMED_FASTER",
@@ -406,6 +469,58 @@ public final class PhotographyEngine {
       };
     }
 
+    /** A blur intent's target shutter speed (CREATIVE-INTENTS §2 E5); null for other intents. */
+    ShutterTarget shutterTarget() {
+      Stop target = plan.shutterTarget();
+      if (target == null) {
+        return null;
+      }
+      var blur =
+          switch (plan.blurKind()) {
+            case PANNING -> intent.blurTargets().panning();
+            case FLOWING -> intent.blurTargets().flowing();
+            case NIGHT_LIGHTS -> intent.blurTargets().nightLights();
+          };
+      String how =
+          switch (plan.blurKind()) {
+            case PANNING ->
+                " Follow the subject smoothly through the shot. Slower streaks the background more but makes a sharp subject harder.";
+            case FLOWING, NIGHT_LIGHTS ->
+                " Slower gives smoother blur and needs a tripod; faster keeps more texture.";
+          };
+      String limit =
+          target.equals(Stop.nearestShutter(blur.seconds()))
+              ? ""
+              : " This camera's range limits it to %s.".formatted(target.display());
+      return new ShutterTarget(
+          target.label(),
+          target.display(),
+          ShutterTarget.Kind.valueOf(plan.blurKind().name()),
+          blur.reason() + how + limit);
+    }
+
+    private String ndWarning() {
+      int n = solution.ndFilterStops();
+      String filter =
+          "a neutral density filter of %d %s%s"
+              .formatted(n, n == 1 ? "stop" : "stops", n <= 20 ? " (ND%d)".formatted(1 << n) : "");
+      return intent.blurIntent()
+          ? "Too bright for %s even at %s: these settings assume %s on the lens. Without one, the shutter speed must be about %d %s faster, with less blur."
+              .formatted(
+                  plan.shutterTarget().display(),
+                  solution.aperture().display(),
+                  filter,
+                  n,
+                  n == 1 ? "stop" : "stops")
+          : "Too bright for %s even at %s: these settings assume %s on the lens. Without one, narrow the aperture by about %d %s, which gives more depth of field."
+              .formatted(
+                  solution.aperture().display(),
+                  gear.fastestShutter().display(),
+                  filter,
+                  n,
+                  n == 1 ? "stop" : "stops");
+    }
+
     ShutterFloor shutterFloor() {
       boolean motion = plan.floorFromMotion();
       Stop tripodLimit = motion ? null : plan.motionFloor();
@@ -455,13 +570,25 @@ public final class PhotographyEngine {
                   ExposureMode.MANUAL,
                   ExposureMode.PROGRAM,
                   ExposureMode.SHUTTER_PRIORITY);
+      ExposureMode preferred = intent.preferences().exposureMode();
+      if (preferred != null) {
+        List<ExposureMode> withPreferred = new ArrayList<>(List.of(preferred));
+        preference.stream().filter(m -> m != preferred).forEach(withPreferred::add);
+        preference = withPreferred;
+      }
       ExposureMode mode = first(preference, camera.exposureModes());
+      boolean intentShutterFirst =
+          preferred == ExposureMode.SHUTTER_PRIORITY && mode == ExposureMode.SHUTTER_PRIORITY;
       String reason =
           switch (mode) {
             case APERTURE_PRIORITY ->
                 "You set the aperture for the depth of field this photograph needs, and the camera sets the shutter speed from its meter.";
             case SHUTTER_PRIORITY ->
-                "The subject is moving fast, so the shutter speed matters most. You set it, and the camera chooses the aperture.";
+                intentShutterFirst && intent.blurIntent()
+                    ? "The shutter speed creates the blur, so you set it, and the camera chooses the aperture."
+                    : intentShutterFirst && !scene.fastMoving()
+                        ? "Freezing movement depends on the shutter speed, so you set it, and the camera chooses the aperture."
+                        : "The subject is moving fast, so the shutter speed matters most. You set it, and the camera chooses the aperture.";
             case MANUAL ->
                 "You control aperture, shutter speed and ISO directly. Use the camera's meter to set the exposure.";
             case PROGRAM ->
@@ -475,7 +602,9 @@ public final class PhotographyEngine {
                       intent.prefersTripod() && !plan.floorFromMotion()
                           ? "use a tripod"
                           : "raise ISO")
-              : "Check the exposure on the histogram after the first shot.";
+              : intentShutterFirst && intent.blurIntent()
+                  ? "If the camera can't narrow the aperture enough and the exposure is too bright, add a neutral density filter."
+                  : "Check the exposure on the histogram after the first shot.";
       return fixed(
           Setting.SHOOTING_MODE,
           mode.name(),
@@ -505,6 +634,14 @@ public final class PhotographyEngine {
         reason =
             "Most lenses are sharpest about two stops narrower than their widest aperture, and %s also gives the depth this scene needs."
                 .formatted(aperture.display());
+      } else if (intent.apertureReason() != null) {
+        reason = intent.apertureReason();
+        if (intent.apertureStrategy() == ApertureStrategy.INTENT_TARGET
+            && plan.intendedAperture().compareTo(gear.maximumAperture()) < 0) {
+          reason +=
+              " This lens opens only to %s here, so that's the closest."
+                  .formatted(gear.maximumAperture().display());
+        }
       } else {
         reason = heuristics.sceneApertureTargets().get(scene.category()).reason();
       }
@@ -516,6 +653,16 @@ public final class PhotographyEngine {
       if (solution != null && solution.apertureOpenedForShutter()) {
         reason +=
             " It was opened from %s to reach the shutter speed the photograph needs."
+                .formatted(plan.aperture().display());
+      }
+      if (solution != null && solution.ndFilterStops() > 0 && !intent.blurIntent()) {
+        reason +=
+            " It stays at %s in this bright light, with a neutral density filter of %s."
+                .formatted(aperture.display(), stops(solution.ndFilterStops() * 3));
+      }
+      if (solution != null && intent.blurIntent() && aperture.compareTo(plan.aperture()) > 0) {
+        reason +=
+            " Narrowed from %s to let in less light for the slow shutter speed."
                 .formatted(plan.aperture().display());
       }
       boolean wide = aperture.compareTo(Stop.nearestAperture(4)) <= 0;
@@ -537,6 +684,22 @@ public final class PhotographyEngine {
     }
 
     SettingRecommendation shutter() {
+      if (solution == null && intent.blurIntent()) {
+        return new SettingRecommendation(
+            Setting.SHUTTER_SPEED,
+            SettingStatus.REQUIRES_METERING,
+            EnumSet.of(EvidenceSource.SCENE_INFERENCE),
+            null,
+            "Set from your camera's meter",
+            null,
+            null,
+            new Explanation(
+                "A phone image can't measure the light your camera will receive, so SceneSense doesn't guess a shutter speed. For this effect, aim for about %s (the shutter target); your meter reading shows whether that needs a neutral density filter."
+                    .formatted(plan.shutterTarget().display()),
+                "Movement shown as blur, with the still parts sharp.",
+                "A slow shutter speed lets in a lot of light: in daylight it usually needs a neutral density filter.",
+                "Enter your camera's meter reading to get exact settings."));
+      }
       if (solution == null) {
         return new SettingRecommendation(
             Setting.SHUTTER_SPEED,
@@ -562,6 +725,14 @@ public final class PhotographyEngine {
             "Solved from your meter reading. It's slower than the hand-holding limit (%s), so use a tripod."
                 .formatted(plan.shakeFloor().display());
       }
+      if (intent.blurIntent()) {
+        return blurShutter(shutter, unsupported);
+      }
+      if (solution.ndFilterStops() > 0) {
+        reason +=
+            " With a neutral density filter of %s on the lens."
+                .formatted(stops(solution.ndFilterStops() * 3));
+      }
       return new SettingRecommendation(
           Setting.SHUTTER_SPEED,
           unsupported ? SettingStatus.UNSUPPORTED_BY_EQUIPMENT : SettingStatus.FIXED,
@@ -577,6 +748,45 @@ public final class PhotographyEngine {
                   : "No blur from camera shake.",
               "A faster shutter speed would need a wider aperture or a higher ISO.",
               "If the photograph is blurred, choose a faster shutter speed and raise ISO by the same number of stops."));
+    }
+
+    private SettingRecommendation blurShutter(Stop shutter, boolean unsupported) {
+      Stop target = plan.shutterTarget();
+      String reason;
+      if (solution.ndFilterStops() > 0) {
+        reason =
+            "Set for the effect: about %s, with a neutral density filter of %s on the lens, and aperture and ISO solved from your meter reading."
+                .formatted(target.display(), stops(solution.ndFilterStops() * 3));
+      } else if (shutter.compareTo(target) < 0) {
+        reason =
+            plan.blurKind() == BlurKind.PANNING
+                ? "Slower than the %s target: even at the widest aperture and the intent's ISO limit, the light allows no faster. The subject will blur more."
+                    .formatted(target.display())
+                : "Slower than the %s target because the light is low, which only adds blur."
+                    .formatted(target.display());
+      } else {
+        reason =
+            "Set for the effect: %s, with aperture and ISO solved from your meter reading."
+                .formatted(target.display());
+      }
+      if (solution.tripodRequired()) {
+        reason += " Use a tripod: hand-held, the whole frame would blur.";
+      }
+      return new SettingRecommendation(
+          Setting.SHUTTER_SPEED,
+          unsupported ? SettingStatus.UNSUPPORTED_BY_EQUIPMENT : SettingStatus.FIXED,
+          evidence(EvidenceSource.USER_METER_READING),
+          shutter.label(),
+          shutter.display(),
+          null,
+          null,
+          new Explanation(
+              reason,
+              plan.blurKind() == BlurKind.PANNING
+                  ? "The background streaks while the subject you follow stays fairly sharp."
+                  : "Moving parts blur while the still parts stay sharp.",
+              "A slower shutter speed blurs more and needs less light.",
+              "For more blur, choose a slower speed and narrow the aperture (or add a stronger filter) by the same number of stops."));
     }
 
     SettingRecommendation iso() {
@@ -636,7 +846,9 @@ public final class PhotographyEngine {
     }
 
     SettingRecommendation focusMode() {
-      FocusMode wanted = scene.moving() ? FocusMode.CONTINUOUS : FocusMode.SINGLE;
+      FocusMode preferred = intent.preferences().focusMode();
+      FocusMode wanted =
+          preferred != null ? preferred : scene.moving() ? FocusMode.CONTINUOUS : FocusMode.SINGLE;
       FocusMode mode =
           camera.focusModes().contains(wanted)
               ? wanted
@@ -645,7 +857,9 @@ public final class PhotographyEngine {
                   camera.focusModes());
       String reason =
           mode == FocusMode.CONTINUOUS
-              ? "The subject is moving, so the camera keeps adjusting focus while you half-press the shutter."
+              ? scene.moving() && !motionAssumedByIntent
+                  ? "The subject is moving, so the camera keeps adjusting focus while you half-press the shutter."
+                  : "Movement can start at any moment, so the camera keeps adjusting focus while you half-press the shutter."
               : mode == FocusMode.SINGLE
                   ? "The subject is still, so focus once and recompose if needed."
                   : "This camera focuses manually; use magnified live view to check focus.";
@@ -672,6 +886,7 @@ public final class PhotographyEngine {
         case ANIMAL, BIRD -> preference.add(FocusArea.ANIMAL_DETECTION);
         default -> {}
       }
+      preference.addAll(intent.preferences().focusAreas());
       if (scene.fastMoving()) {
         preference.add(FocusArea.TRACKING);
         preference.add(FocusArea.ZONE);
@@ -845,6 +1060,7 @@ public final class PhotographyEngine {
           (solution != null && solution.tripodRequired())
               || plan.subjectLimit() == SubjectLimit.STAR_TRAILS
               || (intent.prefersTripod() && stationary)
+              || (intent.blurIntent() && plan.blurKind() != BlurKind.PANNING)
               || (solution == null
                   && !plan.floorFromMotion()
                   && plan.floor().compareTo(Stop.nearestShutter(1 / 30.0)) <= 0
@@ -864,6 +1080,26 @@ public final class PhotographyEngine {
                 "A neutral density filter of at least %s lets you keep this aperture in bright light."
                     .formatted(stops(solution.exposureShortfallThirds()))));
       }
+      if (solution != null && solution.ndFilterStops() > 0) {
+        int n = solution.ndFilterStops();
+        advice.add(
+            new Notice(
+                "ND_FILTER",
+                "Fit a neutral density filter of %s%s. Variable ND filters cover several strengths in one."
+                    .formatted(stops(n * 3), n <= 20 ? " (ND%d)".formatted(1 << n) : "")));
+      }
+      if (solution == null
+          && intent.whenTooBright() != WhenTooBright.STOP_DOWN
+          && !scene.lowLight()) {
+        advice.add(
+            new Notice(
+                "ND_FILTER_MAY_BE_NEEDED",
+                intent.blurIntent()
+                    ? "In daylight, a shutter speed as slow as %s usually needs a neutral density filter. Enter your meter reading and SceneSense works out how strong."
+                        .formatted(plan.shutterTarget().display())
+                    : "In bright light, %s may need a faster shutter speed than this camera's %s. Enter your meter reading to see whether a neutral density filter is needed to keep it."
+                        .formatted(plan.aperture().display(), gear.fastestShutter().display())));
+      }
       if (scene.highDynamicRange() && camera.supportsBracketing() && stationary) {
         advice.add(
             new Notice(
@@ -881,10 +1117,79 @@ public final class PhotographyEngine {
                 "FOCUS_STACKING",
                 "At close range even a narrow aperture gives little depth; focus stacking can make the whole subject sharp."));
       }
+      for (var note : intent.advice()) {
+        advice.add(new Notice(note.code(), note.message()));
+      }
       if (camera.supportsRaw()) {
         advice.add(new Notice("RAW", "Shoot RAW for the most detail and latitude in editing."));
       }
       return advice;
+    }
+
+    /** More and less blur, one stop either side (CREATIVE-INTENTS §3.7). */
+    List<Alternative> blurAlternatives() {
+      List<Alternative> alternatives = new ArrayList<>();
+      Stop shutter = solution != null ? solution.shutter() : plan.shutterTarget();
+      Stop slower = shutter.plus(-3);
+      Stop faster = shutter.plus(3);
+      if (slower.compareTo(gear.slowestShutter()) >= 0) {
+        String settings = slower.display();
+        if (solution != null) {
+          Stop narrower = solution.aperture().plus(3);
+          int narrowest = Math.min(gear.minimumAperture().index(), gear.diffractionCap().index());
+          settings =
+              narrower.index() <= narrowest
+                  ? "%s · %s · %s"
+                      .formatted(narrower.display(), slower.display(), solution.iso().display())
+                  : "%s · %s · %s, with a filter one stop stronger"
+                      .formatted(
+                          solution.aperture().display(),
+                          slower.display(),
+                          solution.iso().display());
+        }
+        alternatives.add(
+            new Alternative(
+                "MORE_BLUR",
+                "Stronger blur",
+                settings,
+                "Smoother movement; needs one stop less light: a narrower aperture or a stronger neutral density filter.",
+                null));
+      }
+      if (faster.compareTo(gear.fastestShutter()) <= 0) {
+        String settings = faster.display();
+        boolean possible = true;
+        if (solution != null) {
+          Stop wider = solution.aperture().plus(-3);
+          Stop higherIso = solution.iso().plus(3);
+          if (solution.ndFilterStops() > 0) {
+            settings =
+                "%s · %s · %s, with a filter one stop weaker"
+                    .formatted(
+                        solution.aperture().display(), faster.display(), solution.iso().display());
+          } else if (wider.compareTo(gear.maximumAperture()) >= 0) {
+            settings =
+                "%s · %s · %s"
+                    .formatted(wider.display(), faster.display(), solution.iso().display());
+          } else if (higherIso.compareTo(gear.maximumIso()) <= 0) {
+            settings =
+                "%s · %s · %s"
+                    .formatted(
+                        solution.aperture().display(), faster.display(), higherIso.display());
+          } else {
+            possible = false;
+          }
+        }
+        if (possible) {
+          alternatives.add(
+              new Alternative(
+                  "LESS_BLUR",
+                  "Less blur",
+                  settings,
+                  "Some texture stays in the movement; needs one stop more light.",
+                  null));
+        }
+      }
+      return alternatives;
     }
 
     List<Alternative> stopAlternatives() {

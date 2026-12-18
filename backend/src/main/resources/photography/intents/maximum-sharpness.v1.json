@@ -17,8 +17,17 @@
     { "condition": "HIGH_DYNAMIC_RANGE", "multiply": { "EXPOSURE_PRESERVATION": 1.5 }, "reason": "Clipped highlights carry no detail." }
   ],
   "apertureStrategy": "LENS_SWEET_SPOT",
+  "apertureTarget": null,
+  "apertureReason": null,
   "shakeMultiplier": 2.0,
+  "motionFloorMultiplier": 1.0,
+  "assumedMinimumMotion": null,
   "iso": { "ceilingStops": 0, "movingSubjectCeilingStops": 3, "lowLightCeilingStops": 0 },
   "allowApertureOpening": false,
-  "prefersTripod": true
+  "prefersTripod": true,
+  "preferences": { "exposureMode": null, "focusMode": null, "focusAreas": [] },
+  "whenTooBright": "STOP_DOWN",
+  "blurTargets": null,
+  "sceneFit": null,
+  "advice": []
 }
