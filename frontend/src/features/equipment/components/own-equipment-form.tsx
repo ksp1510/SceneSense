@@ -1,175 +1,48 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check } from "lucide-react";
-import { useId, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { FormField } from "@/components/common/form-field";
 import { SelectField } from "@/components/common/select-field";
 import { Button } from "@/components/ui/button";
 import {
   customEquipmentFormSchema,
-  customEquipmentToForm,
-  formToCustomEquipment,
   genericProfileToForm,
   type CustomEquipmentForm,
-  type EquipmentChoice,
-} from "../equipment";
-import { useEquipmentChoice, useGenericProfiles } from "../hooks";
-import { sensorFormatLabels, stabilisationLabels } from "../labels";
-import { SENSOR_FORMAT, STABILISATION_PRESENCE, type GenericProfile } from "../schemas";
+} from "@/features/recommendations/equipment";
+import { sensorFormatLabels, stabilisationLabels } from "@/features/recommendations/labels";
+import {
+  SENSOR_FORMAT,
+  STABILISATION_PRESENCE,
+  type GenericProfile,
+} from "@/features/recommendations/schemas";
 import {
   FASTEST_SHUTTER_OPTIONS,
   ISO_MAXIMUM_OPTIONS,
   ISO_MINIMUM_OPTIONS,
   SLOWEST_SHUTTER_OPTIONS,
-} from "../stops";
+} from "@/features/recommendations/stops";
 
 const SENSOR_OPTIONS = SENSOR_FORMAT.map((f) => ({ value: f, label: sensorFormatLabels[f] }));
-const STABILISATION_OPTIONS = STABILISATION_PRESENCE.map((p) => ({
+export const STABILISATION_OPTIONS = STABILISATION_PRESENCE.map((p) => ({
   value: p,
   label: stabilisationLabels[p],
 }));
 
 /**
- * The equipment the settings are calculated for (PHASE-5-PLAN S3): a generic profile, or the
- * user's own camera and lens, starting from a generic profile. Saved in this browser.
+ * The user's own camera and lens, starting from a generic profile's safe values (PHASE-5-PLAN S3).
+ * Used for a kit whose camera isn't in the catalogue.
  */
-export function EquipmentSettings() {
-  const { choice, save } = useEquipmentChoice();
-  const profiles = useGenericProfiles();
-  const [mode, setMode] = useState<"generic" | "custom" | null>(null);
-  const [saved, setSaved] = useState(false);
-  const ids = useId();
-
-  const current = mode ?? choice?.kind ?? "generic";
-
-  function store(next: EquipmentChoice) {
-    save(next);
-    setSaved(true);
-  }
-
-  return (
-    <section
-      id="equipment"
-      aria-labelledby={`${ids}-title`}
-      className="grid gap-4 rounded-xl border border-border bg-card p-5"
-    >
-      <div className="grid gap-1">
-        <h2 id={`${ids}-title`} className="font-medium">
-          My equipment
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Settings are calculated for this camera and lens. Saved on this device only.
-        </p>
-      </div>
-
-      <fieldset className="grid gap-2 text-sm">
-        <legend className="sr-only">Equipment type</legend>
-        <label className="flex items-center gap-2">
-          <input
-            type="radio"
-            name={`${ids}-mode`}
-            checked={current === "generic"}
-            onChange={() => {
-              setMode("generic");
-              setSaved(false);
-            }}
-          />
-          A generic profile (quick; safe limits for the type)
-        </label>
-        <label className="flex items-center gap-2">
-          <input
-            type="radio"
-            name={`${ids}-mode`}
-            checked={current === "custom"}
-            onChange={() => {
-              setMode("custom");
-              setSaved(false);
-            }}
-          />
-          My own camera and lens (more accurate)
-        </label>
-      </fieldset>
-
-      {profiles.isError ? (
-        <p role="alert" className="text-sm text-destructive">
-          The equipment profiles couldn&apos;t be loaded. Try again later.
-        </p>
-      ) : !profiles.data ? (
-        <p className="text-sm text-muted-foreground">Loading…</p>
-      ) : current === "generic" ? (
-        <GenericChoice
-          profiles={profiles.data}
-          initial={choice?.kind === "generic" ? choice.profileId : profiles.data[0]?.id}
-          onSave={(profileId) => store({ kind: "generic", profileId })}
-        />
-      ) : (
-        <CustomEquipmentFormView
-          profiles={profiles.data}
-          initial={
-            choice?.kind === "custom"
-              ? customEquipmentToForm(choice.equipment)
-              : genericProfileToForm(
-                  profiles.data.find(
-                    (p) => choice?.kind === "generic" && p.id === choice.profileId,
-                  ) ?? profiles.data[0],
-                )
-          }
-          onSave={(form) => store({ kind: "custom", equipment: formToCustomEquipment(form) })}
-        />
-      )}
-
-      {saved ? (
-        <p role="status" className="flex items-center gap-2 text-sm text-primary">
-          <Check className="size-4" aria-hidden />
-          Saved
-        </p>
-      ) : null}
-    </section>
-  );
-}
-
-function GenericChoice({
+export function OwnEquipmentForm({
   profiles,
   initial,
   onSave,
-}: {
-  profiles: GenericProfile[];
-  initial: string | undefined;
-  onSave: (profileId: string) => void;
-}) {
-  const [selected, setSelected] = useState(initial ?? "");
-  const profile = profiles.find((p) => p.id === selected);
-  return (
-    <div className="grid gap-3">
-      <SelectField
-        id="generic-profile"
-        label="Closest type"
-        options={profiles.map((p) => ({ value: p.id, label: p.name }))}
-        value={selected}
-        onChange={(e) => setSelected(e.target.value)}
-        hint={profile?.description}
-      />
-      <Button
-        className="h-10 justify-self-start"
-        disabled={!selected}
-        onClick={() => onSave(selected)}
-      >
-        Save
-      </Button>
-    </div>
-  );
-}
-
-function CustomEquipmentFormView({
-  profiles,
-  initial,
-  onSave,
+  submitLabel,
 }: {
   profiles: GenericProfile[];
   initial: CustomEquipmentForm;
   onSave: (form: CustomEquipmentForm) => void;
+  submitLabel: string;
 }) {
   const form = useForm<CustomEquipmentForm>({
     resolver: zodResolver(customEquipmentFormSchema),
@@ -340,7 +213,7 @@ function CustomEquipmentFormView({
       </fieldset>
 
       <Button type="submit" className="h-10 justify-self-start">
-        Save my equipment
+        {submitLabel}
       </Button>
     </form>
   );

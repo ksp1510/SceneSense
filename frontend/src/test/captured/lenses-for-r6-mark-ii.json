@@ -1,0 +1,20 @@
+[
+  {
+    "id": "canon-rf24-105mm-f4-7-1-is-stm",
+    "manufacturer": "CANON",
+    "manufacturerName": "Canon",
+    "model": "RF24-105mm F4-7.1 IS STM",
+    "lensMount": "CANON_RF",
+    "coverage": "FULL_FRAME",
+    "focalLengthMinimumMm": 24.0,
+    "focalLengthMaximumMm": 105.0,
+    "maximumApertureWide": 4.0,
+    "maximumApertureTele": 7.1,
+    "cropMode": false,
+    "verification": {
+      "status": "UNVERIFIED",
+      "verifiedOn": null,
+      "retired": false
+    }
+  }
+]

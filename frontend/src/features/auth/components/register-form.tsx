@@ -24,7 +24,8 @@ export function RegisterForm() {
   const onSubmit = form.handleSubmit(async ({ displayName, email, password }) => {
     try {
       await registerAccount.mutateAsync({ displayName, email, password });
-      router.replace("/home");
+      // Onboarding: the user's camera next, which they can skip (PHASE-4-PLAN §14.3).
+      router.replace("/equipment/new?welcome=1");
     } catch (error) {
       if (!applyServerErrors(error, form.setError)) {
         form.setError("root", { message: registerErrorMessage(error) });

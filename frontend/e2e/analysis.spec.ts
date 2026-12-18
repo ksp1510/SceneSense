@@ -3,43 +3,8 @@ import genericProfiles from "../src/test/captured/generic-profiles.json";
 import recommendation from "../src/test/captured/generic-no-meter.json";
 import meteredRecommendation from "../src/test/captured/own-gear-meter.json";
 import intents from "../src/test/captured/intents.json";
+import { analysis } from "./support/analysis";
 import { liveTrackCount, mockSignedIn, trackStreams } from "./support/session";
-
-/** Mock data for end-to-end tests only: a scene analysis as the API returns it. */
-const analysis = {
-  id: "e2e-analysis",
-  createdAt: "2026-12-17T12:00:00Z",
-  schemaVersion: "scene-facts.v1",
-  additionalContext: "Test pattern on a screen",
-  image: { width: 1280, height: 720 },
-  facts: {
-    imageQuality: { usable: true, issues: [] },
-    sceneCategory: "STILL_LIFE",
-    sceneCategoryConfidence: "MEDIUM",
-    environment: "INDOOR",
-    primarySubject: {
-      description: "A coloured test pattern",
-      kind: "OBJECT",
-      approximateDistance: "CLOSE",
-      confidence: "HIGH",
-    },
-    secondarySubjects: [],
-    lighting: {
-      source: "INDOOR_ARTIFICIAL",
-      quality: "SOFT",
-      direction: "FRONT",
-      apparentBrightness: "BRIGHT",
-      contrast: "MEDIUM",
-      confidence: "LOW",
-    },
-    movement: { primarySubject: "STATIONARY", description: null, confidence: "HIGH" },
-    challenges: [],
-    compositionSuggestions: ["Fill the frame with the pattern"],
-    observations: ["Vertical colour bars"],
-    assumptions: ["The pattern is displayed on a screen"],
-    uncertainties: ["The light source can't be identified"],
-  },
-};
 
 async function captureFrame(page: Page) {
   await page.goto("/analyze");
@@ -110,6 +75,8 @@ test("recommends camera settings, then exact ones from the meter reading", async
   await page.route("**/api/v1/equipment/generic-profiles", (route) =>
     route.fulfill({ json: genericProfiles }),
   );
+  // No saved equipment: the user picks a generic profile.
+  await page.route("**/api/v1/equipment", (route) => route.fulfill({ json: [] }));
   await page.route("**/api/v1/recommendations", async (route) => {
     const body = route.request().postDataJSON() as Record<string, unknown>;
     requests.push(body);
@@ -120,7 +87,7 @@ test("recommends camera settings, then exact ones from the meter reading", async
   await page.getByRole("button", { name: "Analyze scene" }).click();
   await expect(page.getByRole("heading", { name: "Scene analysis" })).toBeFocused();
 
-  await page.getByLabel("Your equipment").selectOption("aps-c-kit-zoom");
+  await page.getByLabel("Your equipment").selectOption("generic:aps-c-kit-zoom");
   await expect(page.getByLabel("Creative intent")).toHaveValue("BALANCED");
   await page.getByRole("button", { name: "Get camera settings" }).click();
 

@@ -106,7 +106,7 @@ Other actuator endpoints are not exposed. If exposed later, they require the `AD
 
 ```text
 frontend/src/
-├── app/                  Routes only: (auth)/login, (auth)/register, (app)/{home,analyze,learn,history,profile}
+├── app/                  Routes only: (auth)/login, (auth)/register, (app)/{home,analyze,learn,history,profile}, (app)/equipment/{new,edit}
 ├── features/<feature>/   Feature logic: api, hooks, schemas, components
 ├── components/{ui,layout,common}   shadcn/ui primitives, app shell, shared pieces
 ├── lib/api/              fetch client, ApiError, token store
@@ -142,9 +142,19 @@ frontend/src/
 `features/recommendations` shows the engine's results; it calculates nothing itself.
 
 - `schemas.ts`, `api.ts`, `hooks.ts`: the recommendation, intents and generic profiles, with Zod-validated responses.
-- `equipment.ts`: the equipment choice (a generic profile, or the user's own camera and lens), its form schema and conversions, and storage in this browser (`localStorage`, key `scenesense.equipment.v1`). Saved equipment on the server comes with Phase 4.
+- `equipment.ts`: the equipment choice (a generic profile, the user's own camera and lens, or a lens of a saved kit), the own-gear form schemas and conversions, and the choice's storage in this browser (`localStorage`, key `scenesense.equipment.v1`).
 - `forms.ts`, `stops.ts`, `labels.ts`: meter-reading and focal-length input, nominal camera values for pickers, display names.
-- `components/`: `RecommendationPanel` (on the results screen: equipment, intent, focal length, results, meter reading), `RecommendationView` (settings with status and evidence badges, explanations, shutter floor, alternatives, notices), `MeterReadingForm`, and `EquipmentSettings` (Profile → My equipment).
+- `components/`: `RecommendationPanel` (on the results screen: equipment, intent, focal length, results, meter reading), `RecommendationView` (settings with status and evidence badges, explanations, shutter floor, alternatives, notices), `MeterReadingForm`.
+
+### Saved equipment (Phase 4 step 3)
+
+`features/equipment` holds the catalogue and kit screens. Specifications come from the backend's catalogue; the app only shows them.
+
+- `schemas.ts`, `api.ts`, `hooks.ts`: manufacturers, cameras, lenses that fit a body, entry details (sources and verification), and the user's kits, with Zod-validated responses. A kit's user-entered values are normalised from the server's nullable shape to the app's own. Kits are per account; sign-out clears the query cache.
+- `kit.ts`: a kit being edited (draft), what's missing, the request body, a saved kit back to a draft, and where a save error belongs.
+- `choice.ts`: which equipment the results screen uses (the remembered choice if still usable, else the default kit's first usable lens), the picker's values, and recognising a saved choice that has gone stale (then forgotten).
+- `move.ts`: when to offer moving browser gear to the account, and the kit it saves.
+- `components/`: `KitEditor` (manufacturer → camera → lenses that fit, or the user's own values), `MyEquipment` (Profile), `EquipmentPicker` (results screen), `MoveBrowserGear` (Home and Profile), verification badges and source links, and the Add and Edit screens. `/equipment/edit?id=…` takes the kit id as a query parameter so the route stays a static shell.
 
 ### Camera (Phase 2)
 

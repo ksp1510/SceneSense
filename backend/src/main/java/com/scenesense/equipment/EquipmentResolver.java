@@ -160,11 +160,16 @@ public class EquipmentResolver {
                   .map(c -> !c.mount().fixedLens())
                   .orElse(false);
       return new LensView(
-          nameOr(lens.userEntered().name(), USER_LENS_NAME), SpecSource.USER_INPUT, fits, false);
+          nameOr(lens.userEntered().name(), USER_LENS_NAME),
+          SpecSource.USER_INPUT,
+          fits,
+          false,
+          lens.userEntered().focalLengthMinimumMm(),
+          lens.userEntered().focalLengthMaximumMm());
     }
     Optional<LensEntry> entry = catalogue.lens(lens.catalogueId(), showUnverified);
     if (entry.isEmpty()) {
-      return new LensView(null, null, false, false);
+      return new LensView(null, null, false, false, null, null);
     }
     LensEntry l = entry.get();
     String name = l.manufacturer().displayName() + " " + l.model();
@@ -179,7 +184,12 @@ public class EquipmentResolver {
             ? SpecSource.MANUFACTURER_VERIFIED
             : SpecSource.MANUFACTURER_UNVERIFIED;
     return new LensView(
-        name, source, pairing.isPresent(), pairing.map(Catalogue.Pairing::cropMode).orElse(false));
+        name,
+        source,
+        pairing.isPresent(),
+        pairing.map(Catalogue.Pairing::cropMode).orElse(false),
+        l.optics().focalLengthMinimumMm(),
+        l.optics().focalLengthMaximumMm());
   }
 
   /**
@@ -189,7 +199,14 @@ public class EquipmentResolver {
    */
   public record PartView(String name, SpecSource source, boolean available) {}
 
-  public record LensView(String name, SpecSource source, boolean available, boolean cropMode) {}
+  /** As {@link PartView}, with the lens's focal range (null when the entry isn't available). */
+  public record LensView(
+      String name,
+      SpecSource source,
+      boolean available,
+      boolean cropMode,
+      Double focalLengthMinimumMm,
+      Double focalLengthMaximumMm) {}
 
   private CameraEntry camera(String id, String field) {
     return catalogue

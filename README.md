@@ -5,7 +5,7 @@ An AI-powered photography assistant. The phone camera observes a scene; SceneSen
 **Status:**
 - **Done:** Phases 1–3. That's accounts, sessions, error handling and health checks; the Scene Analyzer's live camera and still-frame capture; and AI scene analysis.
 - **Phase 5:** the deterministic settings engine, with camera settings on the results screen for all nine creative intents, a generic equipment profile or your own camera and lens, and exact values from your camera's meter reading. The intents' values are provisional rules of thumb, pending review.
-- **Phase 4, steps 1–2:** the camera and lens catalogue's structure, checks and read API. Step 2 has drafted 21 cameras, 18 lenses and 9 mounts from manufacturer pages, all unverified, so production offers none until the owner verifies them. Step 3a adds saved equipment kits and recommendations by kit or catalogue id in the API; the screens that use them come in step 3b.
+- **Phase 4, steps 1–2:** the camera and lens catalogue's structure, checks and read API. Step 2 has drafted 21 cameras, 18 lenses and 9 mounts from manufacturer pages, all unverified, so production offers none until the owner verifies them. Step 3 adds saved equipment: kits of a camera and lenses from the catalogue or entered by hand, managed in Profile, chosen on the results screen, and offered after registration.
 - **Deployment:** running on free plans (Vercel, Render, MongoDB Atlas); setup in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 See the [roadmap](docs/IMPLEMENTATION-ROADMAP.md).

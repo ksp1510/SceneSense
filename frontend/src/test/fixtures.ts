@@ -223,3 +223,154 @@ export const testRecommendation: Recommendation = {
   equipmentAdvice: [],
   alternatives: [],
 };
+
+// ---- Saved equipment and catalogue (Phase 4 step 3). Mock data for tests only. ----
+
+const mockVerified = { status: "VERIFIED" as const, verifiedOn: "2026-12-19", retired: false };
+const mockUnverified = { status: "UNVERIFIED" as const, verifiedOn: null, retired: false };
+
+/** A kit as `GET /equipment` returns it: a catalogue body with a catalogue zoom and an own prime. */
+export const testKit = {
+  id: "kit-1",
+  nickname: "Travel kit",
+  isDefault: true,
+  camera: {
+    catalogueId: "mock-body",
+    userEntered: null,
+    name: "Mockmaker M1",
+    source: "MANUFACTURER_VERIFIED",
+    available: true,
+  },
+  lenses: [
+    {
+      index: 0,
+      catalogueId: "mock-zoom",
+      userEntered: null,
+      name: "Mockmaker 24-105mm",
+      source: "MANUFACTURER_UNVERIFIED",
+      available: true,
+      cropMode: false,
+      focalLengthMinimumMm: 24,
+      focalLengthMaximumMm: 105,
+    },
+    {
+      index: 1,
+      catalogueId: null,
+      userEntered: {
+        name: "Old 50",
+        focalLengthMinimumMm: 50,
+        focalLengthMaximumMm: 50,
+        maximumApertureWide: 1.8,
+        maximumApertureTele: 1.8,
+        minimumAperture: 22,
+        stabilisation: null,
+      },
+      name: "Old 50",
+      source: "USER_INPUT",
+      available: true,
+      cropMode: false,
+      focalLengthMinimumMm: 50,
+      focalLengthMaximumMm: 50,
+    },
+  ],
+  catalogueVersionAtSave: 1,
+  createdAt: "2026-12-18T10:00:00Z",
+  updatedAt: "2026-12-18T10:00:00Z",
+};
+
+export const testManufacturers = [
+  { id: "CANON", name: "Canon" },
+  { id: "SONY", name: "Sony" },
+];
+
+export const testCameras = [
+  {
+    id: "mock-body",
+    manufacturer: "CANON",
+    manufacturerName: "Mockmaker",
+    model: "M1",
+    type: "MIRRORLESS",
+    sensorFormat: "FULL_FRAME",
+    lensMount: "MOCK_MOUNT",
+    builtInLensId: null,
+    verification: mockVerified,
+  },
+  {
+    id: "mock-compact",
+    manufacturer: "CANON",
+    manufacturerName: "Mockmaker",
+    model: "C1",
+    type: "COMPACT",
+    sensorFormat: "APS_C",
+    lensMount: null,
+    builtInLensId: "mock-compact-lens",
+    verification: mockUnverified,
+  },
+];
+
+export const testLensesForBody = [
+  {
+    id: "mock-zoom",
+    manufacturer: "CANON",
+    manufacturerName: "Mockmaker",
+    model: "24-105mm",
+    lensMount: "MOCK_MOUNT",
+    coverage: "FULL_FRAME",
+    focalLengthMinimumMm: 24,
+    focalLengthMaximumMm: 105,
+    maximumApertureWide: 4,
+    maximumApertureTele: 7.1,
+    cropMode: false,
+    verification: mockUnverified,
+  },
+  {
+    id: "mock-crop-zoom",
+    manufacturer: "CANON",
+    manufacturerName: "Mockmaker",
+    model: "18-45mm",
+    lensMount: "MOCK_MOUNT",
+    coverage: "APS_C",
+    focalLengthMinimumMm: 18,
+    focalLengthMaximumMm: 45,
+    maximumApertureWide: 4.5,
+    maximumApertureTele: 6.3,
+    cropMode: true,
+    verification: mockVerified,
+  },
+];
+
+export const testCompactLens = [
+  {
+    id: "mock-compact-lens",
+    manufacturer: "CANON",
+    manufacturerName: "Mockmaker",
+    model: "C1 built-in lens",
+    lensMount: "FIXED",
+    coverage: "APS_C",
+    focalLengthMinimumMm: 18.3,
+    focalLengthMaximumMm: 18.3,
+    maximumApertureWide: 2.8,
+    maximumApertureTele: 2.8,
+    cropMode: false,
+    verification: mockUnverified,
+  },
+];
+
+export function testCatalogueDetail(id: string, title: string) {
+  return {
+    id,
+    manufacturerName: "Mockmaker",
+    model: id,
+    sources: [
+      {
+        key: "spec",
+        url: `https://example.com/${id}`,
+        title,
+        documentVersion: null,
+        region: null,
+        retrievedOn: "2026-12-18",
+      },
+    ],
+    verification: mockUnverified,
+  };
+}

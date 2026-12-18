@@ -9,3 +9,14 @@ Real responses from the backend (`photography-engine.v1`), captured on 2026-12-1
 | `bird-generic-no-meter.json`            | Bird in flight in dark overcast light, generic APS-C telephoto zoom, Balanced, no meter reading                 |
 | `bird-generic-meter.json`               | The same with a meter reading of f/6.3 1/60 s ISO 800: warnings and alternatives                                |
 | `intents.json`, `generic-profiles.json` | `GET /intents`, `GET /equipment/generic-profiles`                                                               |
+
+Captured on 2026-12-18 from the API with the real catalogue and unverified entries shown (`CATALOGUE_SHOW_UNVERIFIED`), for `features/equipment/captured-responses.test.ts` and `e2e/equipment.spec.ts`:
+
+| File                                           | Request                                                                                                                                                         |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `manufacturers.json`                           | `GET /manufacturers`                                                                                                                                            |
+| `cameras-canon.json`                           | `GET /cameras?manufacturer=CANON`                                                                                                                               |
+| `lenses-for-r6-mark-ii.json`                   | `GET /lenses?cameraId=canon-eos-r6-mark-ii`                                                                                                                     |
+| `camera-r6-mark-ii.json`, `lens-rf24-105.json` | `GET /cameras/canon-eos-r6-mark-ii`, `GET /lenses/canon-rf24-105mm-f4-7-1-is-stm`                                                                               |
+| `equipment-list.json`                          | `GET /equipment` with two test kits: a catalogue body with a catalogue lens and a described lens, and a described camera and lens with optional values left out |
+| `saved-kit-no-meter.json`                      | `POST /recommendations` for the first kit's first lens, Balanced, no meter reading                                                                              |

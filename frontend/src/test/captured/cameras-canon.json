@@ -1,0 +1,47 @@
+[
+  {
+    "id": "canon-eos-90d",
+    "manufacturer": "CANON",
+    "manufacturerName": "Canon",
+    "model": "EOS 90D",
+    "type": "DSLR",
+    "sensorFormat": "APS_C_CANON",
+    "lensMount": "CANON_EF",
+    "builtInLensId": null,
+    "verification": {
+      "status": "UNVERIFIED",
+      "verifiedOn": null,
+      "retired": false
+    }
+  },
+  {
+    "id": "canon-eos-r50",
+    "manufacturer": "CANON",
+    "manufacturerName": "Canon",
+    "model": "EOS R50",
+    "type": "MIRRORLESS",
+    "sensorFormat": "APS_C_CANON",
+    "lensMount": "CANON_RF",
+    "builtInLensId": null,
+    "verification": {
+      "status": "UNVERIFIED",
+      "verifiedOn": null,
+      "retired": false
+    }
+  },
+  {
+    "id": "canon-eos-r6-mark-ii",
+    "manufacturer": "CANON",
+    "manufacturerName": "Canon",
+    "model": "EOS R6 Mark II",
+    "type": "MIRRORLESS",
+    "sensorFormat": "FULL_FRAME",
+    "lensMount": "CANON_RF",
+    "builtInLensId": null,
+    "verification": {
+      "status": "UNVERIFIED",
+      "verifiedOn": null,
+      "retired": false
+    }
+  }
+]

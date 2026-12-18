@@ -1,0 +1,102 @@
+[
+  {
+    "id": "6b254a05651576e2e2a9a0ed",
+    "nickname": "Travel kit",
+    "isDefault": true,
+    "camera": {
+      "catalogueId": "canon-eos-r6-mark-ii",
+      "userEntered": null,
+      "name": "Canon EOS R6 Mark II",
+      "source": "MANUFACTURER_UNVERIFIED",
+      "available": true
+    },
+    "lenses": [
+      {
+        "index": 0,
+        "catalogueId": "canon-rf24-105mm-f4-7-1-is-stm",
+        "userEntered": null,
+        "name": "Canon RF24-105mm F4-7.1 IS STM",
+        "source": "MANUFACTURER_UNVERIFIED",
+        "available": true,
+        "cropMode": false,
+        "focalLengthMinimumMm": 24.0,
+        "focalLengthMaximumMm": 105.0
+      },
+      {
+        "index": 1,
+        "catalogueId": null,
+        "userEntered": {
+          "name": "Old 50",
+          "focalLengthMinimumMm": 50.0,
+          "focalLengthMaximumMm": 50.0,
+          "maximumApertureWide": 1.8,
+          "maximumApertureTele": 1.8,
+          "minimumAperture": 22.0,
+          "stabilisation": null
+        },
+        "name": "Old 50",
+        "source": "USER_INPUT",
+        "available": true,
+        "cropMode": false,
+        "focalLengthMinimumMm": 50.0,
+        "focalLengthMaximumMm": 50.0
+      }
+    ],
+    "catalogueVersionAtSave": 1,
+    "createdAt": "2026-12-18T14:58:13.261Z",
+    "updatedAt": "2026-12-18T14:58:13.261Z"
+  },
+  {
+    "id": "6b254a05651576e2e2a9a0ee",
+    "nickname": "Own gear",
+    "isDefault": false,
+    "camera": {
+      "catalogueId": null,
+      "userEntered": {
+        "name": null,
+        "sensorFormat": "APS_C",
+        "cropFactor": null,
+        "isoMinimum": 100.0,
+        "isoMaximum": 25600.0,
+        "slowestShutterSeconds": 30.0,
+        "fastestShutterSeconds": 2.5e-4,
+        "stabilisation": null,
+        "faceEyeDetection": null,
+        "animalDetection": null,
+        "tracking": null,
+        "spotMetering": null,
+        "bracketing": null
+      },
+      "name": "Your camera",
+      "source": "USER_INPUT",
+      "available": true
+    },
+    "lenses": [
+      {
+        "index": 0,
+        "catalogueId": null,
+        "userEntered": {
+          "name": null,
+          "focalLengthMinimumMm": 18.0,
+          "focalLengthMaximumMm": 55.0,
+          "maximumApertureWide": 3.5,
+          "maximumApertureTele": 5.6,
+          "minimumAperture": 22.0,
+          "stabilisation": {
+            "presence": "YES",
+            "ratedStops": 3.0
+          }
+        },
+        "name": "Your lens",
+        "source": "USER_INPUT",
+        "available": true,
+        "cropMode": false,
+        "focalLengthMinimumMm": 18.0,
+        "focalLengthMaximumMm": 55.0
+      }
+    ],
+    "catalogueVersionAtSave": 1,
+    "createdAt": "2026-12-18T14:58:13.308Z",
+    "updatedAt": "2026-12-18T14:58:13.308Z"
+  }
+]
