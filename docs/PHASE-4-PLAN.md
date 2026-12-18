@@ -335,3 +335,40 @@ Step 3b delivered §14.3. These details differ from the plan or add to it:
 
 A remembered kit that is deleted or changed elsewhere is forgotten when a recommendation reports it missing, and the default kit or a fresh choice is used next. Sign-out clears the cached kits, so the next person on the device never sees them. The Playwright tests ran locally with an installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`). The request bodies the app builds (a catalogue kit with a described lens, browser gear moved to the account) were also sent to a local API with the real catalogue: create, rename, make default and delete behaved as specified, and the responses parsed with the app's schemas.
 
+
+## 15. Step 4 plan: manufacturer names (proposed 2026-12-18)
+
+Step 4 delivers §5: a recommendation for a catalogue camera shows the manufacturer's own name next to the neutral term, for example "Aperture priority (Av)" on a Canon body and "Evaluative metering (Matrix)" on a Nikon. Generic and user-entered equipment keep the neutral terms. The engine is unchanged: names are labels added to its output, never inputs to it.
+
+### 15.1 Decisions
+
+| # | Decision | Proposed |
+|---|---|---|
+| N1 | Which settings get names | **Shooting mode, focus mode and metering** (11 neutral terms). These names are stable across a manufacturer's current bodies. Focus areas and white balance presets vary by body and firmware and are named differently even within one manufacturer, so they stay neutral for now (§15.4). |
+| N2 | Where names live | `manufacturers.v1.json`, listed in `index.v1.json`: per manufacturer, the name for each neutral term with the source it comes from. A camera entry may override a name when its own manual differs (for example "AI Servo AF" on Canon DSLRs against "Servo AF" on EOS R bodies). |
+| N3 | Sources | The manual (or the manufacturer's online help guide) for a body in the catalogue, read in your Chrome as in step 2. The source records which page names the mode. A name is drafted `UNVERIFIED`, like every specification. |
+| N4 | Unverified names | Treated like unverified entries (D4): hidden in production (`CATALOGUE_SHOW_UNVERIFIED=false`), so the neutral term shows alone until you verify the name. Shown with an "unverified" marker where unverified entries are shown. |
+| N5 | When a name is shown | Only for a catalogue camera (picked directly or in a saved kit) whose manufacturer has a name for the recommended term and which supports that mode according to its entry. Never for generic or user-entered cameras, and never guessed from the camera's model name. |
+
+### 15.2 Backend
+
+- `manufacturers.v1.json`: `{ manufacturer, names: { exposureMode: { APERTURE_PRIORITY: { name: "Av", source } … }, focusMode: {…}, metering: {…} }, sources, verification }`. A camera entry gains an optional `names` block with the same shape for overrides.
+- Startup validation (§3.4 rules): every manufacturer is listed once; names are non-blank and at most 40 characters; each cites a source of its own record; only known neutral terms; an override names a term the body supports.
+- `ManufacturerNames` lookup in `photography/catalogue`: the camera's override, otherwise the manufacturer's name, otherwise none.
+- Recommendation response: `SettingRecommendation` gains an optional `manufacturerTerm { name, sourceUrl, sourceTitle, verification }` for the three settings, filled by `RecommendationService` after the engine runs (the engine stays manufacturer-neutral). Alternatives that change the shooting mode get the same treatment. `display` keeps the neutral wording, so existing clients are unaffected.
+- `GET /manufacturers` is unchanged.
+
+### 15.3 Screens and drafting
+
+- Results screen: a setting with a manufacturer name reads "Aperture priority (Av)", with the source link beside its existing evidence, and an "Unverified name" badge where it applies. Nothing changes for generic or user-entered gear.
+- Drafting: one source per manufacturer from a body already in the catalogue (seven manuals), plus overrides where a catalogue body's manual uses a different name. About 77 names.
+- Tests: validation (missing source, unknown term, override for an unsupported mode); lookup (override wins, no name for generic gear, unsupported mode gets none, unverified hidden when the flag is off); an IT for a recommendation with a catalogue kit showing names; component test for the results screen; captured-response contract fixture refreshed.
+- Docs: API-SPECIFICATION (`manufacturerTerm`), DATABASE-SCHEMA (none; catalogue is repo files), ARCHITECTURE, TESTING-STRATEGY, UI-DESIGN-GUIDE, CHANGELOG, roadmap, and §16 "Step 4 as built".
+
+### 15.4 Not in step 4
+
+- Names for focus areas and white balance presets (they differ per body; a per-body list would be a larger catalogue change).
+- Names in explanation text: explanations keep the neutral wording, so they read correctly for any camera.
+- Menu paths ("Shooting menu 3 → Metering"): useful, but they differ per body and firmware and belong with the knowledge engine (Phase 6).
+
+Step 4 needs your approval of N1–N5 before work starts. Phase 4 is then complete once step 4 is built and at least one body and lens per manufacturer is `VERIFIED`.
