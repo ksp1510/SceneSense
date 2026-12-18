@@ -220,7 +220,7 @@ The generic profiles (PHASE-5-PLAN S1): `id`, `name`, `description`, and the `ca
 
 ## Camera and lens catalogue
 
-Read-only ([PHASE-4-PLAN §6.2](PHASE-4-PLAN.md#62-api)). Sign-in required. Only verified entries are offered unless `CATALOGUE_SHOW_UNVERIFIED` is on, for local review only; the `prod` profile refuses it. The catalogue is empty until the first entries are verified (Phase 4 step 2).
+Read-only ([PHASE-4-PLAN §6.2](PHASE-4-PLAN.md#62-api)). Sign-in required. Only verified entries are offered unless `CATALOGUE_SHOW_UNVERIFIED` is on, for local review only; the `prod` profile refuses it. Until entries are verified (Phase 4 step 2), production offers none.
 
 ### GET /manufacturers
 
@@ -246,7 +246,7 @@ Query, optional: `cameraId`, which returns only lenses the body takes natively (
 
 ### GET /lenses/{id}
 
-One lens: the summary fields plus `optics` (focal lengths, maximum apertures, minimum aperture and `source`), `stabilisation` (or null), `sources` and `verification`.
+One lens: the summary fields plus `optics` (focal lengths, maximum apertures and `source`), `minimumAperture` (`wide`, `tele` and `source`), `stabilisation` (or null), `sources` and `verification`.
 
 ## Health (public)
 

@@ -165,6 +165,13 @@ class CatalogueMapperTest {
   }
 
   @Test
+  void aMinimumApertureThatChangesAlongTheZoomUsesTheOneAvailableEverywhere() {
+    // The example APS-C zoom stops down to f/22 at 18 mm and f/32 at 45 mm.
+    var gear = profile("example-aps-c-body", "example-aps-c-zoom");
+    assertThat(gear.lens().minimumAperture()).isEqualTo(22);
+  }
+
+  @Test
   void aCompactUsesItsBuiltInLens() {
     var gear = profile("example-compact", "example-compact-lens");
 
@@ -208,7 +215,10 @@ class CatalogueMapperTest {
     assertThat(codes(ok.warnings())).doesNotContain("ELECTRONIC_SHUTTER_AVAILABLE");
   }
 
-  /** Every fixture pairing, every intent, with and without a meter reading: values in limits. */
+  /**
+   * Every pairing (example and real catalogue), every intent, with and without a meter reading:
+   * values in limits.
+   */
   @Test
   void everyPairingGivesSettingsWithinItsLimitsForEveryIntent() {
     var meters =
@@ -219,29 +229,39 @@ class CatalogueMapperTest {
           MeterReading.of(16, 1 / 4000.0, 100)
         };
     int runs = 0;
-    for (CameraEntry camera : catalogue.cameras(true)) {
-      for (LensEntry lens : catalogue.compatibleLenses(camera, true)) {
-        var gear = mapper.profile(catalogue.pairing(camera, lens, true).orElseThrow());
-        for (CreativeIntent intent : CreativeIntent.values()) {
-          for (MeterReading meter : meters) {
-            for (SubjectKind subject :
-                new SubjectKind[] {
-                  SubjectKind.LANDSCAPE_FEATURE, SubjectKind.PERSON, SubjectKind.BIRD
-                }) {
-              var r =
-                  engine.recommend(
-                      new RecommendationRequest(
-                          scene(SceneCategory.OTHER, subject).build(), gear, intent, null, meter));
-              if (meter == null) {
-                assertThat(r.setting(Setting.SHUTTER_SPEED).code()).isNull();
+    Catalogue real =
+        PhotographyFixtures.loader()
+            .catalogue(
+                com.scenesense.photography.engine.PhotographyDataLoader.CATALOGUE_INDEX_RESOURCE);
+    for (Catalogue cat : List.of(catalogue, real)) {
+      for (CameraEntry camera : cat.cameras(true)) {
+        for (LensEntry lens : cat.compatibleLenses(camera, true)) {
+          var gear = mapper.profile(cat.pairing(camera, lens, true).orElseThrow());
+          for (CreativeIntent intent : CreativeIntent.values()) {
+            for (MeterReading meter : meters) {
+              for (SubjectKind subject :
+                  new SubjectKind[] {
+                    SubjectKind.LANDSCAPE_FEATURE, SubjectKind.PERSON, SubjectKind.BIRD
+                  }) {
+                var r =
+                    engine.recommend(
+                        new RecommendationRequest(
+                            scene(SceneCategory.OTHER, subject).build(),
+                            gear,
+                            intent,
+                            null,
+                            meter));
+                if (meter == null) {
+                  assertThat(r.setting(Setting.SHUTTER_SPEED).code()).isNull();
+                }
+                String iso = r.setting(Setting.ISO).code();
+                if (iso != null && meter != null) {
+                  assertThat(Double.parseDouble(iso))
+                      .isBetween(
+                          gear.camera().isoMinimum() * 0.89, gear.camera().isoMaximum() * 1.12);
+                }
+                runs++;
               }
-              String iso = r.setting(Setting.ISO).code();
-              if (iso != null && meter != null) {
-                assertThat(Double.parseDouble(iso))
-                    .isBetween(
-                        gear.camera().isoMinimum() * 0.89, gear.camera().isoMaximum() * 1.12);
-              }
-              runs++;
             }
           }
         }

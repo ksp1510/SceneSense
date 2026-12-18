@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "manufacturer": "CANON",
+  "lenses": [
+    {
+      "id": "canon-rf-s-18-45mm-f4-5-6-3-is-stm",
+      "manufacturer": "CANON",
+      "model": "RF-S18-45mm F4.5-6.3 IS STM",
+      "lensMount": "CANON_RF",
+      "coverage": "APS_C_CANON",
+      "optics": {
+        "focalLengthMinimumMm": 18,
+        "focalLengthMaximumMm": 45,
+        "maximumApertureWide": 4.5,
+        "maximumApertureTele": 6.3,
+        "source": "page"
+      },
+      "minimumAperture": {
+        "wide": 18,
+        "tele": 32,
+        "source": "museum"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 4.0,
+        "source": "page"
+      },
+      "sources": {
+        "page": {
+          "url": "https://www.usa.canon.com/shop/p/rf-s18-45mm-f4-5-6-3-is-stm",
+          "title": "RF-S18-45mm F4.5-6.3 IS STM (Canon USA product page, Technical Specifications)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        },
+        "museum": {
+          "url": "https://global.canon/en/c-museum/product/rf514.html",
+          "title": "RF-S18-45mm F4.5-6.3 IS STM - Canon Camera Museum",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18. Check: (1) Focal length '18-45mm' and mount 'RF Mount' from the Canon USA page; coverage APS-C from its 'automatic APS-C sensor cropping if used on full-frame EOS R-series cameras' and the RF-S designation. (2) Maximum apertures f/4.5 (wide) and f/6.3 (tele) come from the model name 'F4.5-6.3'; the page's spec row says only 'f/4.5 - f/32'. (3) Minimum aperture: the Camera Museum page says '18 (at 18 mm), 32 (at 45 mm)'; the Canon USA page says 'f/32' without a focal length. The museum values are recorded; confirm f/18 at 18 mm. (4) Stabilisation: 'Image Stabilization at up to 4 Stops of Shake Correction' (Canon USA); the museum page says the 4.0-stop figure was measured with the EOS R10 at 45 mm (CIPA)."
+      }
+    }
+  ]
+}

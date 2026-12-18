@@ -1,6 +1,10 @@
 {
   "version": 1,
   "mounts": "photography/catalogue/mounts.v1.json",
-  "cameras": [],
-  "lenses": []
+  "cameras": [
+    "photography/catalogue/cameras/canon.v1.json"
+  ],
+  "lenses": [
+    "photography/catalogue/lenses/canon.v1.json"
+  ]
 }

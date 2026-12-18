@@ -90,7 +90,7 @@ backend/src/main/resources/photography/catalogue/
 
 ### 3.3 Lens entry
 
-`id`, `manufacturer`, `model`, `lensMount` (`FIXED` for a built-in lens), `coverage` (`FULL_FRAME`, `APS_C`, `FOUR_THIRDS`, …: the image circle), focal length range, maximum aperture at each end, minimum aperture, `stabilisation` (presence, rated stops), `sources`, `verification`, as for cameras.
+`id`, `manufacturer`, `model`, `lensMount` (`FIXED` for a built-in lens), `coverage` (`FULL_FRAME`, `APS_C`, `FOUR_THIRDS`, …: the image circle), `optics` (focal length range, maximum aperture at each end), `minimumAperture` (at each end, with its own source: on many zooms it changes with focal length, and sources often state it apart from the other optics; the engine uses the narrowest aperture available at every focal length), `stabilisation` (presence, rated stops), `sources`, `verification`, as for cameras.
 
 ### 3.4 Validation at startup
 
@@ -223,4 +223,20 @@ Step 1 delivered §3, §4 and the read API in §6.2, with an empty production ca
 | Recommendations by catalogue id | Still step 3, with saved equipment | As planned. Step 1 tests the mapping directly. |
 
 The frontend's response schemas accept the new evidence and source values. No screen uses the catalogue yet (step 3).
+
+## 13. Step 2 progress
+
+**Fetching manufacturer pages.** Canon's UK and Europe sites refuse both automated fetches and the browser extension (HTTP 403, "Access Denied"). Canon USA's pages load in the user's Chrome through the Claude extension, and its spec-sheet PDFs download directly. Pages are read in the browser; values are recorded with the manufacturer's public URL. Nothing is filled from memory: a value no source states stays null.
+
+**Pilot (2026-12-18), all `UNVERIFIED`:**
+
+| Entry | Sources | For the owner to check (in the entry's `verification.notes`) |
+|---|---|---|
+| Canon RF mount | EOS R50 spec sheet | Only RF-S (APS-C) coverage recorded so far; full-frame coverage is added with the first full-frame RF entry |
+| Canon EOS R50 | EOS R50 spec-sheet PDF, linked from Canon USA's R50 page | The sheet says "APS-C CMOS sensor" but its "Screen Size" row reads 36.0 × 24.0 mm; the electronic first-curtain range is recorded as the mechanical range; manual focus not stated |
+| Canon RF-S18-45mm F4.5-6.3 IS STM | Canon USA product page; Canon Camera Museum page | Maximum apertures come from the model name; minimum aperture f/18 at 18 mm (museum) against "f/32" (Canon USA) |
+
+**Model change:** the lens's minimum aperture is now its own group with a value for each end (§3.3), because the pilot lens's sources state it separately and it changes along the zoom.
+
+**How to verify an entry:** open each cited source, check every value in the groups that cite it, and resolve the points in `verification.notes`. Then set `status` to `VERIFIED` with `verifiedBy` and `verifiedOn`, and clear or update the notes. The tests check that only verified entries are offered in production, that no source is test data, and that every unverified entry says what to check.
 

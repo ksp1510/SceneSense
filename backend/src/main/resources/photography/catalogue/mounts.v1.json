@@ -1,4 +1,30 @@
 {
   "version": 1,
-  "mounts": []
+  "mounts": [
+    {
+      "id": "CANON_RF",
+      "name": "Canon RF",
+      "manufacturer": "CANON",
+      "accepts": [
+        "APS_C_CANON"
+      ],
+      "source": "r50-spec",
+      "sources": {
+        "r50-spec": {
+          "url": "https://downloads.canon.com/ow/camera/EOS-R50-Spec-Sheet.pdf",
+          "title": "EOS R50 specifications (PDF linked from Canon USA's EOS R50 page)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Only RF-S (APS-C) coverage is recorded so far: the EOS R50 sheet lists 'Canon RF lens group (including RF-S lenses)' on an APS-C body. Full-frame RF coverage is added with the first full-frame RF lens or body, with its own source."
+      }
+    }
+  ]
 }

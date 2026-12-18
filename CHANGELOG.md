@@ -4,6 +4,12 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 4 step 2, Canon pilot (unverified)
+
+- **First catalogue entries**, drafted from Canon USA's pages and spec sheet read in the browser, all `UNVERIFIED` and so not offered in production: the Canon RF mount, the EOS R50 and the RF-S18-45mm F4.5-6.3 IS STM. Each entry's notes list what the owner should check, including a contradiction in Canon's R50 sheet and a minimum-aperture difference between two Canon sources ([PHASE-4-PLAN §13](docs/PHASE-4-PLAN.md#13-step-2-progress)).
+- **Lens minimum aperture per end:** `minimumAperture` is now its own group with a value at each end of the zoom and its own source. The engine uses the narrowest aperture available at every focal length.
+- **Tests:** the real catalogue is checked to contain no test data, to offer only verified entries in production, to give every body a lens, and to explain what to check on every unverified entry. The sweep over every pairing and intent now includes the real catalogue.
+
 ### Added: Phase 4 step 1 (camera and lens catalogue foundation)
 
 - **Catalogue as versioned files** ([ADR-0009](docs/adr/0009-catalogue-in-repo-files.md), [PHASE-4-PLAN](docs/PHASE-4-PLAN.md)): bodies, lenses and mounts under `photography/catalogue/`, loaded strictly at startup. Each value group cites a manufacturer source (URL, title, document version, region, date retrieved). Each entry is `UNVERIFIED` or `VERIFIED` (by whom and when), and can be retired. Values the manufacturer doesn't state are null, never guessed. The production catalogue is empty until the first entries are verified (step 2).

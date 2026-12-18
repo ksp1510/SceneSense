@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "manufacturer": "CANON",
+  "cameras": [
+    {
+      "id": "canon-eos-r50",
+      "manufacturer": "CANON",
+      "model": "EOS R50",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C_CANON",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "CANON_RF",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 32000,
+        "extendedMinimum": null,
+        "extendedMaximum": 51200,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.00025,
+        "electronicFastestSeconds": 0.000125,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "SHUTTER_PRIORITY",
+          "APERTURE_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "spec"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "SPOT",
+          "CENTRE_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "NO",
+        "ratedStops": null,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://downloads.canon.com/ow/camera/EOS-R50-Spec-Sheet.pdf",
+          "title": "EOS R50 specifications (PDF linked as 'View Full Technical Specs PDF' from https://www.usa.canon.com/shop/p/eos-r50)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "Drafted 2026-12-18 from the PDF text. Check: (1) sensor format APS_C_CANON: the sheet says 'APS-C CMOS sensor' but its 'Screen Size' row reads 'Approx. 36.0 x 24.0 mm', which contradicts it; the 1.6x Canon APS-C crop factor is not stated in this source. (2) Shutter: the sheet lists only 'Electronic 1st-curtain shutter: 1/4000th sec \u2013 30 seconds' and 'Electronic shutter: 1/8000th sec \u2013 30 seconds'; the first is recorded as the mechanical range the engine plans with. (3) Focus modes: One-Shot AF and Servo AF are stated; manual focus is not stated, so it is not listed. (4) Focus areas: Spot/1-point AF as single point, Expand and Flexible Zone AF as zone, Whole area AF as wide, 'Face Detect + Tracking AF' as tracking, People with eye detection as face/eye, Animals (dogs/cats/birds) as animal. (5) Metering: Evaluative, Spot and Center-weighted average; Partial has no engine equivalent and is left out. (6) Formats: JPEG, HEIF, RAW, C-RAW (C-RAW counted as RAW). (7) Bracketing: 'AEB \u00b13 stops'."
+      }
+    }
+  ]
+}

@@ -4,7 +4,8 @@ import com.scenesense.photography.equipment.SensorFormat;
 import java.util.Map;
 
 /**
- * A lens in the catalogue (PHASE-4-PLAN §3.3). The optics are always stated, so they are required.
+ * A lens in the catalogue (PHASE-4-PLAN §3.3). The optics and minimum aperture are always stated,
+ * so they are required.
  *
  * @param lensMount a mount id, or {@link #FIXED_MOUNT} for a compact's or bridge camera's lens
  * @param coverage the image circle: the largest sensor format the lens covers
@@ -17,6 +18,7 @@ public record LensEntry(
     String lensMount,
     SensorFormat coverage,
     Optics optics,
+    MinimumAperture minimumAperture,
     CameraEntry.StabilisationGroup stabilisation,
     Map<String, SourceRef> sources,
     Verification verification) {
@@ -29,7 +31,6 @@ public record LensEntry(
       double focalLengthMaximumMm,
       double maximumApertureWide,
       double maximumApertureTele,
-      double minimumAperture,
       String source)
       implements Cited {
     public Optics {
@@ -42,11 +43,28 @@ public record LensEntry(
           maximumApertureWide >= 0.7 && maximumApertureTele >= maximumApertureWide,
           "optics maximum apertures are invalid");
       Check.require(
-          minimumAperture > maximumApertureTele && minimumAperture <= 64,
-          "optics minimum aperture must be narrower than the maximum, at most f/64");
-      Check.require(
           focalLengthMaximumMm > focalLengthMinimumMm || maximumApertureTele == maximumApertureWide,
           "a prime has one maximum aperture");
+    }
+
+    boolean prime() {
+      return focalLengthMaximumMm == focalLengthMinimumMm;
+    }
+  }
+
+  /**
+   * The narrowest aperture at each end of the zoom: on many zooms it changes with focal length, and
+   * sources often state it separately from the other optics. Equal for a prime.
+   */
+  public record MinimumAperture(double wide, double tele, String source) implements Cited {
+    public MinimumAperture {
+      Check.require(
+          wide > 0 && wide <= 64 && tele > 0 && tele <= 64, "minimumAperture must be at most f/64");
+    }
+
+    /** The narrowest aperture available at every focal length. */
+    public double atEveryFocalLength() {
+      return Math.min(wide, tele);
     }
   }
 
@@ -58,8 +76,17 @@ public record LensEntry(
     Check.require(Check.present(lensMount), where + "lensMount is required");
     Check.require(coverage != null, where + "coverage is required");
     Check.require(optics != null, where + "optics is required");
+    Check.require(minimumAperture != null, where + "minimumAperture is required");
+    Check.require(
+        minimumAperture.wide() > optics.maximumApertureWide()
+            && minimumAperture.tele() > optics.maximumApertureTele(),
+        where + "the minimum aperture must be narrower than the maximum at each end");
+    Check.require(
+        !optics.prime() || minimumAperture.wide() == minimumAperture.tele(),
+        where + "a prime has one minimum aperture");
     Check.require(verification != null, where + "verification is required");
-    sources = Sources.check(where, sources, CameraEntry.cited(optics, stabilisation));
+    sources =
+        Sources.check(where, sources, CameraEntry.cited(optics, minimumAperture, stabilisation));
   }
 
   public boolean fixed() {

@@ -148,7 +148,9 @@ public final class CatalogueMapper {
             optics.focalLengthMaximumMm(),
             optics.maximumApertureWide(),
             optics.maximumApertureTele(),
-            optics.minimumAperture(),
+            // On a zoom whose narrowest aperture changes with focal length, the one available at
+            // every focal length: the engine's lens has one minimum aperture.
+            l.minimumAperture().atEveryFocalLength(),
             l.stabilisation() == null
                 ? Stabilisation.UNKNOWN
                 : l.stabilisation().toStabilisation());
