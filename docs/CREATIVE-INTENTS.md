@@ -1,15 +1,15 @@
 # SceneSense: Creative intents (the seven after Balanced)
 
-**Status:** proposed 2026-12-17 (Phase 5 step 3), awaiting the owner's approval of §2 before the engine changes.
+**Status:** implemented 2026-12-18 (Phase 5 step 3): extensions E1–E7 in §2 and all seven intents in §3, as proposed. The values are still provisional and await the owner's review; changing one is an edit to its intent file, not to code.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §4; [PRD](PRD.md) FR-04; [TDD](TDD.md) §6.4; [CREATIVE-INTENT-BALANCED](CREATIVE-INTENT-BALANCED.md) (the baseline the others vary from); [PHASE-5-PLAN](PHASE-5-PLAN.md); [ADR-0005](adr/0005-exposure-not-inferred-from-phone-imagery.md).
 
-`BALANCED` (default) and `MAXIMUM_SHARPNESS` exist. This document specifies `NATURAL_LANDSCAPE`, `PORTRAIT`, `LOW_LIGHT`, `BOKEH`, `FREEZE_MOTION`, `WILDLIFE` and `MOTION_BLUR`.
+`BALANCED` (default) and `MAXIMUM_SHARPNESS` came first. This document specifies `NATURAL_LANDSCAPE`, `PORTRAIT`, `LOW_LIGHT`, `BOKEH`, `FREEZE_MOTION`, `WILDLIFE` and `MOTION_BLUR`.
 
 Every value here is a **provisional rule of thumb**, with its reason, like the heuristics in PHASE-5-PLAN §3: none comes from the owner or a manufacturer. They live in the versioned intent files, so a photographer can review and change them (Phase 8, expert review) without code changes.
 
-## 1. What the engine can't express today
+## 1. What the engine couldn't express before step 3
 
-An intent can now set: priority weights and adaptive rules; the aperture strategy (the scene's target, or the lens's sweet spot); the hand-holding multiplier; ISO ceilings; whether the aperture may open; whether a tripod is the first answer. The aperture target, the motion floor, the exposure mode and the focus settings all come from the scene. So most of the seven need something new:
+An intent could set: priority weights and adaptive rules; the aperture strategy (the scene's target, or the lens's sweet spot); the hand-holding multiplier; ISO ceilings; whether the aperture may open; whether a tripod is the first answer. The aperture target, the motion floor, the exposure mode and the focus settings all come from the scene. So most of the seven need something new:
 
 | Intent | Needs |
 |---|---|
@@ -21,7 +21,7 @@ An intent can now set: priority weights and adaptive rules; the aperture strateg
 | Wildlife | Widest aperture; assume the animal moves; animal detection and tracking first; continuous focus |
 | Motion blur | A slow **target** shutter speed (the reverse of the floor); shutter priority; a tripod; ND filter stops in bright light |
 
-## 2. Engine extensions (decisions for the owner)
+## 2. Engine extensions (all implemented)
 
 | # | Extension | Proposal |
 |---|---|---|
@@ -141,4 +141,6 @@ Weights are in the order: subject sharpness, exposure preservation, depth of fie
 - The engine never throws for any scene, equipment or meter reading the API accepts; every fixed value is within the equipment (the sweep in `EngineEdgeCasesTest` covers all nine intents).
 - Without a meter reading, shutter speed is never a number (including Motion blur, whose target is a separate constraint).
 - Each intent's defining behaviour has a test: Natural landscape f/8–f/11 at base ISO; Portrait f/2.8 one person and f/5.6 group with eye detection; Low light and Bokeh wide open; Bokeh keeps the aperture and gives ND stops in bright light; Freeze motion one stop faster than Balanced; Wildlife animal detection and an assumed moving subject; Motion blur's target speed and ND stops.
-- Balanced and Maximum sharpness output is unchanged (captured responses compared before and after).
+- Balanced and Maximum sharpness behave as before: their intent files only gained the new fields with neutral values (multiplier 1, no assumed motion, no preferences, `STOP_DOWN`, no blur targets), and their existing tests pass unchanged.
+
+All four are covered by `IntentBehaviourTest` (19 tests), `EngineEdgeCasesTest` and `PhotographyDataLoaderTest`.
