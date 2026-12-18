@@ -19,6 +19,11 @@ test.beforeEach(async ({ page }) => {
 async function captureFrame(page: Page) {
   await page.goto("/analyze");
   await page.getByRole("button", { name: "Start camera" }).click();
+  await captureWhenLive(page);
+}
+
+/** Waits for the camera to deliver a frame, then captures it. */
+async function captureWhenLive(page: Page) {
   const camera = page.getByRole("dialog", { name: "Camera" });
   const video = camera.getByLabel("Live camera preview");
   await expect
@@ -73,8 +78,7 @@ test("keeps a thumbnail made in the browser only when the box is ticked", async 
 
   // The next frame starts unticked.
   await page.getByRole("button", { name: "New frame" }).click();
-  const camera = page.getByRole("dialog", { name: "Camera" });
-  await camera.getByRole("button", { name: "Capture frame" }).click();
+  await captureWhenLive(page);
   await expect(page.getByRole("checkbox", { name: /Keep a small thumbnail/ })).not.toBeChecked();
 });
 
