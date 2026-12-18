@@ -189,6 +189,7 @@ Response `200 OK`:
     { "setting": "SHUTTER_SPEED", "status": "REQUIRES_METERING", "evidence": ["SCENE_INFERENCE", "GENERIC_PROFILE"], "value": null, "display": "…", "minimum": null, "maximum": null, "explanation": { "reason": "…" } }
   ],
   "shutterFloor": { "value": "…", "display": "1/80 s", "cause": "CAMERA_SHAKE", "handheldOnly": true, "tripodLimit": null, "explanation": "…" },
+  "shutterTarget": null,
   "meteredExposure": null,
   "warnings": [],
   "assumptions": [{ "code": "GENERIC_EQUIPMENT", "message": "…" }],
@@ -200,6 +201,7 @@ Response `200 OK`:
 - `settings`: one entry each for `SHOOTING_MODE`, `APERTURE`, `SHUTTER_SPEED`, `ISO`, `FOCUS_MODE`, `FOCUS_AREA`, `METERING`, `WHITE_BALANCE`, `EXPOSURE_COMPENSATION`. `status`: `FIXED`, `RANGE` (`minimum` and `maximum` set), `REQUIRES_METERING` (`value` null and no number in `display`), `UNSUPPORTED_BY_EQUIPMENT`.
 - `evidence`: `SCENE_INFERENCE`, `EQUIPMENT_SPEC` (manufacturer data only), `USER_METER_READING`, `USER_INPUT`, `GENERIC_PROFILE`.
 - `cameraSource`, `lensSource`: `MANUFACTURER_VERIFIED`, `USER_INPUT`, `GENERIC`.
+- `shutterTarget`: only for a blur intent (`MOTION_BLUR`), otherwise null. `{ "value": "…", "display": "1/2 s", "kind": "FLOWING", "explanation": "…" }`, with `kind` one of `PANNING`, `FLOWING`, `NIGHT_LIGHTS`. A guideline for how slow to go for the effect, never the shutter speed itself: without a meter reading `SHUTTER_SPEED` is still `REQUIRES_METERING`.
 - `meteredExposure`: the reading as rounded, with its EV₁₀₀; null without a reading.
 
 | Status | Code | When |
@@ -210,7 +212,7 @@ Response `200 OK`:
 
 ### GET /intents
 
-The configured creative intents, default first: `[{ "id": "BALANCED", "name": "Balanced", "description": "…", "isDefault": true }, …]`.
+The configured creative intents, default first: `[{ "id": "BALANCED", "name": "Balanced", "description": "…", "isDefault": true }, …]`. All nine are configured ([CREATIVE-INTENTS](CREATIVE-INTENTS.md)).
 
 ### GET /equipment/generic-profiles
 

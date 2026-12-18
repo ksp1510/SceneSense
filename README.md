@@ -4,7 +4,7 @@ An AI-powered photography assistant. The phone camera observes a scene; SceneSen
 
 **Status:**
 - **Done:** Phases 1–3. That's accounts, sessions, error handling and health checks; the Scene Analyzer's live camera and still-frame capture; and AI scene analysis.
-- **Phase 5, steps 1–2:** the deterministic settings engine, with camera settings on the results screen for the Balanced and Maximum sharpness intents, a generic equipment profile or your own camera and lens, and exact values from your camera's meter reading. The other intents are still to come.
+- **Phase 5:** the deterministic settings engine, with camera settings on the results screen for all nine creative intents, a generic equipment profile or your own camera and lens, and exact values from your camera's meter reading. The intents' values are provisional rules of thumb, pending review.
 - **Deployment:** running on free plans (Vercel, Render, MongoDB Atlas); setup in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 See the [roadmap](docs/IMPLEMENTATION-ROADMAP.md).
@@ -74,6 +74,7 @@ The backend integration tests start MongoDB with Testcontainers. Without Docker,
 | [docs/PRD.md](docs/PRD.md) | Product requirements |
 | [docs/TDD.md](docs/TDD.md) | Technical design |
 | [docs/CREATIVE-INTENT-BALANCED.md](docs/CREATIVE-INTENT-BALANCED.md) | Balanced (default) creative intent |
+| [docs/CREATIVE-INTENTS.md](docs/CREATIVE-INTENTS.md) | The other seven creative intents and the engine settings they use |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the system is built today |
 | [docs/API-SPECIFICATION.md](docs/API-SPECIFICATION.md) | Endpoints and error codes |
 | [docs/DATABASE-SCHEMA.md](docs/DATABASE-SCHEMA.md) | Collections and indexes |

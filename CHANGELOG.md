@@ -4,6 +4,14 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 5 step 3 (the other seven creative intents)
+
+- **All nine intents are configured:** Natural landscape, Portrait, Low light, Bokeh, Freeze motion, Wildlife and Motion blur join Balanced and Maximum sharpness, each in its own versioned file (`photography/intents/*.v1.json`). Specification and the reason for every value: [docs/CREATIVE-INTENTS.md](docs/CREATIVE-INTENTS.md). The values are provisional rules of thumb awaiting the owner's review.
+- **New intent settings** (CREATIVE-INTENTS §2): aperture strategies `WIDE_OPEN` and `INTENT_TARGET` (an intent's own f-number, with larger-sensor and group variants); a motion-floor multiplier and an assumed minimum movement; preferred exposure mode, focus mode and focus areas, still limited by the camera; what to keep in too much light (`STOP_DOWN`, `KEEP_APERTURE`, `KEEP_SHUTTER`), with an ND filter strength from the meter reading; blur targets; a notice when the scene doesn't fit the intent; intent-specific advice.
+- **`shutterTarget` in the recommendation response:** a blur intent's target shutter speed (panning, flowing water, night lights), shown like the shutter floor. Without a meter reading, shutter speed itself is still never a number (ADR-0005). The web app defaults it to null for an older API.
+- **Intent picker is a dropdown** with the chosen intent's description, since nine radio buttons are too many on a phone.
+- **Tests:** `IntentBehaviourTest` (19: each intent's defining behaviour); `EngineEdgeCasesTest` now sweeps all nine intents (over 50,000 runs) and checks there's no shutter number without a meter reading; `PhotographyDataLoaderTest` and `RecommendationIT` expect all nine; results-screen, panel and end-to-end tests updated for the dropdown.
+
 ### Added: Phase 5 step 2 (camera settings in the app)
 
 - **Camera settings on the results screen:** after a scene analysis, choose the equipment and creative intent (Balanced or Maximum sharpness) and get the engine's settings. Each shows its status and what it's based on, with the reason, expected result, trade-offs and how to adjust it, plus the slowest safe shutter speed, alternatives, warnings and assumptions.
