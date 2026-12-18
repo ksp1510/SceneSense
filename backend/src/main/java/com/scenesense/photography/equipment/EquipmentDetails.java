@@ -12,11 +12,16 @@ import java.util.Set;
  * @param cropMode the camera crops the frame because the lens covers a smaller format
  * @param electronicFastestShutterSeconds the electronic shutter's fastest speed when it is faster
  *     than the mechanical one the engine plans with; null otherwise
+ * @param electronicShutterOnly the camera has no mechanical shutter, so every shot uses the
+ *     electronic one (D8)
  */
 public record EquipmentDetails(
-    Set<CameraField> filledFromGeneric, boolean cropMode, Double electronicFastestShutterSeconds) {
+    Set<CameraField> filledFromGeneric,
+    boolean cropMode,
+    Double electronicFastestShutterSeconds,
+    boolean electronicShutterOnly) {
 
-  public static final EquipmentDetails NONE = new EquipmentDetails(Set.of(), false, null);
+  public static final EquipmentDetails NONE = new EquipmentDetails(Set.of(), false, null, false);
 
   /** A camera value that can be filled from the generic floor when the manufacturer omits it. */
   public enum CameraField {

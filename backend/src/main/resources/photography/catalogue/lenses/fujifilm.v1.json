@@ -67,11 +67,7 @@
         "tele": 16,
         "source": "spec"
       },
-      "stabilisation": {
-        "presence": "NO",
-        "ratedStops": null,
-        "source": "spec"
-      },
+      "stabilisation": null,
       "sources": {
         "spec": {
           "url": "https://www.fujifilm-x.com/global/products/cameras/x100vi/specifications/",
@@ -86,7 +82,7 @@
         "verifiedBy": null,
         "verifiedOn": null,
         "retired": false,
-        "notes": "Drafted 2026-12-18. Check: (1) 'FUJINON single focal length lens', 'f 23mm (35mm format equivalent : 35mm)', 'Max. Aperture F2.0', 'Aperture F2 – F16'. (2) Stabilisation is in the body (6.0 stops), not the lens: recorded as none in the lens so it is not counted twice."
+        "notes": "Drafted 2026-12-18. Check: (1) 'FUJINON single focal length lens', 'f 23mm (35mm format equivalent : 35mm)', 'Max. Aperture F2.0', 'Aperture F2 – F16'. (2) Lens stabilisation is not stated (the body has sensor-shift stabilisation), so the lens group is left empty."
       }
     }
   ]

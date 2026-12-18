@@ -162,7 +162,8 @@ public final class CatalogueMapper {
         new EquipmentDetails(
             filled,
             pairing.cropMode(),
-            electronic != null && electronic < fastest ? electronic : null));
+            electronic != null && electronic < fastest ? electronic : null,
+            shutter != null && electronicOnly(shutter)));
   }
 
   /** The mechanical range (D8), or the electronic one on a body with no mechanical shutter. */

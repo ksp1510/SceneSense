@@ -75,7 +75,11 @@ class CatalogueMapperTest {
         .doesNotContain(EvidenceSource.GENERIC_PROFILE, EvidenceSource.UNVERIFIED_EQUIPMENT_SPEC);
     assertThat(codes(r.assumptions()))
         .doesNotContain(
-            "GENERIC_EQUIPMENT", "UNVERIFIED_EQUIPMENT", "EQUIPMENT_VALUES_FILLED", "CROP_MODE");
+            "GENERIC_EQUIPMENT",
+            "UNVERIFIED_EQUIPMENT",
+            "EQUIPMENT_VALUES_FILLED",
+            "CROP_MODE",
+            "ELECTRONIC_SHUTTER_ONLY");
   }
 
   @Test
@@ -186,6 +190,8 @@ class CatalogueMapperTest {
     assertThat(gear.details().filledFromGeneric())
         .doesNotContain(CameraField.SLOWEST_SHUTTER, CameraField.FASTEST_SHUTTER);
     assertThat(gear.details().electronicFastestShutterSeconds()).isNull();
+    assertThat(gear.details().electronicShutterOnly()).isTrue();
+    assertThat(codes(recommend(gear, null).assumptions())).contains("ELECTRONIC_SHUTTER_ONLY");
   }
 
   @Test
@@ -214,7 +220,7 @@ class CatalogueMapperTest {
                 1 / 1000.0,
                 Stabilisation.NONE),
             full.lens(),
-            new EquipmentDetails(java.util.Set.of(), false, 1 / 8000.0));
+            new EquipmentDetails(java.util.Set.of(), false, 1 / 8000.0, false));
     var bird =
         scene(SceneCategory.WILDLIFE, SubjectKind.BIRD)
             .motion(Motion.FAST, Confidence.HIGH)

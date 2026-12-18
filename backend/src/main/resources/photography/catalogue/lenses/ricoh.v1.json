@@ -20,11 +20,7 @@
         "tele": 16,
         "source": "spec"
       },
-      "stabilisation": {
-        "presence": "NO",
-        "ratedStops": null,
-        "source": "spec"
-      },
+      "stabilisation": null,
       "sources": {
         "spec": {
           "url": "https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/",
@@ -39,7 +35,7 @@
         "verifiedBy": null,
         "verifiedOn": null,
         "retired": false,
-        "notes": "Drafted 2026-12-18. Check: 'Focal Length, Aperture 18.3mm ... F2.8～F16'; construction '6 elements in 4 groups'. Stabilisation is in the body (sensor-shift SR), recorded as none in the lens so it is not counted twice."
+        "notes": "Drafted 2026-12-18. Check: 'Focal Length, Aperture 18.3mm ... F2.8～F16'; construction '6 elements in 4 groups'. Lens stabilisation is not stated (the body has sensor-shift stabilisation), so the lens group is left empty."
       }
     },
     {
@@ -60,11 +56,7 @@
         "tele": 16,
         "source": "spec"
       },
-      "stabilisation": {
-        "presence": "NO",
-        "ratedStops": null,
-        "source": "spec"
-      },
+      "stabilisation": null,
       "sources": {
         "spec": {
           "url": "https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/",
@@ -79,7 +71,7 @@
         "verifiedBy": null,
         "verifiedOn": null,
         "retired": false,
-        "notes": "Drafted 2026-12-18. Check: 'Focal Length, Aperture 26.1mm ... F2.8～F16'; construction '7 elements in 5 groups'. Stabilisation is in the body (sensor-shift SR), recorded as none in the lens so it is not counted twice."
+        "notes": "Drafted 2026-12-18. Check: 'Focal Length, Aperture 26.1mm ... F2.8～F16'; construction '7 elements in 5 groups'. Lens stabilisation is not stated (the body has sensor-shift stabilisation), so the lens group is left empty."
       }
     },
     {
