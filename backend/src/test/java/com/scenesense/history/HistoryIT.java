@@ -286,7 +286,27 @@ class HistoryIT extends IntegrationTest {
         .containsExactlyInAnyOrder(
             "sceneAnalysisId", "intent", "focalLengthMm", "meterReading", "equipment");
 
-    // A client can't store settings of its own: unknown fields are refused or ignored, never kept.
+    // A client can't store settings of its own: extra fields never reach the snapshot.
+    int status =
+        as(
+                session,
+                post("/api/v1/saved-recommendations")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(
+                        ("{\"sceneAnalysisId\": \"%s\", \"intent\": \"BALANCED\", \"equipment\": %s,"
+                                + " \"recommendation\": {\"settings\": []}, \"settings\":"
+                                + " [{\"setting\": \"ISO\", \"value\": \"999999\"}]}")
+                            .formatted(id, GENERIC)))
+            .andReturn()
+            .getResponse()
+            .getStatus();
+    assertThat(status).isIn(201, 400);
+    for (SavedRecommendation stored : mongo.findAll(SavedRecommendation.class)) {
+      assertThat(mapper.valueToTree(stored.response())).isEqualTo(mapper.readTree(live));
+      assertThat(stored.request().keySet())
+          .containsExactlyInAnyOrder(
+              "sceneAnalysisId", "intent", "focalLengthMm", "meterReading", "equipment");
+    }
     save(session, id, "{\"genericProfileId\": \"no-such-profile\"}")
         .andExpect(status().isBadRequest());
     as(session, get("/api/v1/saved-recommendations/" + savedId))

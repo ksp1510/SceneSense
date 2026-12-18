@@ -148,6 +148,8 @@ Anyone who finds the URL can register, and each account can run 30 analyses an h
 
   Check each provider's current terms.
 
+**Deleted history and backups.** Deleting an analysis or all history (Phase 7) removes it from the database at once. Whether copies remain in backups depends on the backup settings of the Atlas tier in use; check them in Atlas and state the result in the privacy notice before a public launch.
+
 ## 8. Troubleshooting
 
 | Symptom | Likely cause |
