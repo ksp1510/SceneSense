@@ -6,13 +6,14 @@
       "name": "Canon RF",
       "manufacturer": "CANON",
       "accepts": [
-        "APS_C_CANON"
+        "APS_C_CANON",
+        "FULL_FRAME"
       ],
-      "source": "r50-spec",
+      "source": "r6-spec",
       "sources": {
-        "r50-spec": {
-          "url": "https://downloads.canon.com/ow/camera/EOS-R50-Spec-Sheet.pdf",
-          "title": "EOS R50 specifications (PDF linked from Canon USA's EOS R50 page)",
+        "r6-spec": {
+          "url": "https://downloads.canon.com/nw/camera/products/eos/r6-markii/R6-MarkII-SpecSheet.pdf",
+          "title": "EOS R6 Mark II specifications (Canon USA PDF)",
           "documentVersion": null,
           "region": "US",
           "retrievedOn": "2026-12-18"
@@ -23,7 +24,7 @@
         "verifiedBy": null,
         "verifiedOn": null,
         "retired": false,
-        "notes": "Only RF-S (APS-C) coverage is recorded so far: the EOS R50 sheet lists 'Canon RF lens group (including RF-S lenses)' on an APS-C body. Full-frame RF coverage is added with the first full-frame RF lens or body, with its own source."
+        "notes": "The EOS R6 Mark II, a full-frame RF body, lists 'Canon RF lens group (including RF-S lenses)'; the EOS R50 sheet lists the same for an APS-C body. Full-frame coverage of RF lenses is given per lens (e.g. the RF24-105mm sheet's CIPA test on the EOS R)."
       }
     },
     {
@@ -202,6 +203,32 @@
         "verifiedOn": null,
         "retired": false,
         "notes": "The K-3 Mark III (APS-C) takes 'KAF4, KAF3, KAF2 (power zoom compatible), KAF, KA mount lens'. Only APS-C coverage is recorded; full-frame K-mount lenses are added with a source."
+      }
+    },
+    {
+      "id": "CANON_EF",
+      "name": "Canon EF",
+      "manufacturer": "CANON",
+      "accepts": [
+        "APS_C_CANON",
+        "FULL_FRAME"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://downloads.canon.com/nw/camera/products/eos/90d/specs/eos-90d-specifications.pdf",
+          "title": "EOS 90D specifications (Canon USA PDF)",
+          "documentVersion": null,
+          "region": "US",
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The EOS 90D sheet lists 'Canon EF Lenses (including EF-S lenses, excluding EF-M lenses)' for the 'Canon EF Mount': EF-S (APS-C) and EF lenses. EF on RF via the Mount Adapter EF-EOS R is not modelled."
       }
     }
   ]

@@ -7,6 +7,7 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 ### Added: Phase 4 step 2, Canon pilot (unverified)
 
 - **First catalogue entries**, drafted from Canon USA's pages and spec sheet read in the browser, all `UNVERIFIED` and so not offered in production: the Canon RF mount, the EOS R50 and the RF-S18-45mm F4.5-6.3 IS STM. Each entry's notes list what the owner should check, including a contradiction in Canon's R50 sheet and a minimum-aperture difference between two Canon sources ([PHASE-4-PLAN §13](docs/PHASE-4-PLAN.md#13-step-2-progress)).
+- **Canon entries (unverified):** EOS R6 Mark II, EOS 90D, RF24-105mm F4-7.1 IS STM, EF-S18-135mm f/3.5-5.6 IS USM and the EF mount; the RF mount now accepts full-frame lenses.
 - **Sony entries (unverified):** the E mount, ZV-E10 II, α6700, α7 IV, RX10 IV and two E-mount kit lenses, from Sony USA's support spec pages and Sony's help guides.
 - **Ricoh entries (unverified):** the PENTAX K mount, GR III, GR IIIx, PENTAX K-3 Mark III and the HD PENTAX-DA★16-50mm, from Ricoh Imaging's spec pages.
 - **OM System entries (unverified):** the OM-1 Mark II and M.Zuiko Digital ED 12-40mm F2.8 PRO II. The OM-5 waits: its sources could not be read.
