@@ -123,6 +123,7 @@ class GenericEquipmentTest {
     assertThat(List.of(SpecSource.values()).stream().map(ResolvedEquipment::evidenceFor).toList())
         .containsExactly(
             EvidenceSource.EQUIPMENT_SPEC,
+            EvidenceSource.UNVERIFIED_EQUIPMENT_SPEC,
             EvidenceSource.USER_INPUT,
             EvidenceSource.GENERIC_PROFILE,
             EvidenceSource.GENERIC_PROFILE);

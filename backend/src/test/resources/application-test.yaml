@@ -4,6 +4,9 @@ scenesense:
   auth:
     refresh-cookie:
       secure: true
+  catalogue:
+    # Example entries (test data); the real catalogue's files are checked by CatalogueDataTest.
+    index: photography/catalogue-fixture/index.v1.json
   rate-limit:
     # Individual tests enable limits where they are the subject of the test.
     enabled: false

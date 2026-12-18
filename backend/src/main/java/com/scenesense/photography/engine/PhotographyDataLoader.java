@@ -1,5 +1,10 @@
 package com.scenesense.photography.engine;
 
+import com.scenesense.photography.catalogue.CameraEntry;
+import com.scenesense.photography.catalogue.Catalogue;
+import com.scenesense.photography.catalogue.CatalogueFiles;
+import com.scenesense.photography.catalogue.LensEntry;
+import com.scenesense.photography.catalogue.MountEntry;
 import com.scenesense.photography.equipment.GenericEquipment;
 import com.scenesense.photography.intent.CreativeIntent;
 import com.scenesense.photography.intent.IntentCatalog;
@@ -59,6 +64,32 @@ public final class PhotographyDataLoader {
 
   public IntentCatalog intents() {
     return intents(INTENT_RESOURCES);
+  }
+
+  /** The default catalogue index; tests and local setups can point at another. */
+  public static final String CATALOGUE_INDEX_RESOURCE = "photography/catalogue/index.v1.json";
+
+  /**
+   * The camera and lens catalogue listed by {@code indexResource}, validated as a whole
+   * (PHASE-4-PLAN §3.4).
+   */
+  public Catalogue catalogue(String indexResource) {
+    CatalogueFiles.Index index = read(indexResource, CatalogueFiles.Index.class);
+    List<MountEntry> mounts = read(index.mounts(), CatalogueFiles.MountFile.class).mounts();
+    List<CameraEntry> cameras = new ArrayList<>();
+    for (String resource : index.cameras()) {
+      cameras.addAll(read(resource, CatalogueFiles.CameraFile.class).cameras());
+    }
+    List<LensEntry> lenses = new ArrayList<>();
+    for (String resource : index.lenses()) {
+      lenses.addAll(read(resource, CatalogueFiles.LensFile.class).lenses());
+    }
+    try {
+      return new Catalogue(mounts, cameras, lenses);
+    } catch (IllegalArgumentException e) {
+      throw new IllegalStateException(
+          "Invalid catalogue " + indexResource + ": " + e.getMessage(), e);
+    }
   }
 
   IntentCatalog intents(List<String> resources) {

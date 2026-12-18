@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "mounts": "photography/catalogue/mounts.v1.json",
+  "cameras": [],
+  "lenses": []
+}

@@ -9,6 +9,7 @@ import com.scenesense.analysis.scene.SceneFacts.SubjectKind;
 import com.scenesense.photography.engine.ExposurePlan.BlurKind;
 import com.scenesense.photography.engine.ExposurePlan.SubjectLimit;
 import com.scenesense.photography.equipment.CameraSpec;
+import com.scenesense.photography.equipment.EquipmentDetails;
 import com.scenesense.photography.equipment.ExposureMode;
 import com.scenesense.photography.equipment.FocusArea;
 import com.scenesense.photography.equipment.FocusMode;
@@ -281,6 +282,14 @@ public final class PhotographyEngine {
     return Math.round(value * 100) / 100.0;
   }
 
+  /** "a", "a and b", "a, b and c". */
+  static String joinLabels(List<String> labels) {
+    if (labels.size() <= 1) {
+      return String.join("", labels);
+    }
+    return String.join(", ", labels.subList(0, labels.size() - 1)) + " and " + labels.getLast();
+  }
+
   private static String capitalise(String text) {
     return text.isEmpty() ? text : Character.toUpperCase(text.charAt(0)) + text.substring(1);
   }
@@ -371,6 +380,18 @@ public final class PhotographyEngine {
       if (solution.ndFilterStops() > 0) {
         warnings.add(new Notice("ND_FILTER_NEEDED", ndWarning()));
       }
+      Double electronic = gear.profile().details().electronicFastestShutterSeconds();
+      if (electronic != null
+          && Stop.nearestShutter(electronic).compareTo(gear.fastestShutter()) > 0
+          && (plan.floorBeyondCamera() || solution.exposureShortfallThirds() > 0)) {
+        warnings.add(
+            new Notice(
+                "ELECTRONIC_SHUTTER_AVAILABLE",
+                "These settings use the mechanical shutter, which stops at %s. The camera's electronic shutter goes to %s, but moving subjects can look distorted with it and it may band under artificial light."
+                    .formatted(
+                        gear.fastestShutter().display(),
+                        Stop.nearestShutter(electronic).display())));
+      }
       if (solution.exposureShortfallThirds() > 0) {
         warnings.add(
             new Notice(
@@ -438,6 +459,31 @@ public final class PhotographyEngine {
         notes.add(
             new Notice(
                 "MOCK_EQUIPMENT", "Example equipment for testing only; not real specifications."));
+      }
+      if (cameraSource == SpecSource.MANUFACTURER_UNVERIFIED
+          || lensSource == SpecSource.MANUFACTURER_UNVERIFIED) {
+        notes.add(
+            new Notice(
+                "UNVERIFIED_EQUIPMENT",
+                "This camera or lens comes from manufacturer documentation that hasn't been checked yet. Check the limits against your own equipment."));
+      }
+      var details = gear.profile().details();
+      if (!details.filledFromGeneric().isEmpty()) {
+        notes.add(
+            new Notice(
+                "EQUIPMENT_VALUES_FILLED",
+                "The manufacturer doesn't state this camera's %s, so typical values every current camera supports are used instead."
+                    .formatted(
+                        joinLabels(
+                            details.filledFromGeneric().stream()
+                                .map(EquipmentDetails.CameraField::label)
+                                .toList()))));
+      }
+      if (details.cropMode()) {
+        notes.add(
+            new Notice(
+                "CROP_MODE",
+                "This lens is made for a smaller sensor, so the camera crops the frame to fit it. The settings use the cropped format; the photograph has fewer pixels."));
       }
       return notes;
     }

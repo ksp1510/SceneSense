@@ -1,0 +1,54 @@
+package com.scenesense.photography.equipment;
+
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.Set;
+
+/**
+ * What a catalogue entry adds to a camera-and-lens profile (PHASE-4-PLAN D6, D8, §4.2).
+ *
+ * @param filledFromGeneric camera values the manufacturer doesn't state, taken from the generic
+ *     floor instead; values limited by them carry {@code GENERIC_PROFILE} evidence
+ * @param cropMode the camera crops the frame because the lens covers a smaller format
+ * @param electronicFastestShutterSeconds the electronic shutter's fastest speed when it is faster
+ *     than the mechanical one the engine plans with; null otherwise
+ */
+public record EquipmentDetails(
+    Set<CameraField> filledFromGeneric, boolean cropMode, Double electronicFastestShutterSeconds) {
+
+  public static final EquipmentDetails NONE = new EquipmentDetails(Set.of(), false, null);
+
+  /** A camera value that can be filled from the generic floor when the manufacturer omits it. */
+  public enum CameraField {
+    ISO_MINIMUM("lowest native ISO"),
+    ISO_MAXIMUM("highest native ISO"),
+    SLOWEST_SHUTTER("slowest shutter speed"),
+    FASTEST_SHUTTER("fastest shutter speed"),
+    EXPOSURE_MODES("exposure modes"),
+    FOCUS_MODES("focus modes"),
+    FOCUS_AREAS("focus areas"),
+    METERING_MODES("metering modes"),
+    RAW("RAW recording"),
+    BRACKETING("exposure bracketing");
+
+    private final String label;
+
+    CameraField(String label) {
+      this.label = label;
+    }
+
+    public String label() {
+      return label;
+    }
+  }
+
+  public EquipmentDetails {
+    filledFromGeneric =
+        filledFromGeneric == null || filledFromGeneric.isEmpty()
+            ? Set.of()
+            : Collections.unmodifiableSet(EnumSet.copyOf(filledFromGeneric));
+    CameraSpec.require(
+        electronicFastestShutterSeconds == null || electronicFastestShutterSeconds > 0,
+        "electronicFastestShutterSeconds must be positive");
+  }
+}

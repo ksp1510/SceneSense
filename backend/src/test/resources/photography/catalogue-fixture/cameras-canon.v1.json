@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "manufacturer": "CANON",
+  "cameras": [
+    {
+      "id": "example-full-frame-body",
+      "manufacturer": "CANON",
+      "model": "Example Full-Frame Body",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FULL_FRAME",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "EXAMPLE_MOUNT",
+        "builtInLensId": null,
+        "autoCrop": [
+          {
+            "coverage": "APS_C_CANON",
+            "cropFactor": 1.6
+          }
+        ],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 25600,
+        "extendedMinimum": 50,
+        "extendedMaximum": 102400,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "manual"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 7.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-full-frame-body-spec",
+          "title": "Example example-full-frame-body-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "manual": {
+          "url": "https://example.com/example-full-frame-body-manual",
+          "title": "Example example-full-frame-body-manual (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not a real product."
+      }
+    },
+    {
+      "id": "example-aps-c-body",
+      "manufacturer": "CANON",
+      "model": "Example APS-C Body",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "APS_C_CANON",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "EXAMPLE_MOUNT",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 25600,
+        "extendedMinimum": 50,
+        "extendedMaximum": 102400,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "manual"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 7.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-aps-c-body-spec",
+          "title": "Example example-aps-c-body-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "manual": {
+          "url": "https://example.com/example-aps-c-body-manual",
+          "title": "Example example-aps-c-body-manual (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not a real product."
+      }
+    },
+    {
+      "id": "example-sparse-body",
+      "manufacturer": "CANON",
+      "model": "Example Sparse Body",
+      "type": "DSLR",
+      "sensor": {
+        "format": "FULL_FRAME",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "EXAMPLE_MOUNT",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": null,
+        "extendedMinimum": null,
+        "extendedMaximum": null,
+        "source": "spec"
+      },
+      "shutter": null,
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "manual"
+      },
+      "autofocus": null,
+      "metering": null,
+      "stabilisation": null,
+      "imageFormats": null,
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-sparse-body-spec",
+          "title": "Example example-sparse-body-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "manual": {
+          "url": "https://example.com/example-sparse-body-manual",
+          "title": "Example example-sparse-body-manual (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not a real product."
+      }
+    },
+    {
+      "id": "example-unverified-body",
+      "manufacturer": "CANON",
+      "model": "Example Unverified Body",
+      "type": "MIRRORLESS",
+      "sensor": {
+        "format": "FULL_FRAME",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": "EXAMPLE_MOUNT",
+        "builtInLensId": null,
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 25600,
+        "extendedMinimum": 50,
+        "extendedMaximum": 102400,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "manual"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 7.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-unverified-body-spec",
+          "title": "Example example-unverified-body-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "manual": {
+          "url": "https://example.com/example-unverified-body-manual",
+          "title": "Example example-unverified-body-manual (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": null
+      }
+    },
+    {
+      "id": "example-compact",
+      "manufacturer": "CANON",
+      "model": "Example Compact",
+      "type": "COMPACT",
+      "sensor": {
+        "format": "APS_C_CANON",
+        "cropFactor": null,
+        "source": "spec"
+      },
+      "mount": {
+        "lensMount": null,
+        "builtInLensId": "example-compact-lens",
+        "autoCrop": [],
+        "source": "spec"
+      },
+      "iso": {
+        "nativeMinimum": 100,
+        "nativeMaximum": 25600,
+        "extendedMinimum": 50,
+        "extendedMaximum": 102400,
+        "source": "spec"
+      },
+      "shutter": {
+        "mechanicalSlowestSeconds": 30,
+        "mechanicalFastestSeconds": 0.000125,
+        "electronicFastestSeconds": 3.125e-05,
+        "bulb": true,
+        "source": "spec"
+      },
+      "exposureModes": {
+        "values": [
+          "PROGRAM",
+          "APERTURE_PRIORITY",
+          "SHUTTER_PRIORITY",
+          "MANUAL"
+        ],
+        "source": "manual"
+      },
+      "autofocus": {
+        "focusModes": [
+          "SINGLE",
+          "CONTINUOUS",
+          "MANUAL"
+        ],
+        "focusAreas": [
+          "SINGLE_POINT",
+          "ZONE",
+          "WIDE",
+          "TRACKING",
+          "FACE_EYE_DETECTION",
+          "ANIMAL_DETECTION"
+        ],
+        "source": "spec"
+      },
+      "metering": {
+        "values": [
+          "EVALUATIVE",
+          "CENTRE_WEIGHTED",
+          "SPOT",
+          "HIGHLIGHT_WEIGHTED"
+        ],
+        "source": "spec"
+      },
+      "stabilisation": {
+        "presence": "YES",
+        "ratedStops": 7.0,
+        "source": "spec"
+      },
+      "imageFormats": {
+        "values": [
+          "RAW",
+          "JPEG",
+          "HEIF"
+        ],
+        "bracketing": true,
+        "source": "spec"
+      },
+      "sources": {
+        "spec": {
+          "url": "https://example.com/example-compact-spec",
+          "title": "Example example-compact-spec (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        },
+        "manual": {
+          "url": "https://example.com/example-compact-manual",
+          "title": "Example example-compact-manual (test data)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "verifiedBy": "Test fixture",
+        "verifiedOn": "2026-12-18",
+        "retired": false,
+        "notes": "Test data, not a real product."
+      }
+    }
+  ]
+}

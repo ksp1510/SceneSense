@@ -668,6 +668,8 @@ MongoDB collections:
 
 ### camera_models
 
+> **As built (Phase 4):** the catalogue is versioned JSON in the repo, not MongoDB collections ([ADR-0009](adr/0009-catalogue-in-repo-files.md)); its shape is in [PHASE-4-PLAN §3](PHASE-4-PLAN.md#3-catalogue-data). The `camera_models` and `lenses` sketches below are kept for history.
+
 ```json
 {
   "_id": "ObjectId",

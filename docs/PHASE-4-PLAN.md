@@ -1,6 +1,6 @@
 # SceneSense: Phase 4 plan (camera equipment)
 
-**Status:** approved by the owner on 2026-12-18, including D4–D10 and the §7 model list. Step 1 in progress.
+**Status:** approved by the owner on 2026-12-18, including D4–D10 and the §7 model list. Step 1 (catalogue foundation) implemented on 2026-12-18; the details that differ from this plan are in §12.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §5 and §6; [PRD](PRD.md) §D, FR-06; [TDD](TDD.md) §4.2, §4.3, §9, §10; [PHASE-5-PLAN](PHASE-5-PLAN.md) §6 (S1–S3, which deferred saved equipment and the verified catalogue to this phase); [ADR-0005](adr/0005-exposure-not-inferred-from-phone-imagery.md).
 
 ## 1. Goal and scope
@@ -207,3 +207,20 @@ ADR-0009 (new); TDD §9 and §10 (the catalogue in files; the `MAXIMUM_DETAIL` a
 | Regional pages or firmware updates differ | Record the page's region and document or firmware version; corrections through pull requests |
 | Verification is the bottleneck | One checklist per entry, grouped by source page; Phase 4 needs only one verified body and lens per manufacturer to finish |
 | A saved kit refers to a removed entry | Entries are retired, never deleted |
+
+## 12. Step 1 as built
+
+Step 1 delivered §3, §4 and the read API in §6.2, with an empty production catalogue (`index.v1.json`, `mounts.v1.json`) and an example catalogue for tests. These details differ from the plan above:
+
+| Plan | As built | Why |
+|---|---|---|
+| `verification.status` `RETIRED` | `status` is `UNVERIFIED` or `VERIFIED`, with a separate `retired` flag | A retired entry still maps to the evidence its verification earns |
+| `autofocus.subjectDetection` | `autofocus.focusAreas` uses the engine's focus areas directly (`FACE_EYE_DETECTION`, `ANIMAL_DETECTION`, `TRACKING`, …) | Avoids a second mapping between the data and the engine |
+| A value limited by a filled-in field shows `GENERIC_PROFILE` (§4.3) | When any camera value is filled, every value limited by the equipment carries `GENERIC_PROFILE` alongside the camera's evidence, and a notice names the filled values | The engine doesn't track which limit bound each value. Marking all of them over-reports rather than under-reports. |
+| Values not stated are filled (D6) | `sensor`, `mount` and `exposureModes` are required, and lens optics too; RAW not stated is taken as *no RAW* rather than the generic profile's *RAW* | Every manufacturer states these, and the generic floor's assumptions are for interchangeable-lens cameras. Never recommending RAW to a camera that may lack it is the safe side. |
+| Electronic shutter notice (D8) | `ELECTRONIC_SHUTTER_AVAILABLE`, when the subject needs a faster speed than the mechanical shutter or the scene is too bright for it, and a meter reading has been entered | The engine only knows those limits are hit once it has solved the exposure |
+| Manufacturer file names `cameras/canon.v1.json` | Listed in `index.v1.json`, so a manufacturer's files are added with its first entries in step 2 | No empty files |
+| Recommendations by catalogue id | Still step 3, with saved equipment | As planned. Step 1 tests the mapping directly. |
+
+The frontend's response schemas accept the new evidence and source values. No screen uses the catalogue yet (step 3).
+

@@ -17,7 +17,9 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 
 **Rule:** a suite that could not run in an environment is reported as *not run*, never as passing.
 
-`SCENESENSE_TEST_MONGODB_URI` exists for machines without Docker. The integration tests clear the `users`, `refresh_tokens`, `scene_analyses` and `ai_usage` collections of the `scenesense_test` database, so never point it at a database whose data matters.
+`SCENESENSE_TEST_MONGODB_URI` exists for machines without Docker. The integration tests clear the `users`, `refresh_tokens`, `scene_analyses` and `ai_usage` collections of the `scenesense_test` database, so never point it at a database whose data matters. With a local MongoDB on the default port: `SCENESENSE_TEST_MONGODB_URI='mongodb://localhost:27017/?directConnection=true' ./mvnw verify`.
+
+The integration tests load the example catalogue in `src/test/resources/photography/catalogue-fixture/` (`application-test.yaml`). Its entries are test data with example.com sources, not real products.
 
 ## Backend
 
@@ -44,6 +46,8 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `IntentBehaviourTest` | Each intent's defining behaviour ([CREATIVE-INTENTS §4](CREATIVE-INTENTS.md)): Natural landscape f/8 on APS-C and f/11 on full frame at base ISO; Portrait f/2.8 for one person, f/5.6 for a group, never wider than the lens; Low light and Bokeh wide open, Low light with more ISO than Balanced; Bokeh keeps its aperture with an ND filter in bright light, and warns without a meter reading; Freeze motion one stop faster in shutter priority; Wildlife wide open with animal detection and assumed movement; Motion blur's target without a shutter number, hand-held panning and long night lights, narrower aperture then ND in daylight; a notice whenever the scene doesn't fit |
 | `MeterLoopTest` | Worked meter readings (sunny, dim, too bright, birds in good, dull and very dull light, a still person indoors, the night sky); tripod at base ISO when only shake limits; ranked alternatives a stop apart, never past the diffraction cap for Maximum sharpness; an invariant sweep of 1,656 combinations: values within equipment limits, metered exposure kept exactly, any shutter speed below the floor or the subject's own limit warned about |
 | `TrustedProxyFilterTest` | Client IP from the proxy header: first address, IPv4 and IPv6 literals; host names and malformed values ignored; the secret must be 32+ characters and is never shown |
+| `CatalogueTest` | The example catalogue (test data): only verified entries offered unless switched on; retired entries resolve but aren't offered; an unverified mount hides its bodies and lenses; built-in lenses only with their camera; compatibility (full-frame lens on APS-C, documented crop mode, none without it, compacts); validation rejects uncited or unlisted sources, non-https URLs, verified entries without who and when, unknown mounts and coverages, duplicate ids, built-in lens mistakes, needless crop modes, missing and unknown fields; the real catalogue files load |
+| `CatalogueMapperTest` | Catalogue entries in the engine: a verified pairing gives `EQUIPMENT_SPEC`; unstated values come from the generic floor with `GENERIC_PROFILE` evidence and a notice naming them; an unverified lens makes the pairing unverified, never `EQUIPMENT_SPEC`; crop mode uses the cropped format; built-in lenses; the electronic shutter mentioned only when the mechanical one falls short; every pairing × every intent × four meter readings × three subjects within limits, no shutter number without a meter reading |
 | `SceneFactsAdapterTest` | Uncertain movement planned one level faster; unknown movement planned as slow; a repeated challenge tolerated |
 
 ### Integration tests (full application + MongoDB, MockMvc)
@@ -58,6 +62,8 @@ CI (`.github/workflows/ci.yml`) runs all suites and the frontend production buil
 | `ReadinessWithoutDatabaseIT` | MongoDB unreachable → readiness 503, liveness 200 |
 | `SceneAnalysisIT` | Provider mocked: 201 with `Location`; stored analysis and usage record; provider internals not returned; owner-only reads; authentication; invalid uploads never reach the provider; every provider failure → its documented code and a usage record |
 | `TrustedProxyIT` | With `PROXY_SHARED_SECRET` set: `/api` refused without or with a wrong secret (403); health open; per-IP rate limits keyed by the forwarded client address, so visitors behind one proxy are independent |
+| `CatalogueIT` | Against the example catalogue, unverified entries off: sign-in required; seven manufacturers; filters and search; a body's values with their sources, unstated values null, who verified not exposed; unverified and unknown ids 404; lenses for a body with crop mode, built-in lens for a compact; bad `cameraId`, overlong `q` and unknown enum rejected |
+| `CatalogueUnverifiedIT` | With `show-unverified` on: unverified bodies and lenses offered, marked `UNVERIFIED` |
 | `RecommendationIT` | `POST /recommendations` with a generic profile (no shutter number without a meter reading, generic evidence and notice) and with user-entered gear plus a meter reading (exact shutter, EV₁₀₀ 14); another user's analysis 404; field errors for missing, mixed or inconsistent equipment, an unknown profile and a focal length outside the lens; sign-in required; all nine intents and the generic profiles listed |
 | `SceneAnalysisRateLimitIT` | Per-user hourly allowance; users are independent |
 | `SceneAnalysisNotConfiguredIT` | No API key → 503 `ANALYSIS_UNAVAILABLE`, no usage record |

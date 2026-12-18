@@ -31,6 +31,7 @@ The TDD (§6.2–6.3) and PRD (§6.4) already require that estimates are never p
    | `USER_METER_READING` | Computed from the user's meter reading |
    | `USER_INPUT` | Entered by the user |
    | `GENERIC_PROFILE` | Limited by a generic equipment profile: conservative values for a class of equipment, not the user's own (added 2026-12-17, see Amendment) |
+   | `UNVERIFIED_EQUIPMENT_SPEC` | Limited by a catalogue entry from manufacturer documentation that nobody has checked yet (added 2026-12-18, see second Amendment) |
 
    The UI never shows a `REQUIRES_METERING` value as a number.
 3. **Camera-meter loop (Phase 5).**
@@ -53,3 +54,11 @@ Phase 5 step 2 lets users pick a generic profile or enter their own gear before 
 - `EQUIPMENT_SPEC` is used only for `MANUFACTURER_VERIFIED` data.
 
 See [PHASE-5-PLAN §6](../PHASE-5-PLAN.md#6-step-2-api-and-screens), decisions S1–S2.
+
+## Amendment (2026-12-18): catalogue entries
+
+Phase 4 adds a camera and lens catalogue drafted from manufacturer documents and verified by the owner ([PHASE-4-PLAN](../PHASE-4-PLAN.md) D1, D4, D6). So:
+
+- `EQUIPMENT_SPEC` is used only when the body, the lens and the mount the pairing relies on are all verified (`MANUFACTURER_VERIFIED`).
+- `UNVERIFIED_EQUIPMENT_SPEC` is added for entries not yet verified (`MANUFACTURER_UNVERIFIED`). They're offered only where `CATALOGUE_SHOW_UNVERIFIED` is on, which the `prod` profile refuses.
+- When the manufacturer doesn't state a camera value, it's filled from the generic floor. Every value limited by the equipment then also carries `GENERIC_PROFILE`, and a notice names the filled values.
