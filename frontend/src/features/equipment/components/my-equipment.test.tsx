@@ -44,7 +44,7 @@ describe("MyEquipment", () => {
     expect(within(kit).getByText(/Old 50/)).toHaveTextContent("Your own values");
     expect(within(kit).getByRole("link", { name: "Edit" })).toHaveAttribute(
       "href",
-      "/equipment/kit-1/edit",
+      "/equipment/edit?id=kit-1",
     );
   });
 

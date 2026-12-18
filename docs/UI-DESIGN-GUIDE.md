@@ -45,6 +45,13 @@ Amber was chosen because it reads as an "active / in focus" signal in camera int
 - **Captured frame:** the frame, its size, then the optional description and Analyze scene (the screen's primary action), a line saying where the frame goes, and Retake / Discard. While analysing, the form is replaced by a status with Cancel; after a failure, by the error with Try again where it can help.
 - **Scene analysis results:** heading (focused on arrival), an unusable-frame warning if any, then a thumbnail with the scene category. Facts sit in cards with readouts (label above, Geist Mono value) and a confidence badge: amber "Confident", grey "Likely", red "Uncertain". Then challenges as amber chips, and four lists: composition, what the AI saw, what it assumed, what it couldn't tell. Camera settings show as a `PhasePlaceholder` until Phase 5.
 
+- **Equipment (Phase 4 step 3):**
+  - **Add equipment** (`/equipment/new`; `?welcome=1` after registration, with a Skip link): Camera first, a choice between the catalogue and the user's own camera and lens. Catalogue: Manufacturer and Type selects, a model search, then bodies as radio rows with a Verified (amber) or Unverified (red) badge; the chosen body's sources as links. Lenses that fit as checkbox rows with badges, a crop-mode note, and sources once chosen; a compact's built-in lens is stated, not chosen. "Add a lens that isn't listed" opens a lens form inline. An empty list says entries appear once checked against the manufacturer's documents, and the "Not listed? Enter your own camera and lens" button is always there. Then the kit's name and Save.
+  - **Profile → My equipment:** a card per kit: name, Default marker, camera and lenses each with where their values come from, a warning when a part isn't available here; Edit, Make default, Delete. Delete asks inline, naming the kit, with "Delete permanently" and "Keep it".
+  - **Results screen:** an "Your equipment" select grouped by kit (camera with lens), "On this device" and generic profiles, with a line under it saying where the camera's and lens's values come from, and "Manage my equipment".
+  - **Moving browser gear:** an amber-bordered card on Home and Profile with "Save to my account" and "Not now".
+  - **Home:** an "Add your camera" card while the account has no kits.
+
 ## Components
 
 - **Primitives:** shadcn/ui (`base-nova` style, Base UI primitives) in `components/ui`. Add more with `npx shadcn add <name>`. Do not edit generated primitives for one-off styling; wrap them instead.

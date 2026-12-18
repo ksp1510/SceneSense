@@ -132,7 +132,7 @@ function KitCard({ kit }: { kit: Kit }) {
       ) : (
         <div className="flex flex-wrap gap-2">
           <Link
-            href={`/equipment/${kit.id}/edit`}
+            href={`/equipment/edit?id=${encodeURIComponent(kit.id)}`}
             className="inline-flex h-9 items-center rounded-lg border border-border px-3 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             Edit
