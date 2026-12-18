@@ -137,4 +137,9 @@ describe("AnalysisScreen", () => {
       "/history",
     );
   });
+
+  it("treats a link without an id as not found", () => {
+    renderWithClient(<AnalysisScreen id="" />);
+    expect(screen.getByRole("alert")).toHaveTextContent(/isn't in your history/);
+  });
 });

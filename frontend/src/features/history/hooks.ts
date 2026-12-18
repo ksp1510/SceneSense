@@ -7,6 +7,7 @@ import {
   useQueryClient,
   type QueryClient,
 } from "@tanstack/react-query";
+import type { SceneAnalysis } from "@/features/analysis/schemas";
 import type { RecommendationInput } from "@/features/recommendations/api";
 import {
   deleteAllHistory,
@@ -22,7 +23,7 @@ import {
   setFeedback,
   setNote,
 } from "./api";
-import type { FeedbackOutcome, SavedRecommendation } from "./schemas";
+import type { FeedbackOutcome, HistoryPage, SavedRecommendation } from "./schemas";
 
 /** Everything under "history" belongs to the signed-in user and is cleared on sign-out. */
 export const historyKeys = {
@@ -106,6 +107,10 @@ export function useDeleteThumbnail(analysisId: string) {
     mutationFn: () => deleteThumbnail(analysisId),
     retry: false,
     onSuccess: () => {
+      // Mark it gone first, so nothing showing this analysis asks for the thumbnail again.
+      client.setQueryData<SceneAnalysis>(historyKeys.analysis(analysisId), (old) =>
+        old ? { ...old, hasThumbnail: false } : old,
+      );
       client.removeQueries({ queryKey: historyKeys.thumbnail(analysisId) });
       refreshAnalysis(client, analysisId);
     },
@@ -118,6 +123,22 @@ export function useDeleteAnalysis() {
     mutationFn: (analysisId: string) => deleteAnalysis(analysisId),
     retry: false,
     onSuccess: (_, analysisId) => {
+      // Drop it from cached lists at once, so they don't ask for its thumbnail before refetching.
+      client.setQueriesData<{ pages: HistoryPage[]; pageParams: unknown[] }>(
+        { queryKey: historyKeys.lists, predicate: (q) => q.queryKey[2] !== "recent" },
+        (old) =>
+          old && {
+            ...old,
+            pages: old.pages.map((page) => ({
+              ...page,
+              items: page.items.filter((item) => item.id !== analysisId),
+            })),
+          },
+      );
+      client.setQueryData<HistoryPage>(
+        historyKeys.recent,
+        (old) => old && { ...old, items: old.items.filter((item) => item.id !== analysisId) },
+      );
       client.removeQueries({ queryKey: historyKeys.analysis(analysisId) });
       client.removeQueries({ queryKey: historyKeys.thumbnail(analysisId) });
       void client.invalidateQueries({ queryKey: historyKeys.lists });
