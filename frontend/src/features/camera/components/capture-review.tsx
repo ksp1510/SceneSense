@@ -46,7 +46,8 @@ export function CaptureReview({
       <p className="text-xs text-muted-foreground">
         To analyse it, the frame is sent to SceneSense and its AI provider. Neither stores it, and
         it leaves this device only when you tap Analyze. Retake, Discard or leaving this screen
-        drops it.
+        drops it. The analysis (what the AI saw, in words) is kept in your history until you delete
+        it.
       </p>
 
       <div className="flex gap-3">

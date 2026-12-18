@@ -131,3 +131,58 @@ export function formatBytes(bytes: number): string {
   }
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+export const THUMBNAIL_CONFIG = {
+  /** The API keeps at most 320 px on the long edge and 40 KB (PHASE-7-PLAN H4). */
+  maxLongEdge: 320,
+  maxBytes: 40_000,
+  qualitySteps: [0.8, 0.7, 0.6, 0.5] as readonly number[],
+} as const;
+
+/**
+ * A small JPEG of a captured frame, for history, made only when the user chooses to keep one.
+ * Resolves null when this browser can't make one within the limits; the analysis then goes ahead
+ * without it.
+ */
+export async function makeThumbnail(
+  frame: Blob,
+  config: typeof THUMBNAIL_CONFIG = THUMBNAIL_CONFIG,
+): Promise<Blob | null> {
+  if (typeof createImageBitmap !== "function") {
+    return null;
+  }
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(frame);
+  } catch {
+    return null;
+  }
+  const canvas = document.createElement("canvas");
+  try {
+    const { width, height } = fitWithin(bitmap.width, bitmap.height, config.maxLongEdge);
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      return null;
+    }
+    context.imageSmoothingQuality = "high";
+    context.drawImage(bitmap, 0, 0, width, height);
+    for (const quality of config.qualitySteps) {
+      const blob = await toBlob(canvas, "image/jpeg", quality);
+      if (!blob || blob.type !== "image/jpeg") {
+        return null;
+      }
+      if (blob.size <= config.maxBytes) {
+        return blob;
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    bitmap.close();
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}

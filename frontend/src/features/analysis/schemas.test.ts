@@ -94,8 +94,16 @@ describe("description limit", () => {
 
   it("allows up to the limit after trimming", () => {
     const atLimit = "📷".repeat(MAX_CONTEXT_LENGTH);
-    expect(analyzeFormSchema.safeParse({ additionalContext: `  ${atLimit}  ` }).success).toBe(true);
-    expect(analyzeFormSchema.safeParse({ additionalContext: `${atLimit}x` }).success).toBe(false);
-    expect(analyzeFormSchema.safeParse({ additionalContext: "" }).success).toBe(true);
+    expect(
+      analyzeFormSchema.safeParse({ keepThumbnail: false, additionalContext: `  ${atLimit}  ` })
+        .success,
+    ).toBe(true);
+    expect(
+      analyzeFormSchema.safeParse({ keepThumbnail: false, additionalContext: `${atLimit}x` })
+        .success,
+    ).toBe(false);
+    expect(
+      analyzeFormSchema.safeParse({ keepThumbnail: false, additionalContext: "" }).success,
+    ).toBe(true);
   });
 });

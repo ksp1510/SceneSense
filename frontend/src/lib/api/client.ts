@@ -10,6 +10,8 @@ export interface RequestOptions<T> {
   body?: unknown;
   /** Validates the response body. Omit for responses without a body. */
   schema?: z.ZodType<T>;
+  /** Return the body as a Blob (images) instead of parsing JSON. */
+  blob?: boolean;
   /** Attach the access token and refresh it once if it has expired. Default true. */
   auth?: boolean;
   signal?: AbortSignal;
@@ -45,7 +47,9 @@ export async function apiRequest<T = void>(
 }
 
 async function send<T>(path: string, options: RequestOptions<T>, auth: boolean): Promise<T> {
-  const headers = new Headers({ Accept: "application/json, application/problem+json" });
+  const headers = new Headers({
+    Accept: options.blob ? "*/*" : "application/json, application/problem+json",
+  });
   const multipart = options.body instanceof FormData;
   // For FormData the browser sets multipart/form-data with its boundary; setting it here would
   // drop the boundary.
@@ -83,6 +87,9 @@ async function send<T>(path: string, options: RequestOptions<T>, auth: boolean):
 
   if (!response.ok) {
     throw await parseErrorResponse(response);
+  }
+  if (options.blob) {
+    return (await response.blob()) as T;
   }
   if (!options.schema) {
     return undefined as T;
