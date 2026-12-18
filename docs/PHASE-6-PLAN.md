@@ -1,6 +1,6 @@
 # SceneSense: Phase 6 plan (knowledge base and Learning Centre)
 
-**Status:** proposed on 2026-12-18; awaiting the owner's approval of K1–K10.
+**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Not started.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3.B (photography knowledge engine), §6 (Learn, screen 11), §8 (knowledge base), §10 (interfaces for knowledge providers); [PRD](PRD.md) §3.E (Learning Centre), FR-07, §6.3; [TDD](TDD.md) §5 step 5, §8, §10 (knowledge endpoints); [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md); [ADR-0004](adr/0004-atlas-local-for-development.md).
 
 ## 1. Goal and scope
@@ -38,9 +38,8 @@ Phase 6 builds that third layer. It gives SceneSense **a reviewed, versioned bod
 
 | Item | Where |
 |---|---|
-| Ingesting the *Digital Photography & Camera Master Handbook* | Only after written permission (K1). The pipeline accepts it without code changes. |
+| Ingesting the *Digital Photography & Camera Master Handbook* | **In scope since approval:** the owner confirmed written permission on 2026-12-18 (§10). Ingested once its file is supplied; registered as `PERMISSION_GRANTED`. |
 | Copying manufacturer manuals into the database | Not planned (K1): manuals are linked with page references. Model-specific names already come from the catalogue (Phase 4 step 4). |
-| Generated answers to free-text questions ("Ask SceneSense") | Optional step 6e, only if the owner chooses it (K8) |
 | Changing settings from retrieved text | Never (§1) |
 | Personal learning plans (PRD §8) | Future |
 
@@ -132,7 +131,7 @@ All are signed in. Topics and guides are cacheable; search and related are rate-
 | 6b. Guides | Drafts for the PRD topics, all `DRAFT`, with sources where facts are stated; the owner's review checklist | Guide format from 6a (can run alongside) |
 | 6c. Learning Centre and links | Learn, guide and search screens; `learnMore` on settings; related reading; manufacturer manual references | 6a, 6b |
 | 6d. Atlas Vector Search | The Atlas retriever, index definitions, deployment steps; checked against the owner's Atlas cluster | 6a; the owner's Atlas access |
-| 6e. Ask SceneSense (optional, K8) | Grounded answers with citations, refusal when not covered, rate limit, cost tracking | 6a–6c; the owner's decision |
+| 6e. Ask SceneSense (approved, K8) | Grounded answers with citations, refusal when not covered, rate limit, cost tracking | 6a–6c; the owner's decision |
 
 ## 7. Tests
 
@@ -168,8 +167,8 @@ KNOWLEDGE-BASE-DESIGN (replace the stub), the new ADR, API-SPECIFICATION, DATABA
 | Free Atlas allows only three search or vector indexes | In-memory retrieval until it's needed; 6d uses two indexes (K7) |
 | Knowledge text drifts from the engine's explanations | Guides explain principles; values come only from the engine; Learn more links sit under the engine's own explanation |
 
-## 10. Owner decisions needed before 6a
+## 10. Owner decisions (2026-12-18)
 
-1. Approve K1–K10, or change any of them.
-2. **The Handbook:** do you have written permission to use it? Until you confirm, it is registered as `PERMISSION_PENDING` and not ingested.
-3. **Step 6e (Ask SceneSense):** include it at the end of Phase 6, or leave it out for now?
+1. **K1–K10:** approved as proposed.
+2. **The Handbook:** the owner confirms SceneSense has written permission to use it. It is registered as `PERMISSION_GRANTED`, and the owner keeps the permission on file. **Still needed:** the Handbook file itself (none was found in the repository or the owner's usual folders). Its text is ingested with page numbers and shown with attribution. Like the guides, it is cited, never used to set values.
+3. **Step 6e (Ask SceneSense):** included, at the end of Phase 6.
