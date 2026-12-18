@@ -238,6 +238,10 @@ The frontend's response schemas accept the new evidence and source values. No sc
 
 **Sony (2026-12-18), all `UNVERIFIED`:** sony.com refuses automated fetches but its USA support spec pages and the helpguide.sony.net help guides read in the browser. Entries: the E mount; ZV-E10 II, α6700, α7 IV, RX10 IV (with its built-in lens); the E PZ 16-50mm F3.5-5.6 OSS II and FE 28-70mm F3.5-5.6 OSS. Points to check include: the ZV-E10 II has only an electronic shutter; the RX10 IV's mechanical fastest speed depends on aperture (1/1000 recorded, the speed available at every aperture); Sony's minimum-aperture ranges ("22-36") are read wide end first; and Sony's menu names are mapped to the engine's (each mapping is in the entry's notes).
 
+**Nikon (2026-12-18), all `UNVERIFIED`:** from Nikon's online manuals (onlinemanual.nikonimglib.com) and imaging.nikon.com lens pages. Entries: the Z and F mounts; Z50II, Z6III, D7500; NIKKOR Z DX 16-50mm f/3.5-6.3 VR, NIKKOR Z 24-70mm f/4 S, AF-S DX NIKKOR 18-140mm f/3.5-5.6G ED VR. Points to check include: Nikon's spec pages list no face, eye or subject detection in the AF-area row, so none is recorded; the Z50II and D7500 pages list no in-body VR, so their stabilisation is left empty rather than recorded as absent; Nikon USA's store lists a different minimum aperture for the Z DX 16-50mm.
+
+**Model change:** extended ISO may go to 3,280,000 (the D7500 extends to ISO 1,640,000); the native range stays capped at 819,200.
+
 **Model change:** a body with no mechanical shutter leaves the mechanical fields null and records `electronicSlowestSeconds` and `electronicFastestSeconds`; the engine then plans with the electronic range.
 
 **Model change:** the lens's minimum aperture is now its own group with a value for each end (§3.3), because the pilot lens's sources state it separately and it changes along the zoom.

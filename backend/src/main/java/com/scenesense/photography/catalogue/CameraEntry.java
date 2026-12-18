@@ -92,9 +92,14 @@ public record CameraEntry(
       String source)
       implements Cited {
     public Iso {
-      for (Double v :
-          new Double[] {nativeMinimum, nativeMaximum, extendedMinimum, extendedMaximum}) {
-        Check.require(v == null || (v >= 25 && v <= 819200), "ISO values must be 25–819200");
+      for (Double v : new Double[] {nativeMinimum, nativeMaximum}) {
+        Check.require(v == null || (v >= 25 && v <= 819200), "native ISO values must be 25–819200");
+      }
+      // Some bodies extend far beyond their native range (the Nikon D7500 to ISO 1,640,000). The
+      // extended range is recorded but never recommended (D9).
+      for (Double v : new Double[] {extendedMinimum, extendedMaximum}) {
+        Check.require(
+            v == null || (v >= 25 && v <= 3_280_000), "extended ISO values must be 25–3280000");
       }
       Check.require(
           nativeMinimum == null || nativeMaximum == null || nativeMaximum >= nativeMinimum,
@@ -102,7 +107,6 @@ public record CameraEntry(
     }
   }
 
-  /** The engine plans with the mechanical range (D8). */
   /**
    * Mechanical and electronic ranges are recorded separately (D8). A body with no mechanical
    * shutter leaves the mechanical fields null, and the engine plans with its electronic range.

@@ -51,6 +51,58 @@
         "retired": false,
         "notes": "Full-frame (FE) and APS-C lenses: the α7 IV, a full-frame E-mount body, can 'use an APS-C size dedicated lens' (help guide APS-C S35 page). Lens pages give the format per lens: SEL2870 '35 mm full frame', SELP16502 'APS-C'."
       }
+    },
+    {
+      "id": "NIKON_Z",
+      "name": "Nikon Z",
+      "manufacturer": "NIKON",
+      "accepts": [
+        "APS_C",
+        "FULL_FRAME"
+      ],
+      "source": "area",
+      "sources": {
+        "area": {
+          "url": "https://onlinemanual.nikonimglib.com/z6III/en/image_area_quality_and_size_36.html",
+          "title": "Nikon Z6III Online Manual: Image Recording Options (Image Area, Quality, and Size)",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The Z6III, a full-frame Z-mount body, takes DX lenses ('Image-area selection is fixed at [DX (24×16)] when a DX lens is attached'); the Z50II spec page lists 'Z mount NIKKOR lenses' for a DX body. F-mount lenses need the mount adapter and are not modelled."
+      }
+    },
+    {
+      "id": "NIKON_F",
+      "name": "Nikon F",
+      "manufacturer": "NIKON",
+      "accepts": [
+        "APS_C",
+        "FULL_FRAME"
+      ],
+      "source": "spec",
+      "sources": {
+        "spec": {
+          "url": "https://onlinemanual.nikonimglib.com/d7500/en/25_technical_notes_09.html",
+          "title": "Nikon D7500 Online Manual: Specifications",
+          "documentVersion": null,
+          "region": null,
+          "retrievedOn": "2026-12-18"
+        }
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "verifiedBy": null,
+        "verifiedOn": null,
+        "retired": false,
+        "notes": "The D7500 (DX, F mount) is 'Compatible with AF NIKKOR lenses, including type G, E, and D lenses' and its picture-angle row refers to 'lenses with FX format angle of view', so both DX and FX lenses are recorded; restrictions for PC, non-CPU and other lenses are not modelled."
+      }
     }
   ]
 }

@@ -3,10 +3,12 @@
   "mounts": "photography/catalogue/mounts.v1.json",
   "cameras": [
     "photography/catalogue/cameras/canon.v1.json",
-    "photography/catalogue/cameras/sony.v1.json"
+    "photography/catalogue/cameras/sony.v1.json",
+    "photography/catalogue/cameras/nikon.v1.json"
   ],
   "lenses": [
     "photography/catalogue/lenses/canon.v1.json",
-    "photography/catalogue/lenses/sony.v1.json"
+    "photography/catalogue/lenses/sony.v1.json",
+    "photography/catalogue/lenses/nikon.v1.json"
   ]
 }
