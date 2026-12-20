@@ -7,6 +7,11 @@ scenesense:
   catalogue:
     # Example entries (test data); the real catalogue's files are checked by CatalogueDataTest.
     index: photography/catalogue-fixture/index.v1.json
+  knowledge:
+    # Mock guides (test data); the real guides are checked by KnowledgeDataTest.
+    index: knowledge-fixture/index.v1.json
+    # Tests ingest explicitly, with a mocked embedding provider.
+    ingest-on-startup: false
   rate-limit:
     # Individual tests enable limits where they are the subject of the test.
     enabled: false

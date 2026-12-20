@@ -44,7 +44,7 @@ Package by feature under `com.scenesense`:
 | `auth` | Register, login, refresh, logout; refresh-token storage and rotation; password policy |
 | `users` | User document, repository, `/users/me` |
 | `analysis` | Scene analysis: `/scene-analyses`, upload validation, the `SceneAnalysisProvider` interface, stored analyses and AI usage records. `analysis.scene` holds `SceneFacts`, the model's output contract. |
-| `ai` | OpenAI implementation of `SceneAnalysisProvider`: Responses API client with retries ([ADR-0007](adr/0007-openai-http-client.md)), Structured Outputs request, output validation |
+| `ai` | OpenAI implementation of `SceneAnalysisProvider`: Responses API client with retries ([ADR-0007](adr/0007-openai-http-client.md)), Structured Outputs request, output validation. Also `OpenAiEmbeddingProvider` for the knowledge base (`/v1/embeddings`; a separate short-timeout client without retries for search queries) |
 
 | `photography` | The settings engine (Phase 5, [PHASE-5-PLAN](PHASE-5-PLAN.md)). Pure domain code with no Spring in its core: `exposure` (EV₁₀₀ and the third-stop scales), `equipment` (camera and lens specifications the engine needs), `intent` (versioned intent profiles), `engine` (scene adapter, planner, meter-loop solver, ranking, explanations), `model` (the recommendation, each value with status and evidence per ADR-0005). `PhotographyConfig` loads and validates `resources/photography/` at startup, including the generic equipment profiles (`equipment/generic.v1.json`). |
 | `recommendation` | The engine's API (Phase 5 step 2): `POST /recommendations` loads the caller's scene analysis (owner check), builds the equipment (through `equipment.EquipmentResolver`) from a generic profile, the user's values, a saved kit or a catalogue pair, runs the engine and maps the result to DTOs. Nothing stored. Also `GET /intents` and `GET /equipment/generic-profiles`. |
@@ -54,7 +54,9 @@ Package by feature under `com.scenesense`:
 | `equipment` | Saved kits (Phase 4 step 3): the `user_equipment` document, `/equipment` with owner-only lookups, limits and a per-user write allowance. `EquipmentResolver` turns every way of naming equipment (generic profile, values the user enters, a catalogue pair, a saved kit's parts) into the engine's camera and lens, and checks catalogue parts against what the server offers. `recommendation` uses it. |
 | `history` | The user's history (Phase 7): listing analyses with cursor paging, notes, thumbnails kept with consent, saved recommendations (the server runs the engine and stores request and response as plain documents), favourites, feedback, and deletion (one, all), which unlinks `ai_usage`. `GET /scene-analyses/{id}` lives here; creating an analysis stays in `analysis`. Deletions are never rate-limited. |
 
-Later phases add `knowledge`, `history` and `feedback`, as in TDD §13.
+| `knowledge` | The knowledge base (Phase 6, [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md)): the source registry and Markdown guides in `resources/knowledge/`, loaded strictly at startup (`KnowledgeLibrary`, `GuideParser`); `Chunker` and `KnowledgeIngestor` keep `knowledge_chunks` in step with the guides, embedding only changed passages through the `EmbeddingProvider` interface; `KnowledgeRetriever` (in memory: cosine plus BM25, fused by reciprocal rank, [ADR-0010](adr/0010-in-memory-retrieval-first.md)); `/knowledge` topics, guides, search and sources. Never produces camera settings. |
+
+Feedback analytics (TDD §13) is not yet a separate module: feedback is stored with saved recommendations in `history`.
 
 ### Request pipeline
 

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "scenesense-guides",
+      "title": "SceneSense guides",
+      "publisher": "SceneSense",
+      "type": "SCENESENSE_GUIDE",
+      "url": null,
+      "version": null,
+      "published": null,
+      "licence": "OWNED",
+      "ingest": true,
+      "manufacturer": null,
+      "cameraModels": null,
+      "note": "Written for SceneSense; each guide is DRAFT until the owner reviews it (PHASE-6-PLAN K2)."
+    },
+    {
+      "id": "digital-photography-camera-master-handbook",
+      "title": "Digital Photography & Camera Master Handbook",
+      "publisher": null,
+      "type": "HANDBOOK",
+      "url": null,
+      "version": null,
+      "published": null,
+      "licence": "PERMISSION_GRANTED",
+      "ingest": false,
+      "manufacturer": null,
+      "cameraModels": null,
+      "note": "The owner confirmed written permission on 2026-12-18 and keeps it on file. Not ingested yet: the file hasn't been supplied (PHASE-6-PLAN §10)."
+    }
+  ]
+}

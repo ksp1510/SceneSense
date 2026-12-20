@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "sources": "knowledge/sources.v1.json",
+  "topics": [
+    { "id": "EXPOSURE_TRIANGLE", "title": "Exposure triangle", "summary": "How aperture, shutter speed and ISO work together to set how bright a photo is." },
+    { "id": "APERTURE", "title": "Aperture", "summary": "The lens opening: brightness, depth of field and background blur." },
+    { "id": "SHUTTER_SPEED", "title": "Shutter speed", "summary": "How long the sensor sees light: freezing or blurring motion, and camera shake." },
+    { "id": "ISO", "title": "ISO", "summary": "Brightening the image in the camera, and the noise that comes with it." },
+    { "id": "FOCUS", "title": "Focus and autofocus", "summary": "Focus modes and areas, and keeping the subject sharp." },
+    { "id": "METERING", "title": "Metering", "summary": "How the camera measures light, and when to correct it." },
+    { "id": "WHITE_BALANCE", "title": "White balance", "summary": "Natural colour under different light." },
+    { "id": "COMPOSITION", "title": "Composition", "summary": "Arranging the frame so the subject reads clearly." },
+    { "id": "LIGHTING", "title": "Lighting", "summary": "Reading the direction, quality and contrast of light." },
+    { "id": "LANDSCAPE", "title": "Landscape photography", "summary": "Depth, dynamic range and sharpness from near to far." },
+    { "id": "PORTRAIT", "title": "Portrait photography", "summary": "Flattering light, sharp eyes and a soft background." },
+    { "id": "WILDLIFE", "title": "Wildlife photography", "summary": "Long lenses, fast shutter speeds and unpredictable subjects." },
+    { "id": "NIGHT", "title": "Night photography", "summary": "Low light, long exposures and noise." },
+    { "id": "MACRO", "title": "Macro photography", "summary": "Close-ups, thin depth of field and magnification." },
+    { "id": "WORKFLOWS", "title": "Professional workflows", "summary": "Habits from setting up the camera to checking the result." }
+  ],
+  "guides": []
+}

@@ -1,13 +1,110 @@
 # SceneSense Knowledge Base Design
 
-**Status:** Stub. Designed in Phase 6.
+**Status:** Step 6a built (backend). Guides arrive in step 6b and screens in 6c. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
 
-To be documented here:
+The knowledge engine explains. It never produces or changes a camera setting: values come from the photography engine (PROJECT-INSTRUCTIONS §3).
 
-- Source registry and licensing status per source. Nothing is ingested without confirmed permission ([TDD §8.5](TDD.md#85-copyright-and-source-management)).
-- Ingestion pipeline: extraction, cleaning, semantic chunking, embeddings.
-- Chunk metadata ([TDD §8.3](TDD.md#83-document-metadata)).
-- Retrieval: Atlas Vector Search plus keyword search, manufacturer and model filters, and ranking that puts official documentation first.
-- Attribution shown in the UI.
+## Sources and permission (K1)
 
-**Decided in Phase 1:** local development uses `mongodb/mongodb-atlas-local`, so vector search works without a database switch ([ADR-0004](adr/0004-atlas-local-for-development.md)).
+`backend/src/main/resources/knowledge/sources.v1.json` lists every source with its licence:
+
+| Licence | Text stored and searched? |
+|---|---|
+| `OWNED` | Yes (SceneSense's own guides) |
+| `PERMISSION_GRANTED` | Yes, once the file is supplied and read |
+| `LINK_ONLY` | No: cited and linked only (manufacturer manuals) |
+| `PERMISSION_PENDING` | No |
+
+Loading fails if a source is marked `ingest: true` without `OWNED` or `PERMISSION_GRANTED`, or if a guide's first source isn't ingestable. The *Digital Photography & Camera Master Handbook* is registered as `PERMISSION_GRANTED` (owner, 2026-12-18) with `ingest: false` until its file is supplied.
+
+## Guides (K2–K4)
+
+`knowledge/index.v1.json` lists the Learning Centre's 15 topics (PRD §3.E) and the guide files. A guide is Markdown with front matter:
+
+```
+---
+slug: aperture
+title: Aperture
+topic: APERTURE
+summary: One sentence for the topic card.
+status: DRAFT
+version: 1
+sources: scenesense-guides, some-reference
+---
+
+## What aperture does {#what-aperture-does settings=APERTURE intents=BOKEH,PORTRAIT}
+
+Paragraphs, and "- " bullets (an indented line continues a bullet).
+```
+
+- **Allowed:** `##` headings with an anchor and optional tags, paragraphs, and `- ` bullets.
+- **Refused, with file and line:**
+  - inline markup, links, HTML, tables, numbered lists, quotes and other heading levels;
+  - unknown front-matter keys;
+  - unknown tag values;
+  - sections with no text.
+- **Tag values:** the engine's and the scene schema's enum names: `settings` (`Setting`), `intents` (`CreativeIntent`), `scenes` (`SceneCategory`) and `challenges` (`Challenge`).
+- **Plain text only**, so nothing needs sanitising before it is shown.
+- **Status:**
+  - `DRAFT` guides are shown with "Not yet reviewed" (K3).
+  - `KNOWLEDGE_SHOW_DRAFTS=false` hides them.
+- **Build test:** `KnowledgeDataTest` loads the shipped files.
+
+## Ingestion
+
+At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
+
+1. **Chunks.** Each section becomes one passage (K5). A section over 1,600 characters (about 400 tokens) is split between paragraphs and lists, never inside one. Ids are `slug#anchor#n`.
+2. **Compares.** Each passage's SHA-256 of heading and text is compared with what's stored.
+3. **Saves.** New and changed passages are saved, and passages of removed sections are deleted. A change only to tags, status or version keeps the stored embedding.
+4. **Embeds.** Every passage without an embedding from the configured model is embedded, in batches of 100.
+
+**Embeddings (K6):**
+- `POST /v1/embeddings` through the shared OpenAI client, with `OPENAI_EMBEDDING_MODEL` (default `text-embedding-3-small`, 1,536 dimensions).
+- Passages record the configured model name, so a redeploy with unchanged guides costs nothing, and changing the model re-embeds everything once.
+- Each call writes an `ai_usage` record with operation `EMBEDDING`: no user for ingestion, the searching user for queries.
+- If embedding fails, the remaining passages stay without vectors and are tried again at the next start.
+- Without an OpenAI key, passages are stored without embeddings.
+
+## Retrieval (K7, K10)
+
+`KnowledgeRetriever` has one implementation so far: in memory ([ADR-0010](adr/0010-in-memory-retrieval-first.md)).
+
+- **Semantic:**
+  - cosine similarity between the query's embedding and each passage's;
+  - below 0.25 is not a match.
+- **Keyword:**
+  - BM25 (k1 1.2, b 0.75) over accent-folded, lower-case words, without stopwords and plural endings;
+  - the heading is counted twice.
+- **Fusion:**
+  - the top 50 of each ranking are fused by reciprocal rank (k = 60);
+  - ties are broken by passage id, so results are deterministic.
+- **Filters:**
+  - topic;
+  - drafts, when hidden.
+- **Query embedding:**
+  - a separate client with a 3-second read timeout (`OPENAI_EMBEDDING_QUERY_TIMEOUT`) and no retries;
+  - if it fails or isn't configured, search uses keywords only and the response says `mode: KEYWORD_ONLY`.
+- **Privacy:** with an OpenAI key, the search text is sent to OpenAI to be embedded. The query text is not stored or logged: `ai_usage` records only tokens, cost and outcome.
+- **Limits:**
+  - queries of 2–200 characters;
+  - up to 10 results;
+  - `KNOWLEDGE_SEARCH_PER_USER_PER_HOUR` (default 120).
+
+## Attribution
+
+- Every passage carries its source.
+- Search results and guides return the source's title, publisher, link and type.
+- `GET /knowledge/sources/{id}` adds the licence and whether the text is stored.
+
+## Still to come
+
+- 6b: the guides themselves.
+- 6c:
+  - the Learn screens;
+  - `learnMore` links on settings;
+  - related reading (`/knowledge/related`);
+  - manual references.
+- 6d: Atlas Vector Search.
+- 6e: Ask SceneSense.
+- The retrieval evaluation set (about 40 questions, recall@3) needs the 6b guides.

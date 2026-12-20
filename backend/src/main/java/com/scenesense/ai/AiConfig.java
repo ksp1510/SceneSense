@@ -3,6 +3,7 @@ package com.scenesense.ai;
 import com.scenesense.analysis.SceneAnalysisException;
 import com.scenesense.analysis.SceneAnalysisException.Failure;
 import com.scenesense.analysis.SceneAnalysisProvider;
+import com.scenesense.knowledge.EmbeddingProvider;
 import jakarta.validation.Validator;
 import java.net.http.HttpClient;
 import java.time.Clock;
@@ -38,6 +39,37 @@ public class AiConfig {
     log.info("Scene analysis uses OpenAI model {}", properties.model());
     return new OpenAiSceneAnalysisProvider(
         openAiClient(properties, jsonMapper, clock), properties, jsonMapper, validator);
+  }
+
+  /** OpenAI embeddings when a key is configured; otherwise search uses keywords only. */
+  @Bean
+  EmbeddingProvider embeddingProvider(
+      OpenAiProperties properties,
+      EmbeddingProperties embeddings,
+      JsonMapper jsonMapper,
+      Clock clock) {
+    if (!properties.enabled()) {
+      log.warn("OPENAI_API_KEY is not set: knowledge search uses keywords only");
+      return EmbeddingProvider.UNAVAILABLE;
+    }
+    log.info("Knowledge embeddings use OpenAI model {}", embeddings.model());
+    OpenAiProperties forQueries =
+        new OpenAiProperties(
+            properties.apiKey(),
+            properties.model(),
+            properties.baseUrl(),
+            properties.connectTimeout(),
+            embeddings.queryTimeout(),
+            0,
+            properties.imageDetail(),
+            properties.maxOutputTokens(),
+            properties.reasoningEffort(),
+            properties.pricing());
+    return new OpenAiEmbeddingProvider(
+        openAiClient(properties, jsonMapper, clock),
+        openAiClient(forQueries, jsonMapper, clock),
+        embeddings,
+        jsonMapper);
   }
 
   static OpenAiResponsesClient openAiClient(

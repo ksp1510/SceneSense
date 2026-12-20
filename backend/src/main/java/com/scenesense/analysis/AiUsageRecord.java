@@ -29,7 +29,9 @@ public record AiUsageRecord(
     Instant createdAt) {
 
   public enum Operation {
-    SCENE_ANALYSIS
+    SCENE_ANALYSIS,
+    /** Knowledge base embeddings: ingestion (no user) or a search query (the searching user). */
+    EMBEDDING
   }
 
   public enum Outcome {
