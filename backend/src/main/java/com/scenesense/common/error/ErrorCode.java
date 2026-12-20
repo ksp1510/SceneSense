@@ -28,6 +28,13 @@ public enum ErrorCode {
   /** Scene analysis is not configured, or the AI provider is unreachable or overloaded. */
   ANALYSIS_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Analysis unavailable"),
   ANALYSIS_TIMEOUT(HttpStatus.GATEWAY_TIMEOUT, "Analysis timed out"),
+  /** The model declined to answer a question about the guides. */
+  ANSWER_REFUSED(HttpStatus.UNPROCESSABLE_CONTENT, "Answer refused"),
+  /** The AI provider answered, but not with a valid answer. Not the client's fault. */
+  ANSWER_FAILED(HttpStatus.BAD_GATEWAY, "Answer failed"),
+  /** Answers are not configured, or the AI provider is unreachable or overloaded. */
+  ANSWER_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Answer unavailable"),
+  ANSWER_TIMEOUT(HttpStatus.GATEWAY_TIMEOUT, "Answer timed out"),
   SERVICE_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Service unavailable"),
   INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Internal error");
 

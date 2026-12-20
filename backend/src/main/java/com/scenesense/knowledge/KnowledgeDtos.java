@@ -62,4 +62,30 @@ public final class KnowledgeDtos {
       boolean ingested,
       String manufacturer,
       List<String> cameraModels) {}
+
+  /** An Ask SceneSense question. */
+  public record AskRequest(String question) {}
+
+  /**
+   * A cited answer, or NOT_COVERED with no paragraphs. Each paragraph names its citations by
+   * number; {@code basedOnDrafts} is true when any cited section is not yet reviewed.
+   */
+  public record AnswerResult(
+      String question,
+      AnswerProvider.Status status,
+      SearchMode mode,
+      List<AnswerParagraph> paragraphs,
+      List<Citation> citations,
+      boolean basedOnDrafts) {}
+
+  public record AnswerParagraph(String text, List<Integer> citations) {}
+
+  public record Citation(
+      int number,
+      String guideSlug,
+      String guideTitle,
+      String heading,
+      String anchor,
+      Guide.Status status,
+      SourceRef source) {}
 }

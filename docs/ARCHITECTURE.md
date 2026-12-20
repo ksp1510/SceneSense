@@ -151,11 +151,14 @@ frontend/src/
 
 ### Learning Centre (Phase 6)
 
+On the backend, Ask SceneSense goes through `AnswerProvider` (in `knowledge`; `OpenAiAnswerProvider` in `ai`, or `NOT_CONFIGURED` without a key). `KnowledgeService.ask` retrieves passages, calls the provider, and keeps only paragraphs that cite passages it sent.
+
 `features/learn` shows the knowledge base. Guides explain; settings come only from the engine.
 
 - `schemas.ts`, `api.ts`, `hooks.ts`: topics, a guide, search and related reading, with Zod-validated responses. Guides are kept for 30 minutes, since they change only with a deploy. Search runs only for 2–200 characters and leaves out an empty `topic`.
 - `components/`:
-  - `LearnScreen` (`/learn`, `/learn?q=…`): search, results with the keyword-only note, and topic cards.
+  - `LearnScreen` (`/learn`, `/learn?q=…`): search, results with the keyword-only note, a link to Ask SceneSense, and topic cards.
+  - `AskScreen` (`/learn/ask`): a question sent as a TanStack Query mutation, so it runs only when asked and is never cached or put in the address. It shows cited paragraphs with numbered sources linking to guide sections, a notice for unreviewed guides, and "not covered" with a search link.
   - `GuideScreen` (`/learn/guide?slug=…#section`): sections with anchors, a contents list and sources. It scrolls to the section once the guide has loaded.
   - `LearnMoreLinks`: under each setting in `RecommendationView`.
   - `RelatedReading`: on the results and saved-settings screens. It shows nothing while loading or on error.

@@ -10,6 +10,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -49,6 +51,13 @@ public class KnowledgeController {
       @RequestParam String sceneAnalysisId,
       @RequestParam(required = false) CreativeIntent intent) {
     return service.related(jwt.getSubject(), sceneAnalysisId, intent);
+  }
+
+  /** A POST, so the question stays out of URLs and access logs. */
+  @PostMapping("/ask")
+  public KnowledgeDtos.AnswerResult ask(
+      @AuthenticationPrincipal Jwt jwt, @RequestBody KnowledgeDtos.AskRequest request) {
+    return service.ask(jwt.getSubject(), request.question());
   }
 
   @GetMapping("/sources/{id}")

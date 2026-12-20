@@ -13,7 +13,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Recall@3 of the shipped guides on the evaluation questions (PHASE-6-PLAN §7). Runs keyword-only:
- * semantic recall needs real embeddings and is measured with the owner's key. The floor stops a
+ * semantic recall needs real embeddings (0.98, 41 of 42, measured with the owner's key on
+ * 2026-12-20; KNOWLEDGE-BASE-DESIGN). The floor stops a
  * guide edit from quietly making search worse; raise it as guides improve.
  */
 class RetrievalEvaluationTest {

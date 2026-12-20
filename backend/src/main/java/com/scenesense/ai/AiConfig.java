@@ -3,6 +3,7 @@ package com.scenesense.ai;
 import com.scenesense.analysis.SceneAnalysisException;
 import com.scenesense.analysis.SceneAnalysisException.Failure;
 import com.scenesense.analysis.SceneAnalysisProvider;
+import com.scenesense.knowledge.AnswerProvider;
 import com.scenesense.knowledge.EmbeddingProvider;
 import jakarta.validation.Validator;
 import java.net.http.HttpClient;
@@ -70,6 +71,20 @@ public class AiConfig {
         openAiClient(forQueries, jsonMapper, clock),
         embeddings,
         jsonMapper);
+  }
+
+  /** Ask SceneSense when a key is configured; otherwise the endpoint says it isn't set up. */
+  @Bean
+  AnswerProvider answerProvider(
+      OpenAiProperties properties, AnswerProperties answers, JsonMapper jsonMapper, Clock clock) {
+    if (!properties.enabled()) {
+      log.warn("OPENAI_API_KEY is not set: Ask SceneSense is disabled");
+      return AnswerProvider.NOT_CONFIGURED;
+    }
+    OpenAiProperties resolved = answers.resolve(properties);
+    log.info("Ask SceneSense uses OpenAI model {}", resolved.model());
+    return new OpenAiAnswerProvider(
+        openAiClient(resolved, jsonMapper, clock), resolved, jsonMapper);
   }
 
   static OpenAiResponsesClient openAiClient(

@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, X } from "lucide-react";
+import { Search, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -78,6 +78,19 @@ export function LearnScreen({ initialQuery = "" }: { initialQuery?: string }) {
           </p>
         ) : null}
       </form>
+
+      <Link
+        href="/learn/ask"
+        className="flex items-center gap-3 rounded-xl border border-primary/40 bg-card p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        <Sparkles className="size-6 shrink-0 text-primary" aria-hidden />
+        <span className="grid gap-0.5">
+          <span className="font-medium">Ask SceneSense</span>
+          <span className="text-sm text-muted-foreground">
+            Ask a question; the answer comes from the guides, with its sources.
+          </span>
+        </span>
+      </Link>
 
       {query ? <Results query={query} onClear={clear} /> : <Topics />}
     </section>

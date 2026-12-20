@@ -102,7 +102,23 @@ scenesense:
     search-per-user:
       capacity: ${KNOWLEDGE_SEARCH_PER_USER_PER_HOUR:120}
       period: 1h
+    # Ask SceneSense (PHASE-6-PLAN K8): each question is a paid model call.
+    max-question-length: 300
+    answer-passages: 5
+    ask-per-user:
+      capacity: ${KNOWLEDGE_ASK_PER_USER_PER_HOUR:20}
+      period: 1h
   ai:
+    answers:
+      # Empty: the scene-analysis model (OPENAI_MODEL) with its reasoning effort and prices.
+      model: ${OPENAI_ANSWER_MODEL:}
+      reasoning-effort: ${OPENAI_ANSWER_REASONING_EFFORT:}
+      pricing:
+        input-per-million-usd: ${OPENAI_ANSWER_PRICE_INPUT_PER_MILLION_USD:}
+        output-per-million-usd: ${OPENAI_ANSWER_PRICE_OUTPUT_PER_MILLION_USD:}
+      read-timeout: ${OPENAI_ANSWER_TIMEOUT:30s}
+      max-retries: 1
+      max-output-tokens: ${OPENAI_ANSWER_MAX_OUTPUT_TOKENS:3000}
     embeddings:
       model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
       price-per-million-usd: ${OPENAI_EMBEDDING_PRICE_PER_MILLION_USD:}
