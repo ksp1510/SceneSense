@@ -1,8 +1,8 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { getGuide, getRelated, getTopics, searchKnowledge } from "./api";
-import { SEARCH_MAX, SEARCH_MIN } from "./schemas";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { askQuestion, getGuide, getRelated, getTopics, searchKnowledge } from "./api";
+import { ASK_MAX, ASK_MIN, SEARCH_MAX, SEARCH_MIN } from "./schemas";
 
 /** Guides are the same for everyone and change only with a deploy, so they are kept a while. */
 const GUIDE_STALE_MS = 30 * 60 * 1000;
@@ -51,4 +51,15 @@ export function useRelatedReading(sceneAnalysisId: string, intent: string) {
     queryFn: () => getRelated(sceneAnalysisId, intent),
     staleTime: GUIDE_STALE_MS,
   });
+}
+
+/** A question the API will accept. */
+export function isAskable(question: string): boolean {
+  const length = [...question.trim()].length;
+  return length >= ASK_MIN && length <= ASK_MAX;
+}
+
+/** Each question is a paid model call, so it runs only when asked and is never cached. */
+export function useAsk() {
+  return useMutation({ mutationFn: (question: string) => askQuestion(question.trim()) });
 }

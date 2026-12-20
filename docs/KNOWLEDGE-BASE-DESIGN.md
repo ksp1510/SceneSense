@@ -1,6 +1,6 @@
 # SceneSense Knowledge Base Design
 
-**Status:** Steps 6a (backend), 6b (15 draft guides) and 6c (Learning Centre screens, Learn more links, related reading) built. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
+**Status:** Steps 6a (backend), 6b (15 draft guides) 6c (Learning Centre screens, Learn more links, related reading) and 6e (Ask SceneSense, not yet checked against OpenAI) built. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
 
 The knowledge engine explains. It never produces or changes a camera setting: values come from the photography engine (PROJECT-INSTRUCTIONS §3).
 
@@ -109,6 +109,19 @@ At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
 - **Candidates:** what retrieval finds, plus every section tagged with the scene, the intent or a challenge, so a tagged section isn't missed when the words don't match.
 - **Ranking:** by the number of matching tags, then retrieval order, one per guide.
 - **Query embeddings** are cached by query text (500 entries), so the same kind of scene costs one embedding call.
+
+## Ask SceneSense
+
+`POST /knowledge/ask` answers a typed question from the guides (K8). The flow:
+
+1. Check the question (3–300 characters) and that an answer provider is configured; otherwise 503 before anything else.
+2. Count it against the user's own allowance (20 an hour), separate from search.
+3. Retrieve up to five passages with the same hybrid retriever as search, drafts included only when they're shown. None → NOT_COVERED with no model call.
+4. Send the passages and the question to `AnswerProvider` (OpenAI Responses API, strict schema; prompt in [AI-PROMPTS](AI-PROMPTS.md#ask-scenesense-knowledge-answers)).
+5. Keep only paragraphs citing passages that were sent, number the citations in order and attach each section's guide, anchor, status and source. Nothing left → NOT_COVERED.
+6. Record tokens, cost and outcome in `ai_usage` (`KNOWLEDGE_ANSWER`). The question is neither stored nor logged.
+
+The grounding is enforced in code, not left to the prompt: an answer can only show text that cites a passage SceneSense chose. The prompt also tells the model not to give settings for the user's own scene; settings come only from the photography engine. In keyword-only mode an unrelated question often still finds passages that share a word, so the model's NOT_COVERED is the main refusal there.
 
 ## Attribution
 

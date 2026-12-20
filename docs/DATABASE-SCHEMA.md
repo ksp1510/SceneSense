@@ -142,14 +142,14 @@ One document per AI request, successful or not, for usage and cost tracking. Wri
 |---|---|---|
 | `_id` | ObjectId | |
 | `userId` | string \| null | Null for knowledge ingestion at startup |
-| `operation` | string | `SCENE_ANALYSIS`, or `EMBEDDING` (knowledge base: ingestion with no `userId`, or a search query with the searching user) |
+| `operation` | string | `SCENE_ANALYSIS`; `EMBEDDING` (knowledge base: ingestion with no `userId`, or a search query with the searching user); or `KNOWLEDGE_ANSWER` (an Ask SceneSense answer; the question itself is never stored) |
 | `outcome` | string | `SUCCESS`, `REFUSED`, `INCOMPLETE`, `INVALID_OUTPUT`, `TIMEOUT`, `UNAVAILABLE` |
 | `provider`, `model` | string \| null | Null when the provider never answered |
 | `inputTokens`, `outputTokens` | long | 0 when the provider never answered |
 | `estimatedCostUsd` | decimal \| null | From `OPENAI_PRICE_*`; null when prices aren't configured. Never guessed. |
 | `latencyMs` | long | Including retries |
 | `attempts` | int | HTTP attempts, including retries; 0 when none was made |
-| `analysisId` | string \| null | The stored analysis, for a successful `SCENE_ANALYSIS`; null for `EMBEDDING` |
+| `analysisId` | string \| null | The stored analysis, for a successful `SCENE_ANALYSIS`; null for `EMBEDDING` and `KNOWLEDGE_ANSWER` |
 | `createdAt` | date | |
 
 Requests refused before reaching the provider (validation, rate limit, analysis not configured) are not recorded.

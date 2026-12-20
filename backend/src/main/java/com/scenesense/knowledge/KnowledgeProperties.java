@@ -23,6 +23,9 @@ import org.springframework.validation.annotation.Validated;
  * @param maxChunkCharacters a section longer than this is split at paragraph boundaries (K5)
  * @param minSimilarity cosine similarity below which a passage isn't a semantic match
  * @param searchPerUser searches per user per period (K10)
+ * @param maxQuestionLength characters in an Ask SceneSense question
+ * @param answerPassages passages an answer is written from (K8)
+ * @param askPerUser questions per user per period; each is a paid model call
  */
 @Validated
 @ConfigurationProperties("scenesense.knowledge")
@@ -35,7 +38,10 @@ public record KnowledgeProperties(
     @Min(1) @Max(50) int maxResults,
     @Min(200) @Max(20_000) int maxChunkCharacters,
     @DecimalMin("0") @DecimalMax("1") double minSimilarity,
-    @Valid @NotNull RateLimitPolicy searchPerUser) {
+    @Valid @NotNull RateLimitPolicy searchPerUser,
+    @Min(10) @Max(1000) int maxQuestionLength,
+    @Min(1) @Max(AnswerProvider.MAX_PASSAGES) int answerPassages,
+    @Valid @NotNull RateLimitPolicy askPerUser) {
 
   public enum Retriever {
     MEMORY,

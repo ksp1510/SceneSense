@@ -65,7 +65,8 @@ public class KnowledgeConfig {
       RateLimiter rateLimiter,
       AiUsageRepository usage,
       Clock clock,
-      SceneAnalysisService analyses) {
+      SceneAnalysisService analyses,
+      AnswerProvider answers) {
     return new KnowledgeService(
         library,
         index,
@@ -76,7 +77,8 @@ public class KnowledgeConfig {
         rateLimiter,
         usage,
         clock,
-        analyses);
+        analyses,
+        answers);
   }
 
   @Bean

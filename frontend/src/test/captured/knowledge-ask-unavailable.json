@@ -1,0 +1,11 @@
+{
+  "detail": "Ask SceneSense isn't set up on this server. Searching the guides still works.",
+  "instance": "/api/v1/knowledge/ask",
+  "status": 503,
+  "title": "Answer unavailable",
+  "type": "https://scenesense.app/problems/answer-unavailable",
+  "code": "ANSWER_UNAVAILABLE",
+  "timestamp": "2026-12-20T17:59:18.347501391Z",
+  "details": [],
+  "traceId": "263b92f8-3211-46a1-9847-213c07b31f16"
+}

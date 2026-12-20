@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "paragraphs"],
+  "properties": {
+    "status": { "type": "string", "enum": ["ANSWERED", "NOT_COVERED"] },
+    "paragraphs": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "citations"],
+        "properties": {
+          "text": { "type": "string" },
+          "citations": {
+            "type": "array",
+            "maxItems": 3,
+            "items": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5", "P6"] }
+          }
+        }
+      }
+    }
+  }
+}

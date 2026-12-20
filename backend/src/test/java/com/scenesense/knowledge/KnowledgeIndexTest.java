@@ -29,7 +29,10 @@ class KnowledgeIndexTest {
             10,
             1600,
             0.25,
-            new RateLimitPolicy(120, Duration.ofHours(1)));
+            new RateLimitPolicy(120, Duration.ofHours(1)),
+            300,
+            5,
+            new RateLimitPolicy(20, Duration.ofHours(1)));
     return new KnowledgeIndex(properties, ingestor, repository, retriever);
   }
 

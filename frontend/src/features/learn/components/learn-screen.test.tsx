@@ -35,6 +35,10 @@ describe("LearnScreen", () => {
     expect(link).toHaveAttribute("href", "/learn/guide?slug=aperture");
     expect(within(topics).getByText("Not yet reviewed")).toBeInTheDocument();
     expect(within(topics).getByText("No guide yet.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Ask SceneSense/ })).toHaveAttribute(
+      "href",
+      "/learn/ask",
+    );
   });
 
   it("searches, keeps the query in the address and links to the section", async () => {

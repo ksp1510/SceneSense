@@ -86,6 +86,34 @@ export const relatedResultSchema = z.object({
 });
 export type RelatedResult = z.infer<typeof relatedResultSchema>;
 
+export const citationSchema = z.object({
+  number: z.number().int().positive(),
+  guideSlug: z.string(),
+  guideTitle: z.string(),
+  heading: z.string(),
+  anchor: z.string(),
+  status: guideStatusSchema,
+  source: sourceRefSchema,
+});
+export type Citation = z.infer<typeof citationSchema>;
+
+/** An Ask SceneSense answer (PHASE-6-PLAN K8): cited paragraphs, or NOT_COVERED with none. */
+export const answerResultSchema = z.object({
+  question: z.string(),
+  status: z.enum(["ANSWERED", "NOT_COVERED"]),
+  mode: searchModeSchema,
+  paragraphs: z.array(
+    z.object({ text: z.string(), citations: z.array(z.number().int().positive()).min(1) }),
+  ),
+  citations: z.array(citationSchema),
+  basedOnDrafts: z.boolean(),
+});
+export type AnswerResult = z.infer<typeof answerResultSchema>;
+
+/** Question limits from the API. */
+export const ASK_MIN = 3;
+export const ASK_MAX = 300;
+
 /** Search limits from the API (K10). */
 export const SEARCH_MIN = 2;
 export const SEARCH_MAX = 200;

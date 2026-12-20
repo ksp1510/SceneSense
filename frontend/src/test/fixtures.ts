@@ -496,3 +496,47 @@ export function testSearchHit(anchor: string, overrides: Record<string, unknown>
     ...overrides,
   };
 }
+
+/** Mock data: an Ask SceneSense answer as the API returns it (no real model answer captured). */
+export const testAnswer = {
+  question: "How do I blur the background?",
+  status: "ANSWERED",
+  mode: "SEMANTIC_AND_KEYWORD",
+  paragraphs: [
+    { text: "Open the aperture to a small f-number.", citations: [1] },
+    { text: "Moving the subject away from the background helps too.", citations: [2, 1] },
+  ],
+  citations: [
+    {
+      number: 1,
+      guideSlug: "aperture",
+      guideTitle: "Aperture",
+      heading: "Blurring the background",
+      anchor: "background-blur",
+      status: "DRAFT",
+      source: {
+        id: "scenesense-guides",
+        title: "SceneSense guides",
+        publisher: "SceneSense",
+        url: null,
+        type: "SCENESENSE_GUIDE",
+      },
+    },
+    {
+      number: 2,
+      guideSlug: "portrait",
+      guideTitle: "Portrait photography",
+      heading: "Background and distance",
+      anchor: "background",
+      status: "DRAFT",
+      source: {
+        id: "scenesense-guides",
+        title: "SceneSense guides",
+        publisher: "SceneSense",
+        url: null,
+        type: "SCENESENSE_GUIDE",
+      },
+    },
+  ],
+  basedOnDrafts: true,
+};

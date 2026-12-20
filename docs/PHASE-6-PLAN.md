@@ -1,6 +1,6 @@
 # SceneSense: Phase 6 plan (knowledge base and Learning Centre)
 
-**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Not started.
+**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Steps 6a, 6b and 6c merged; 6e built (not yet checked against OpenAI); 6d waits for the owner's Atlas access.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3.B (photography knowledge engine), §6 (Learn, screen 11), §8 (knowledge base), §10 (interfaces for knowledge providers); [PRD](PRD.md) §3.E (Learning Centre), FR-07, §6.3; [TDD](TDD.md) §5 step 5, §8, §10 (knowledge endpoints); [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md); [ADR-0004](adr/0004-atlas-local-for-development.md).
 
 ## 1. Goal and scope
@@ -220,3 +220,21 @@ Built as planned in §2–§4, with these differences:
   - **"In your camera's manual" references:** only two catalogue cameras cite a manual, and none with sections or pages, so this needs verified page references (owner data) first.
   - **"Related settings" links from a guide back to the Analyzer:** left out because a guide has no scene to apply settings to.
 - **Checked against a real API** with the draft guides, at 390 px: Learn, a search and a guide at its section; then an analysis's settings with Learn more links (Aperture: "Sharpness across the frame", "Three controls, one brightness") and three related sections; and a Learn more link opening the guide at its section.
+
+### Step 6e (2026-12-20)
+
+- **Endpoint:** `POST /knowledge/ask`. It's a POST so questions stay out of URLs and logs, and questions are never stored. The plan named no endpoint for 6e.
+- **Grounding enforced in code:**
+  - Strict Structured Outputs; every paragraph must cite passage labels.
+  - Labels past the passages sent are dropped, then uncited paragraphs. An answer left with nothing is NOT_COVERED.
+  - No passages found → NOT_COVERED with no model call.
+  - The prompt forbids settings for the user's own scene and sends them to the Analyzer.
+- **Configuration:** `OPENAI_ANSWER_MODEL` defaults to the scene-analysis model and its prices. Prices are never borrowed for a different model. 30 s timeout, one retry, 3,000 output tokens.
+- **Limits:** 20 questions per user per hour (`KNOWLEDGE_ASK_PER_USER_PER_HOUR`), separate from search. 3–300 characters.
+- **Usage:** `ai_usage` operation `KNOWLEDGE_ANSWER` for every outcome, including failures.
+- **Screen:** `/learn/ask`, linked from Learn. It shows the cited paragraphs, numbered sources linking to the guide sections, a notice when any cited guide isn't reviewed, "not covered" with a search link, and the 503 and 429 messages.
+- **Checked:**
+  - Unit tests on canned replies.
+  - Integration tests with the provider mocked.
+  - The real API and web app with no OpenAI key: the 503 message shows on `/learn/ask` at 390 px.
+- **Not checked:** a real answer from OpenAI. That needs the owner's key and approval; the answer shown in component and end-to-end tests is mock data.

@@ -429,6 +429,33 @@ Up to 10 passages: `{ query, mode, items: [{ guideSlug, guideTitle, heading, anc
 
 Up to three guide sections for one of the user's scene analyses and a creative intent (default `BALANCED`): `{ sceneAnalysisId, intent, mode, items }`, with items as in search, at most one per guide. The query is built from the scene's category and challenges and the intent, never from the user's own text. Another user's or an unknown analysis is 404; an unknown intent or a missing `sceneAnalysisId` is 400. Rate-limited with the search allowance, counted separately.
 
+### POST /knowledge/ask
+
+Ask SceneSense (PHASE-6-PLAN K8): an answer written by the model **only from guide passages**, each paragraph citing its sections. Body: `{ "question": "…" }`, 3–300 characters after whitespace is tidied. It's a POST so the question stays out of URLs and access logs. The question is never stored.
+
+```json
+{
+  "question": "How do I blur the background?",
+  "status": "ANSWERED",
+  "mode": "SEMANTIC_AND_KEYWORD",
+  "paragraphs": [{ "text": "Open the aperture to a small f-number…", "citations": [1] }],
+  "citations": [{ "number": 1, "guideSlug": "aperture", "guideTitle": "Aperture", "heading": "Blurring the background", "anchor": "background-blur", "status": "DRAFT", "source": { "id": "scenesense-guides", "…": "…" } }],
+  "basedOnDrafts": true
+}
+```
+
+- `status` `NOT_COVERED` (with no paragraphs or citations) when retrieval finds no passage (then no model call is made), when the model says the passages don't answer it, or when no paragraph cites a passage it was given.
+- `basedOnDrafts` is true when any cited section is not yet reviewed.
+- Limited to 20 questions per user per hour (`KNOWLEDGE_ASK_PER_USER_PER_HOUR`), separate from search.
+
+| Status | Code | When |
+|---|---|---|
+| 400 | `VALIDATION_FAILED` | Question too short or too long (`question` field) |
+| 422 | `ANSWER_REFUSED` | The model declined to answer |
+| 502 | `ANSWER_FAILED` | The model's reply was incomplete or not a valid answer |
+| 503 | `ANSWER_UNAVAILABLE` | No OpenAI key on this server, or OpenAI unreachable or overloaded (`Retry-After: 30`) |
+| 504 | `ANSWER_TIMEOUT` | No answer within the timeout |
+
 ### GET /knowledge/sources/{id}
 
 `{ id, title, publisher, type, url, version, published, licence, ingested, manufacturer, cameraModels }`. `ingested` says whether the source's text is stored and searched; `LINK_ONLY` sources are cited and linked only. 404 for an unknown id.
@@ -498,6 +525,10 @@ Every error is an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem det
 | `ANALYSIS_FAILED` | 502 | The AI provider answered, but not with valid scene facts |
 | `ANALYSIS_UNAVAILABLE` | 503 | Scene analysis not configured, or the AI provider is unreachable or overloaded |
 | `ANALYSIS_TIMEOUT` | 504 | The AI provider did not answer in time |
+| `ANSWER_REFUSED` | 422 | The model declined to answer a question about the guides |
+| `ANSWER_FAILED` | 502 | The AI provider answered, but not with a valid answer |
+| `ANSWER_UNAVAILABLE` | 503 | Ask SceneSense not configured, or the AI provider is unreachable or overloaded |
+| `ANSWER_TIMEOUT` | 504 | The AI provider did not answer a question in time |
 | `SERVICE_UNAVAILABLE` | 503 | A dependency (MongoDB) is unavailable |
 | `INTERNAL_ERROR` | 500 | Unexpected failure; quote `traceId` when reporting |
 

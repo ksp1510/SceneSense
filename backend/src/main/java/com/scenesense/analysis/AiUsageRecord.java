@@ -31,7 +31,9 @@ public record AiUsageRecord(
   public enum Operation {
     SCENE_ANALYSIS,
     /** Knowledge base embeddings: ingestion (no user) or a search query (the searching user). */
-    EMBEDDING
+    EMBEDDING,
+    /** An Ask SceneSense answer written from guide passages (PHASE-6-PLAN K8). */
+    KNOWLEDGE_ANSWER
   }
 
   public enum Outcome {

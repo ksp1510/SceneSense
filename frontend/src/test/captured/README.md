@@ -40,3 +40,9 @@ Captured on 2026-12-20 after Phase 6 step 6c from a local API with the 15 draft 
 | `knowledge-search.json`          | `GET /knowledge/search?q=blurry background`                                                       |
 | `knowledge-related.json`         | `GET /knowledge/related` for the test analysis, Balanced                                          |
 | `recommendation-learn-more.json` | `POST /recommendations` for the test analysis, generic APS-C kit zoom, Balanced, with `learnMore` |
+
+Captured on 2026-12-20 after Phase 6 step 6e from a local API with no OpenAI key, for `features/learn/captured-responses.test.ts` and `e2e/learn.spec.ts`. No real answer has been captured yet; the answer used in tests is mock data (`testAnswer` in `src/test/fixtures.ts`, and in `e2e/learn.spec.ts`).
+
+| File                             | Request                                                  |
+| -------------------------------- | -------------------------------------------------------- |
+| `knowledge-ask-unavailable.json` | `POST /knowledge/ask` with no OpenAI key configured: 503 |
