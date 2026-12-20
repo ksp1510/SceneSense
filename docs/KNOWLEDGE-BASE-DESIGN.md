@@ -1,6 +1,6 @@
 # SceneSense Knowledge Base Design
 
-**Status:** Step 6a built (backend). Guides arrive in step 6b and screens in 6c. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
+**Status:** Steps 6a (backend) and 6b (15 draft guides) built. Screens arrive in 6c. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
 
 The knowledge engine explains. It never produces or changes a camera setting: values come from the photography engine (PROJECT-INSTRUCTIONS §3).
 
@@ -19,7 +19,7 @@ Loading fails if a source is marked `ingest: true` without `OWNED` or `PERMISSIO
 
 ## Guides (K2–K4)
 
-`knowledge/index.v1.json` lists the Learning Centre's 15 topics (PRD §3.E) and the guide files. A guide is Markdown with front matter:
+`knowledge/index.v1.json` lists the Learning Centre's 15 topics (PRD §3.E) and the guide files: one guide per topic, all `DRAFT` until the owner reviews them ([KNOWLEDGE-REVIEW-CHECKLIST](KNOWLEDGE-REVIEW-CHECKLIST.md)). Each cites public references (Wikipedia pages, `LINK_ONLY`) for the facts it states. Claude checked each fact against its page on 2026-12-20, and the checked facts are recorded in each source's `note`. A guide is Markdown with front matter:
 
 ```
 ---
@@ -99,7 +99,6 @@ At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
 
 ## Still to come
 
-- 6b: the guides themselves.
 - 6c:
   - the Learn screens;
   - `learnMore` links on settings;
@@ -107,4 +106,4 @@ At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
   - manual references.
 - 6d: Atlas Vector Search.
 - 6e: Ask SceneSense.
-- The retrieval evaluation set (about 40 questions, recall@3) needs the 6b guides.
+- Semantic recall on the evaluation set, measured with real embeddings (`RetrievalEvaluationTest` measures keyword recall@3 today: 0.90 on 42 questions).

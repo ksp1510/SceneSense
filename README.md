@@ -85,6 +85,7 @@ The backend integration tests start MongoDB with Testcontainers. Without Docker,
 | [docs/IMPLEMENTATION-ROADMAP.md](docs/IMPLEMENTATION-ROADMAP.md) | Phases, status, open decisions |
 | [docs/AI-PROMPTS.md](docs/AI-PROMPTS.md) | Scene-analysis prompt, output schema, validation, model configuration |
 | [docs/KNOWLEDGE-BASE-DESIGN.md](docs/KNOWLEDGE-BASE-DESIGN.md) | Knowledge base: sources and permission, guide format, ingestion, retrieval |
+| [docs/KNOWLEDGE-REVIEW-CHECKLIST.md](docs/KNOWLEDGE-REVIEW-CHECKLIST.md) | How the owner reviews the draft guides |
 | [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/PHASE-1-PLAN.md](docs/PHASE-1-PLAN.md) · [docs/PHASE-2-PLAN.md](docs/PHASE-2-PLAN.md) | Phase plans and decisions |
 | [CHANGELOG.md](CHANGELOG.md) | Changes |

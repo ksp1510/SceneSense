@@ -18,5 +18,21 @@
     { "id": "MACRO", "title": "Macro photography", "summary": "Close-ups, thin depth of field and magnification." },
     { "id": "WORKFLOWS", "title": "Professional workflows", "summary": "Habits from setting up the camera to checking the result." }
   ],
-  "guides": []
+  "guides": [
+    "knowledge/guides/exposure-triangle.md",
+    "knowledge/guides/aperture.md",
+    "knowledge/guides/shutter-speed.md",
+    "knowledge/guides/iso.md",
+    "knowledge/guides/focus.md",
+    "knowledge/guides/metering.md",
+    "knowledge/guides/white-balance.md",
+    "knowledge/guides/composition.md",
+    "knowledge/guides/lighting.md",
+    "knowledge/guides/landscape.md",
+    "knowledge/guides/portrait.md",
+    "knowledge/guides/wildlife.md",
+    "knowledge/guides/night.md",
+    "knowledge/guides/macro.md",
+    "knowledge/guides/workflows.md"
+  ]
 }
