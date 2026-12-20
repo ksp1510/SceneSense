@@ -39,7 +39,8 @@ The integration tests load the example catalogue in `src/test/resources/photogra
 | `SceneAnalysisServiceTest` | Stored fields and versions; usage recorded for success and every failure, but not for unconfigured analysis; error-code mapping without internal messages; description trimming and code-point length; validation and rate limit before any AI call; a failed usage write doesn't fail the analysis |
 | `GuideParserTest` | Guide front matter, sections, tags, paragraphs, wrapped bullets; refuses markup, links, unknown tags and values, other heading levels, text outside a section, empty sections and bad front matter, with file and line |
 | `KnowledgeLibraryTest` | The test guides load; ingestion refused without permission; a guide's own source must be ingestable; unknown topics and sources, duplicate slugs, anchors and sources |
-| `KnowledgeDataTest` | The shipped index: the 15 PRD topics; only permitted sources ingested; the Handbook not ingested until supplied |
+| `KnowledgeDataTest` | The shipped index and guides: the 15 PRD topics, each with a guide; every guide cites at least one linked, unstored reference; only permitted sources ingested; the Handbook not ingested until supplied |
+| `RetrievalEvaluationTest` | Keyword recall@3 of the shipped guides on 42 evaluation questions, with a floor (0.85; 0.90 measured); prints the misses |
 | `ChunkerTest` | One passage per section; long sections split between blocks only; stable ids and hashes |
 | `InMemoryKnowledgeRetrieverTest` | Keyword matching with stemming and stopwords; semantic matching; fusion ranks agreement first; draft and topic filters; weak or mismatched vectors skipped; limit |
 | `KnowledgeIndexTest` | Startup without MongoDB doesn't fail; the next search loads |

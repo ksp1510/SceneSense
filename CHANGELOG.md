@@ -4,6 +4,12 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 6 step 6b, guides
+
+- 15 guides, one per Learning Centre topic: exposure triangle, aperture, shutter speed, ISO, focus, metering, white balance, composition, lighting, landscape, portrait, wildlife, night, macro and workflows. All are drafts, labelled "Not yet reviewed", until the owner reviews them ([KNOWLEDGE-REVIEW-CHECKLIST](docs/KNOWLEDGE-REVIEW-CHECKLIST.md)).
+- 20 public references, each checked against the facts the guides take from it, cited and linked but not stored.
+- A retrieval evaluation set of 42 questions; keyword search finds the right section in the top three for 38.
+
 ### Added: Phase 6 step 6a, knowledge base (backend)
 
 - Source registry with licences: only sources SceneSense owns or has permission for are stored and searched; manuals are linked only. The Handbook is registered with permission but not ingested until its file is supplied.

@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "note": "Questions in users' words with the guide sections (slug#anchor) that answer them. A question passes when any expected section is in the top three results.",
+  "questions": [
+    {
+      "q": "How do aperture, shutter speed and ISO work together?",
+      "expected": [
+        "exposure-triangle#three-controls"
+      ]
+    },
+    {
+      "q": "What is a stop of light?",
+      "expected": [
+        "exposure-triangle#stops"
+      ]
+    },
+    {
+      "q": "Why do two settings give the same brightness but different photos?",
+      "expected": [
+        "exposure-triangle#stops",
+        "exposure-triangle#no-single-setting"
+      ]
+    },
+    {
+      "q": "What does f/1.8 mean?",
+      "expected": [
+        "aperture#f-number"
+      ]
+    },
+    {
+      "q": "How do I get a blurry background?",
+      "expected": [
+        "aperture#background-blur",
+        "portrait#background"
+      ]
+    },
+    {
+      "q": "What is bokeh?",
+      "expected": [
+        "aperture#background-blur"
+      ]
+    },
+    {
+      "q": "Why is my lens sharper at f/8 than wide open?",
+      "expected": [
+        "aperture#lens-sharpness",
+        "landscape#aperture"
+      ]
+    },
+    {
+      "q": "Why shouldn't I use f/22 all the time?",
+      "expected": [
+        "aperture#diffraction"
+      ]
+    },
+    {
+      "q": "What is depth of field?",
+      "expected": [
+        "aperture#depth-of-field"
+      ]
+    },
+    {
+      "q": "What shutter speed freezes a running dog?",
+      "expected": [
+        "shutter-speed#freezing-motion"
+      ]
+    },
+    {
+      "q": "How do I make a waterfall look silky?",
+      "expected": [
+        "landscape#water",
+        "shutter-speed#motion-blur"
+      ]
+    },
+    {
+      "q": "What is panning?",
+      "expected": [
+        "shutter-speed#motion-blur"
+      ]
+    },
+    {
+      "q": "Slowest shutter speed I can hand hold",
+      "expected": [
+        "shutter-speed#camera-shake"
+      ]
+    },
+    {
+      "q": "Does image stabilisation stop a moving subject blurring?",
+      "expected": [
+        "shutter-speed#stabilisation"
+      ]
+    },
+    {
+      "q": "Shutter speed for birds in flight",
+      "expected": [
+        "shutter-speed#freezing-motion",
+        "wildlife#shutter"
+      ]
+    },
+    {
+      "q": "Why are my high ISO photos grainy?",
+      "expected": [
+        "iso#noise",
+        "night#noise"
+      ]
+    },
+    {
+      "q": "What ISO should I use?",
+      "expected": [
+        "iso#choosing-iso"
+      ]
+    },
+    {
+      "q": "How does auto ISO work?",
+      "expected": [
+        "iso#auto-iso"
+      ]
+    },
+    {
+      "q": "What is the difference between AF-S and AF-C?",
+      "expected": [
+        "focus#af-modes"
+      ]
+    },
+    {
+      "q": "Which autofocus mode for sports?",
+      "expected": [
+        "focus#which-mode"
+      ]
+    },
+    {
+      "q": "Where should I focus for a portrait?",
+      "expected": [
+        "focus#where-to-focus",
+        "portrait#eyes"
+      ]
+    },
+    {
+      "q": "My camera keeps hunting for focus in the dark",
+      "expected": [
+        "focus#difficult-scenes",
+        "night#focus"
+      ]
+    },
+    {
+      "q": "Why does snow come out grey?",
+      "expected": [
+        "metering#meter-assumption"
+      ]
+    },
+    {
+      "q": "Spot metering versus matrix metering",
+      "expected": [
+        "metering#metering-modes"
+      ]
+    },
+    {
+      "q": "When should I use exposure compensation?",
+      "expected": [
+        "metering#exposure-compensation"
+      ]
+    },
+    {
+      "q": "How do I read a histogram?",
+      "expected": [
+        "metering#checking-exposure"
+      ]
+    },
+    {
+      "q": "What is the sunny 16 rule?",
+      "expected": [
+        "metering#sunny-16"
+      ]
+    },
+    {
+      "q": "Why are my indoor photos orange?",
+      "expected": [
+        "white-balance#light-colour",
+        "white-balance#mixed-light"
+      ]
+    },
+    {
+      "q": "What white balance for a sunset?",
+      "expected": [
+        "white-balance#keeping-mood"
+      ]
+    },
+    {
+      "q": "What is the rule of thirds?",
+      "expected": [
+        "composition#rule-of-thirds"
+      ]
+    },
+    {
+      "q": "My horizon is crooked",
+      "expected": [
+        "composition#straight-lines"
+      ]
+    },
+    {
+      "q": "Is soft light better for portraits?",
+      "expected": [
+        "lighting#quality",
+        "portrait#light"
+      ]
+    },
+    {
+      "q": "Subject is dark against a bright window",
+      "expected": [
+        "lighting#backlight"
+      ]
+    },
+    {
+      "q": "When is golden hour?",
+      "expected": [
+        "lighting#golden-hour"
+      ]
+    },
+    {
+      "q": "Bright sky and dark land in the same shot",
+      "expected": [
+        "landscape#dynamic-range",
+        "lighting#high-contrast"
+      ]
+    },
+    {
+      "q": "Where to focus so everything in a landscape is sharp",
+      "expected": [
+        "landscape#hyperfocal"
+      ]
+    },
+    {
+      "q": "Aperture for a group photo",
+      "expected": [
+        "portrait#groups"
+      ]
+    },
+    {
+      "q": "How long can I expose stars before they trail?",
+      "expected": [
+        "night#stars"
+      ]
+    },
+    {
+      "q": "Why is everything blurry in my insect close-ups?",
+      "expected": [
+        "macro#depth-of-field",
+        "macro#light-steadiness"
+      ]
+    },
+    {
+      "q": "Should I shoot raw or JPEG?",
+      "expected": [
+        "workflows#raw-jpeg",
+        "white-balance#raw"
+      ]
+    },
+    {
+      "q": "Aperture priority or manual mode?",
+      "expected": [
+        "workflows#shooting-mode"
+      ]
+    },
+    {
+      "q": "How close should I get to wild animals?",
+      "expected": [
+        "wildlife#ethics"
+      ]
+    }
+  ]
+}

@@ -49,6 +49,21 @@ class KnowledgeDataTest {
   }
 
   @Test
+  void everyTopicHasAGuideAndEveryGuideCitesAReference() {
+    for (KnowledgeFiles.Topic topic : library.topics()) {
+      assertThat(library.guides()).as(topic.id()).anyMatch(g -> g.topic().equals(topic.id()));
+    }
+    for (Guide guide : library.guides()) {
+      assertThat(guide.sources()).as(guide.slug()).hasSizeGreaterThan(1);
+      for (String id : guide.sources().subList(1, guide.sources().size())) {
+        Source source = library.source(id).orElseThrow();
+        assertThat(source.url()).as(id).startsWith("https://");
+        assertThat(source.ingest()).as(id + " is cited, not stored").isFalse();
+      }
+    }
+  }
+
+  @Test
   void everyGuideCitesItsOwnSourceFirst() {
     for (Guide guide : library.guides()) {
       assertThat(library.source(guide.sources().getFirst()).orElseThrow().ingest())

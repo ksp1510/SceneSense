@@ -197,3 +197,16 @@ Built as planned in §2–§4, with these differences:
   - the retrieval evaluation set needs the 6b guides.
 - **No guides ship yet.** The index lists the 15 topics and no guide files. Tests use mock guides in `src/test/resources/knowledge-fixture/`.
 - **ADR:** [ADR-0010](adr/0010-in-memory-retrieval-first.md) records in-memory retrieval first and amends ADR-0004.
+
+### Step 6b (2026-12-20)
+
+- **Guides:** 15, one per PRD topic, all `DRAFT`. The house style is plain text in sections that each answer one question. Every section is tagged with settings, intents, scenes and challenges.
+- **Sources:** the guides cite 20 Wikipedia pages, registered as `REFERENCE`, `LINK_ONLY`. Claude checked each stated fact against its page on 2026-12-20 and recorded the facts in each source's `note`. Where a page only partly supported a draft claim, the guide was worded to match the page:
+  - the tungsten figures in the white balance guide;
+  - the crop factor in the reciprocal rule, which comes from the stabilisation page.
+- **Statements about SceneSense:** the motion minimums, aperture starting points, stabilisation cap, diffraction limit and ISO warning were checked against `heuristics.v1.json` and the engine code.
+- **Owner review:** [KNOWLEDGE-REVIEW-CHECKLIST](KNOWLEDGE-REVIEW-CHECKLIST.md) lists, for each guide, the uncited statements and the statements about SceneSense to check.
+- **Evaluation:** 42 questions in `src/test/resources/knowledge-eval/questions.v1.json`.
+  - `RetrievalEvaluationTest` measures keyword recall@3: 0.90 on 2026-12-20, with a floor of 0.85.
+  - Semantic recall needs real embeddings and is measured with the owner's key.
+- **Build test:** `KnowledgeDataTest` now also requires a guide for every topic and at least one cited `https` reference per guide.
