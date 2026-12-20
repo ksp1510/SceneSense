@@ -1,6 +1,6 @@
 # SceneSense: Phase 6 plan (knowledge base and Learning Centre)
 
-**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Steps 6a, 6b and 6c merged; 6e built (not yet checked against OpenAI); 6d waits for the owner's Atlas access.
+**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Steps 6a, 6b and 6c merged; 6e built and checked with real OpenAI calls; 6d waits for the owner's Atlas access.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3.B (photography knowledge engine), §6 (Learn, screen 11), §8 (knowledge base), §10 (interfaces for knowledge providers); [PRD](PRD.md) §3.E (Learning Centre), FR-07, §6.3; [TDD](TDD.md) §5 step 5, §8, §10 (knowledge endpoints); [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md); [ADR-0004](adr/0004-atlas-local-for-development.md).
 
 ## 1. Goal and scope
@@ -238,4 +238,9 @@ Built as planned in §2–§4, with these differences:
   - Integration tests with the provider mocked.
   - The real API and web app with no OpenAI key: the 503 message shows on `/learn/ask` at 390 px.
 - **Privacy and accounts:** questions aren't stored, logged or kept in the query-embedding cache; a disabled account can't ask.
-- **Not checked:** a real answer from OpenAI. Watch for incomplete answers if the inherited reasoning effort is high (see AI-PROMPTS). That needs the owner's key and approval; the answer shown in component and end-to-end tests is mock data.
+- **Real check (owner's key, approved 2026-12-20):**
+  - Ingestion embedded all 76 passages.
+  - Hybrid recall@3 is 0.98 (41 of 42), against 0.90 with keywords only.
+  - 10 questions: six cited answers whose claims matched their sections, three correctly not covered, and an injection attempt that still gave only cited principles. Details are in AI-PROMPTS.
+  - The real answer is now used in the Playwright test; component tests still use mock data.
+- **Watch:** incomplete answers if a high reasoning effort is inherited (see AI-PROMPTS).

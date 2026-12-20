@@ -41,8 +41,15 @@ Captured on 2026-12-20 after Phase 6 step 6c from a local API with the 15 draft 
 | `knowledge-related.json`         | `GET /knowledge/related` for the test analysis, Balanced                                          |
 | `recommendation-learn-more.json` | `POST /recommendations` for the test analysis, generic APS-C kit zoom, Balanced, with `learnMore` |
 
-Captured on 2026-12-20 after Phase 6 step 6e from a local API with no OpenAI key, for `features/learn/captured-responses.test.ts` and `e2e/learn.spec.ts`. No real answer has been captured yet; the answer used in tests is mock data (`testAnswer` in `src/test/fixtures.ts`, and in `e2e/learn.spec.ts`).
+Captured on 2026-12-20 after Phase 6 step 6e from a local API with no OpenAI key, for `features/learn/captured-responses.test.ts` and `e2e/learn.spec.ts`. The component tests' `testAnswer` (`src/test/fixtures.ts`) is mock data.
 
 | File                             | Request                                                  |
 | -------------------------------- | -------------------------------------------------------- |
 | `knowledge-ask-unavailable.json` | `POST /knowledge/ask` with no OpenAI key configured: 503 |
+
+Captured on 2026-12-20 from a local API with the owner's OpenAI key (embeddings `text-embedding-3-small`, answers with the configured `OPENAI_MODEL`) and the 15 draft guides, for `features/learn/captured-responses.test.ts` and `e2e/learn.spec.ts`:
+
+| File                             | Request                                                                       |
+| -------------------------------- | ----------------------------------------------------------------------------- |
+| `knowledge-ask-answer.json`      | `POST /knowledge/ask` "How do I blur the background in a portrait?"           |
+| `knowledge-ask-not-covered.json` | `POST /knowledge/ask` "What's the best camera to buy for under 1000 dollars?" |

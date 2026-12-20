@@ -1,0 +1,82 @@
+{
+  "question": "How do I blur the background in a portrait?",
+  "status": "ANSWERED",
+  "mode": "SEMANTIC_AND_KEYWORD",
+  "paragraphs": [
+    {
+      "text": "Open the aperture wider (use a smaller f-number) to reduce the depth of field and soften the background. SceneSense suggests around f/2.8 as a starting point for a single portrait, when the lens allows it.",
+      "citations": [1, 2]
+    },
+    {
+      "text": "Move closer to your subject and position them farther away from walls, trees or other background details. The greater the distance between your subject and the background, the softer the background becomes. A longer focal length at the same framing can also help.",
+      "citations": [3, 4]
+    },
+    {
+      "text": "Focus on the nearest eye. A very wide aperture can make the zone of sharpness so thin that one eye is sharp while the other is blurred.",
+      "citations": [3, 1]
+    }
+  ],
+  "citations": [
+    {
+      "number": 1,
+      "guideSlug": "portrait",
+      "guideTitle": "Portrait photography",
+      "heading": "Aperture for one person",
+      "anchor": "aperture",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      }
+    },
+    {
+      "number": 2,
+      "guideSlug": "aperture",
+      "guideTitle": "Aperture",
+      "heading": "Depth of field",
+      "anchor": "depth-of-field",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      }
+    },
+    {
+      "number": 3,
+      "guideSlug": "aperture",
+      "guideTitle": "Aperture",
+      "heading": "Blurring the background",
+      "anchor": "background-blur",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      }
+    },
+    {
+      "number": 4,
+      "guideSlug": "portrait",
+      "guideTitle": "Portrait photography",
+      "heading": "Background and distance",
+      "anchor": "background",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      }
+    }
+  ],
+  "basedOnDrafts": true
+}

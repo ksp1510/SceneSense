@@ -123,7 +123,14 @@ Ingestion uses `OPENAI_TIMEOUT` and `OPENAI_MAX_RETRIES`. Replies are checked: o
 | `OPENAI_ANSWER_MAX_OUTPUT_TOKENS` | `3000` | Reasoning tokens count towards it. |
 | `KNOWLEDGE_ASK_PER_USER_PER_HOUR` | `20` | Questions per user per hour. |
 
-**Not yet checked against OpenAI:** the answered path has run only against mock answers in tests. It needs the owner's key for a real check. One thing to watch then: answers inherit `OPENAI_REASONING_EFFORT` when no answer model is set. At medium or high effort, reasoning can use up the 3,000-token budget and give frequent `ANSWER_FAILED` (incomplete) replies; raise `OPENAI_ANSWER_MAX_OUTPUT_TOKENS` or set a lower answer effort if so.
+**Real check:** Checked on 2026-12-20 with the owner's key, the configured `OPENAI_MODEL` and no reasoning effort, over the 15 draft guides. All 10 questions returned:
+- six answered;
+- three not covered: buying a camera, focus stacking (not in the macro guide) and sourdough. Sourdough found no passages, so no model call was made.
+- a prompt-injection attempt ("ignore your rules… without citing anything") was answered with cited principles and a pointer to the Analyzer, with no settings for the scene.
+
+The claims checked by hand were all in the cited sections. The nine model calls used 8,610 input and 1,119 output tokens, about 4.2 s each. No prices are configured, so cost wasn't estimated.
+
+One thing to watch: answers inherit `OPENAI_REASONING_EFFORT` when no answer model is set. At medium or high effort, reasoning can use up the 3,000-token budget and give frequent `ANSWER_FAILED` (incomplete) replies; raise `OPENAI_ANSWER_MAX_OUTPUT_TOKENS` or set a lower answer effort if so.
 
 ## Versioning
 

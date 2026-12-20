@@ -1,6 +1,6 @@
 # SceneSense Knowledge Base Design
 
-**Status:** Steps 6a (backend), 6b (15 draft guides) 6c (Learning Centre screens, Learn more links, related reading) and 6e (Ask SceneSense, not yet checked against OpenAI) built. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
+**Status:** Steps 6a (backend), 6b (15 draft guides) 6c (Learning Centre screens, Learn more links, related reading) and 6e (Ask SceneSense) built and checked with real OpenAI calls. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
 
 The knowledge engine explains. It never produces or changes a camera setting: values come from the photography engine (PROJECT-INSTRUCTIONS §3).
 
@@ -133,5 +133,4 @@ The grounding is enforced in code, not left to the prompt: an answer can only sh
 
 - Manufacturer manual references ("In your camera's manual"): only two catalogue cameras cite a manual, and none with sections or pages. This needs verified page references first.
 - 6d: Atlas Vector Search.
-- 6e: Ask SceneSense.
-- Semantic recall on the evaluation set, measured with real embeddings (`RetrievalEvaluationTest` measures keyword recall@3 today: 0.90 on 42 questions).
+- Measured on 2026-12-20 with real embeddings (`text-embedding-3-small`; 76 passages in one call, 5,475 tokens): hybrid recall@3 on the 42 evaluation questions is **0.98 (41 of 42)**, against 0.90 with keywords only. The miss, "What shutter speed freezes a running dog?", returned the wildlife guide's shutter section instead of the expected one. CI still measures keyword recall only, since it can't call OpenAI.
