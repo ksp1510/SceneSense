@@ -172,3 +172,28 @@ KNOWLEDGE-BASE-DESIGN (replace the stub), the new ADR, API-SPECIFICATION, DATABA
 1. **K1–K10:** approved as proposed.
 2. **The Handbook:** the owner confirms SceneSense has written permission to use it. It is registered as `PERMISSION_GRANTED`, and the owner keeps the permission on file. **Still needed:** the Handbook file itself (none was found in the repository or the owner's usual folders). Its text is ingested with page numbers and shown with attribution. Like the guides, it is cited, never used to set values.
 3. **Step 6e (Ask SceneSense):** included, at the end of Phase 6.
+
+## 11. As built
+
+### Step 6a (2026-12-20)
+
+Built as planned in §2–§4, with these differences:
+
+- **Field names:**
+  - Chunks carry `status` (`DRAFT`/`REVIEWED`) rather than `verification`.
+  - The scene tag is `scenes` rather than `sceneCategories`.
+  - Chunks have no `manufacturer` or `cameraModels` tags yet: no model-specific source is ingested.
+- **Guide format:**
+  - Tags go in the heading: `## Title {#anchor settings=… intents=… scenes=… challenges=…}`.
+  - Text is plain: paragraphs and `- ` bullets only, so nothing needs sanitising.
+- **Index:** `ix_knowledge_chunks_guide` is `{ guideSlug: 1, anchor: 1 }`.
+- **Embedding model name:** passages record the *configured* model, so a versioned name in OpenAI's reply can't trigger re-embedding at every start.
+- **Query embeddings:**
+  - use a separate client with a 3-second timeout (`OPENAI_EMBEDDING_QUERY_TIMEOUT`) and no retries, so a slow OpenAI falls back to keywords quickly;
+  - ingestion keeps the normal timeout and retries.
+- **Startup without MongoDB:** if MongoDB is unreachable at startup, the application still starts and the first search retries loading (`KnowledgeIndex`).
+- **Deferred:**
+  - `GET /knowledge/related` moves to step 6c with `learnMore`, where it is first used;
+  - the retrieval evaluation set needs the 6b guides.
+- **No guides ship yet.** The index lists the 15 topics and no guide files. Tests use mock guides in `src/test/resources/knowledge-fixture/`.
+- **ADR:** [ADR-0010](adr/0010-in-memory-retrieval-first.md) records in-memory retrieval first and amends ADR-0004.

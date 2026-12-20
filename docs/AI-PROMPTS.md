@@ -81,6 +81,18 @@ The model identifier is configuration only: no model name appears in code.
 | `OPENAI_REASONING_EFFORT` | empty | Sent only when set |
 | `OPENAI_PRICE_INPUT_PER_MILLION_USD`, `OPENAI_PRICE_OUTPUT_PER_MILLION_USD` | empty | For cost estimates in `ai_usage`. Copy them from OpenAI's pricing page for the configured model. Left empty, no cost is estimated. |
 
+## Embeddings (knowledge base)
+
+Knowledge passages and search queries are embedded with `POST /v1/embeddings` through the same client, key and base URL ([KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md)). No prompt is involved: the input is the passage's heading and text, or the user's query.
+
+| Variable | Default | Notes |
+|---|---|---|
+| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` | Changing it re-embeds every passage once at the next start |
+| `OPENAI_EMBEDDING_PRICE_PER_MILLION_USD` | empty | For cost estimates in `ai_usage`; copy it from OpenAI's pricing page. Left empty, no cost is estimated. |
+| `OPENAI_EMBEDDING_QUERY_TIMEOUT` | `3s` | A search waits this long for its query's embedding, with no retries, then searches by keywords |
+
+Ingestion uses `OPENAI_TIMEOUT` and `OPENAI_MAX_RETRIES`. Replies are checked: one vector per input, by index, all the same length.
+
 ## Versioning
 
 Each stored analysis records `promptVersion` and `schemaVersion` (`SceneFactsVersions`). Any change to the prompt or schema file is a new version: add `scene-analysis.v2.md` or `scene-facts.v2.schema.json` and bump the constants, rather than editing a published version in place. A schema change also changes `SceneFacts`, and `SceneFactsSchemaTest` keeps the two identical.

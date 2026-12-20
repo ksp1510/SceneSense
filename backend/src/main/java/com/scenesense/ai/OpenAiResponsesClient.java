@@ -16,8 +16,10 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Sends one request to the OpenAI Responses API ({@code POST /v1/responses}), with retries for
- * transient failures. Knows HTTP and OpenAI's error format, nothing about scenes.
+ * Sends one request to the OpenAI API, with retries for transient failures: the Responses API
+ * ({@code POST /v1/responses}) for scene analysis and the Embeddings API ({@code POST
+ * /v1/embeddings}) for the knowledge base. Knows HTTP and OpenAI's error format, nothing about
+ * scenes or knowledge.
  *
  * <p>Retried: 429 rate limits (except exhausted quota), 500/502/503/504, and connection failures.
  * Not retried: read timeouts (another full wait would double the user's wait) and other 4xx
@@ -84,7 +86,13 @@ public class OpenAiResponsesClient {
     this.clock = clock;
   }
 
+  /** {@code POST /v1/responses}. */
   public Response create(JsonNode request) {
+    return post("/v1/responses", request);
+  }
+
+  /** {@code POST} to another OpenAI endpoint, such as {@code /v1/embeddings}. */
+  public Response post(String path, JsonNode request) {
     byte[] payload = jsonMapper.writeValueAsBytes(request);
     Instant started = clock.instant();
     int attempt = 0;
@@ -92,7 +100,7 @@ public class OpenAiResponsesClient {
       attempt++;
       Raw raw;
       try {
-        raw = send(payload);
+        raw = send(path, payload);
       } catch (ResourceAccessException e) {
         if (isReadTimeout(e)) {
           throw new OpenAiCallException(
@@ -146,10 +154,10 @@ public class OpenAiResponsesClient {
     }
   }
 
-  private Raw send(byte[] payload) {
+  private Raw send(String path, byte[] payload) {
     return restClient
         .post()
-        .uri("/v1/responses")
+        .uri(path)
         .contentType(MediaType.APPLICATION_JSON)
         .accept(MediaType.APPLICATION_JSON)
         .body(payload)

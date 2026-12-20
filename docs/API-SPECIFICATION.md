@@ -402,6 +402,32 @@ Query, optional: `cameraId`, which returns only lenses the body takes natively (
 
 One lens: the summary fields plus `optics` (focal lengths, maximum apertures and `source`), `minimumAperture` (`wide`, `tele` and `source`), `stabilisation` (or null), `sources` and `verification`.
 
+## Knowledge (Phase 6)
+
+Sign-in required. Guides are served as written; nothing here produces or changes a camera setting ([KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md)). Guides with `status: DRAFT` have not been reviewed by the owner and are offered, labelled, unless `KNOWLEDGE_SHOW_DRAFTS=false` (then they are 404 and absent from topics and search).
+
+### GET /knowledge/topics
+
+The Learning Centre topics in display order, each with its guides: `[{ id, title, summary, guides: [{ slug, title, summary, status, version }] }]`. A topic may have no guides yet.
+
+### GET /knowledge/guides/{slug}
+
+`{ slug, title, topic, summary, status, version, sections: [{ heading, anchor, blocks, tags }], sources: [{ id, title, publisher, url, type }] }`. A block is `{ type: "PARAGRAPH", text }` or `{ type: "LIST", items: [...] }`, plain text only. `tags` holds `settings`, `intents`, `scenes` and `challenges` (enum names). 404 `RESOURCE_NOT_FOUND` for an unknown or hidden guide.
+
+### GET /knowledge/search?q=…&topic=…
+
+Up to 10 passages: `{ query, mode, items: [{ guideSlug, guideTitle, heading, anchor, excerpt, status, source, matchedBy }] }`.
+
+- `mode`: `SEMANTIC_AND_KEYWORD`, or `KEYWORD_ONLY` when embeddings aren't configured or the query couldn't be embedded in time.
+- `matchedBy`: `SEMANTIC`, `KEYWORD` or both.
+- `excerpt`: up to about 300 characters of the passage.
+- 400 `VALIDATION_FAILED` (`details[].field` `q` or `topic`) for a query under 2 or over 200 characters, or an unknown topic.
+- 429 `RATE_LIMITED` with `Retry-After` past `KNOWLEDGE_SEARCH_PER_USER_PER_HOUR` (default 120).
+
+### GET /knowledge/sources/{id}
+
+`{ id, title, publisher, type, url, version, published, licence, ingested, manufacturer, cameraModels }`. `ingested` says whether the source's text is stored and searched; `LINK_ONLY` sources are cited and linked only. 404 for an unknown id.
+
 ## Health (public)
 
 | Endpoint | 200 | 503 |

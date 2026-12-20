@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "sources": [
+    { "id": "test-guides", "title": "Test guides", "publisher": "SceneSense tests", "type": "SCENESENSE_GUIDE", "url": null, "version": null, "published": null, "licence": "OWNED", "ingest": true, "manufacturer": null, "cameraModels": null, "note": "Mock content for tests only." },
+    { "id": "test-reference", "title": "A test reference", "publisher": "Example", "type": "REFERENCE", "url": "https://example.com/reference", "version": null, "published": null, "licence": "LINK_ONLY", "ingest": false, "manufacturer": null, "cameraModels": null, "note": "Mock reference for tests only." }
+  ]
+}

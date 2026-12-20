@@ -141,15 +141,15 @@ One document per AI request, successful or not, for usage and cost tracking. Wri
 | Field | Type | Notes |
 |---|---|---|
 | `_id` | ObjectId | |
-| `userId` | string | |
-| `operation` | string | `SCENE_ANALYSIS` |
+| `userId` | string \| null | Null for knowledge ingestion at startup |
+| `operation` | string | `SCENE_ANALYSIS`, or `EMBEDDING` (knowledge base: ingestion with no `userId`, or a search query with the searching user) |
 | `outcome` | string | `SUCCESS`, `REFUSED`, `INCOMPLETE`, `INVALID_OUTPUT`, `TIMEOUT`, `UNAVAILABLE` |
 | `provider`, `model` | string \| null | Null when the provider never answered |
 | `inputTokens`, `outputTokens` | long | 0 when the provider never answered |
 | `estimatedCostUsd` | decimal \| null | From `OPENAI_PRICE_*`; null when prices aren't configured. Never guessed. |
 | `latencyMs` | long | Including retries |
 | `attempts` | int | HTTP attempts, including retries; 0 when none was made |
-| `analysisId` | string \| null | The stored analysis, for `SUCCESS` |
+| `analysisId` | string \| null | The stored analysis, for a successful `SCENE_ANALYSIS`; null for `EMBEDDING` |
 | `createdAt` | date | |
 
 Requests refused before reaching the provider (validation, rate limit, analysis not configured) are not recorded.
@@ -158,3 +158,27 @@ Requests refused before reaching the provider (validation, rate limit, analysis 
 |---|---|---|
 | `ix_ai_usage_user_created` | `{ userId: 1, createdAt: -1 }` | |
 | `ix_ai_usage_created` | `{ createdAt: -1 }` | |
+
+## knowledge_chunks
+
+Searchable passages of the knowledge base's guides (Phase 6, [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md)). Rebuilt from the guide files at startup: never edited directly, and holding no user data.
+
+| Field | Type | Notes |
+|---|---|---|
+| `_id` | string | `guideSlug#anchor#n`, stable across ingestions |
+| `sourceId` | string | The guide's own source in `knowledge/sources.v1.json` |
+| `guideSlug`, `guideVersion` | string, int | |
+| `heading`, `anchor` | string | For links to the section |
+| `text` | string | The passage as plain text |
+| `tags` | object | `topics`, `settings`, `intents`, `scenes`, `challenges` (enum names) |
+| `status` | string | `DRAFT` or `REVIEWED`, from the guide |
+| `contentHash` | string | SHA-256 of heading and text; a change means a new embedding |
+| `embedding` | double[] \| null | Null without an OpenAI key, or until embedded |
+| `embeddingModel` | string \| null | The configured model the embedding came from; a different model re-embeds |
+| `ingestedAt` | date | |
+
+| Index | Keys | Options |
+|---|---|---|
+| `ix_knowledge_chunks_guide` | `{ guideSlug: 1, anchor: 1 }` | |
+
+Atlas vector and search indexes are added in step 6d.

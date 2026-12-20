@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sources": "knowledge-fixture/sources.v1.json",
+  "topics": [
+    { "id": "APERTURE", "title": "Aperture", "summary": "Test topic." },
+    { "id": "SHUTTER_SPEED", "title": "Shutter speed", "summary": "Test topic." },
+    { "id": "NIGHT", "title": "Night photography", "summary": "Test topic with no guide." }
+  ],
+  "guides": [
+    "knowledge-fixture/guides/aperture.md",
+    "knowledge-fixture/guides/shutter-speed.md"
+  ]
+}

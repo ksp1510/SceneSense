@@ -73,5 +73,8 @@ class HealthIT extends IntegrationTest {
         .extracting(i -> i.getName())
         .contains(
             "ix_saved_recommendations_user_analysis", "ix_saved_recommendations_user_favourite");
+    assertThat(mongo.indexOps(com.scenesense.knowledge.KnowledgeChunk.class).getIndexInfo())
+        .extracting(i -> i.getName())
+        .contains("ix_knowledge_chunks_guide");
   }
 }

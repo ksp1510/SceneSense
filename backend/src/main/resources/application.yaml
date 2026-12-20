@@ -89,7 +89,25 @@ scenesense:
     index: ${CATALOGUE_INDEX:photography/catalogue/index.v1.json}
     # Offer entries nobody has checked yet (PHASE-4-PLAN D4): local review only, refused in prod.
     show-unverified: ${CATALOGUE_SHOW_UNVERIFIED:false}
+  knowledge:
+    index: ${KNOWLEDGE_INDEX:knowledge/index.v1.json}
+    ingest-on-startup: ${KNOWLEDGE_INGEST_ON_STARTUP:true}
+    # Guides not yet reviewed are shown, labelled (PHASE-6-PLAN K3); set false to hide them.
+    show-drafts: ${KNOWLEDGE_SHOW_DRAFTS:true}
+    retriever: ${KNOWLEDGE_RETRIEVER:memory}
+    max-query-length: 200
+    max-results: 10
+    max-chunk-characters: 1600
+    min-similarity: 0.25
+    search-per-user:
+      capacity: ${KNOWLEDGE_SEARCH_PER_USER_PER_HOUR:120}
+      period: 1h
   ai:
+    embeddings:
+      model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+      price-per-million-usd: ${OPENAI_EMBEDDING_PRICE_PER_MILLION_USD:}
+      batch-size: 100
+      query-timeout: ${OPENAI_EMBEDDING_QUERY_TIMEOUT:3s}
     openai:
       api-key: ${OPENAI_API_KEY:}
       model: ${OPENAI_MODEL:}

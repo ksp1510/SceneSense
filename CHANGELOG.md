@@ -4,6 +4,14 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 6 step 6a, knowledge base (backend)
+
+- Source registry with licences: only sources SceneSense owns or has permission for are stored and searched; manuals are linked only. The Handbook is registered with permission but not ingested until its file is supplied.
+- Guides as Markdown files with front matter and tagged sections, checked strictly at startup and by a build test. Drafts are labelled "Not yet reviewed" and can be hidden (`KNOWLEDGE_SHOW_DRAFTS`). No guides ship yet (step 6b).
+- Startup ingestion into the new `knowledge_chunks` collection: one passage per section, embedded with OpenAI only when its text changes (`OPENAI_EMBEDDING_MODEL`); costs recorded in `ai_usage` as `EMBEDDING`.
+- Search by meaning and by words, fused, held in memory (ADR-0010); keyword-only when embeddings aren't available, and said so.
+- `GET /knowledge/topics`, `/knowledge/guides/{slug}`, `/knowledge/search` (rate-limited: `KNOWLEDGE_SEARCH_PER_USER_PER_HOUR`) and `/knowledge/sources/{id}`.
+
 ### Added: Phase 7 step 7c, compare saved settings
 
 - Compare two saved settings of one scene side by side, setting by setting, with the differences marked, counted and filterable. Offered on the analysis screen once a scene has two saved settings.

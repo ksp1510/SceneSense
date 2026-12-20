@@ -5,6 +5,7 @@ import com.scenesense.analysis.SceneAnalysis;
 import com.scenesense.auth.RefreshToken;
 import com.scenesense.equipment.UserEquipment;
 import com.scenesense.history.SavedRecommendation;
+import com.scenesense.knowledge.KnowledgeChunk;
 import com.scenesense.users.User;
 import java.time.Duration;
 import org.slf4j.Logger;
@@ -104,6 +105,13 @@ public class IndexInitializer implements ApplicationRunner {
             .on("favourite", Sort.Direction.ASC)
             .on("createdAt", Sort.Direction.DESC)
             .named("ix_saved_recommendations_user_favourite"));
+    mongoTemplate
+        .indexOps(KnowledgeChunk.class)
+        .createIndex(
+            new Index()
+                .on("guideSlug", Sort.Direction.ASC)
+                .on("anchor", Sort.Direction.ASC)
+                .named("ix_knowledge_chunks_guide"));
     log.info("MongoDB indexes verified");
   }
 }
