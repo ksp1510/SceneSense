@@ -4,6 +4,7 @@ import com.scenesense.ai.EmbeddingProperties;
 import com.scenesense.analysis.AiUsageRepository;
 import com.scenesense.analysis.SceneAnalysisService;
 import com.scenesense.security.RateLimiter;
+import com.scenesense.users.UserService;
 import java.time.Clock;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -66,7 +67,8 @@ public class KnowledgeConfig {
       AiUsageRepository usage,
       Clock clock,
       SceneAnalysisService analyses,
-      AnswerProvider answers) {
+      AnswerProvider answers,
+      UserService users) {
     return new KnowledgeService(
         library,
         index,
@@ -78,7 +80,8 @@ public class KnowledgeConfig {
         usage,
         clock,
         analyses,
-        answers);
+        answers,
+        users);
   }
 
   @Bean

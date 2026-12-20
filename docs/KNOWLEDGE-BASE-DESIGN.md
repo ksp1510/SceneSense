@@ -114,12 +114,12 @@ At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
 
 `POST /knowledge/ask` answers a typed question from the guides (K8). The flow:
 
-1. Check the question (3–300 characters) and that an answer provider is configured; otherwise 503 before anything else.
+1. Check that the account is active, the question (3–300 characters), and that an answer provider is configured; otherwise 503 before anything else.
 2. Count it against the user's own allowance (20 an hour), separate from search.
 3. Retrieve up to five passages with the same hybrid retriever as search, drafts included only when they're shown. None → NOT_COVERED with no model call.
 4. Send the passages and the question to `AnswerProvider` (OpenAI Responses API, strict schema; prompt in [AI-PROMPTS](AI-PROMPTS.md#ask-scenesense-knowledge-answers)).
 5. Keep only paragraphs citing passages that were sent, number the citations in order and attach each section's guide, anchor, status and source. Nothing left → NOT_COVERED.
-6. Record tokens, cost and outcome in `ai_usage` (`KNOWLEDGE_ANSWER`). The question is neither stored nor logged.
+6. Record tokens, cost and outcome in `ai_usage` (`KNOWLEDGE_ANSWER`). The question is never stored, logged or cached: its embedding is computed per request, outside search's query cache.
 
 The grounding is enforced in code, not left to the prompt: an answer can only show text that cites a passage SceneSense chose. The prompt also tells the model not to give settings for the user's own scene; settings come only from the photography engine. In keyword-only mode an unrelated question often still finds passages that share a word, so the model's NOT_COVERED is the main refusal there.
 

@@ -23,6 +23,7 @@ import com.scenesense.knowledge.KnowledgeDtos.SourceRef;
 import com.scenesense.knowledge.KnowledgeDtos.TopicDto;
 import com.scenesense.photography.intent.CreativeIntent;
 import com.scenesense.security.RateLimiter;
+import com.scenesense.users.UserService;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -68,6 +69,7 @@ public class KnowledgeService {
   private final Clock clock;
   private final SceneAnalysisService analyses;
   private final AnswerProvider answers;
+  private final UserService users;
   private final Map<String, double[]> queryCache =
       Collections.synchronizedMap(
           new LinkedHashMap<>(64, 0.75f, true) {
@@ -88,7 +90,8 @@ public class KnowledgeService {
       AiUsageRepository usage,
       Clock clock,
       SceneAnalysisService analyses,
-      AnswerProvider answers) {
+      AnswerProvider answers,
+      UserService users) {
     this.library = library;
     this.index = index;
     this.retriever = retriever;
@@ -100,6 +103,7 @@ public class KnowledgeService {
     this.clock = clock;
     this.analyses = analyses;
     this.answers = answers;
+    this.users = users;
   }
 
   public List<TopicDto> topics() {
@@ -244,9 +248,12 @@ public class KnowledgeService {
    * Ask SceneSense (PHASE-6-PLAN K8): an answer written only from the guide passages retrieval
    * finds, with every paragraph citing them. Nothing is sent to the model when no passage is found.
    * Paragraphs without a valid citation are dropped, and an answer left with none is NOT_COVERED.
-   * The question is never stored or logged.
+   * The question is never stored, logged or cached: its embedding is computed for this request
+   * only.
    */
   public AnswerResult ask(String userId, String rawQuestion) {
+    // A paid call: a disabled account's unexpired token must not reach it.
+    users.requireActive(userId);
     String question = rawQuestion == null ? "" : rawQuestion.strip().replaceAll("\\s+", " ");
     int length = question.codePointCount(0, question.length());
     if (length < 3) {
@@ -273,7 +280,9 @@ public class KnowledgeService {
     }
 
     index.ensureReady();
-    double[] vector = vector(userId, question);
+    // Not through the query cache, which would keep the question's text in memory.
+    double[] vector =
+        embeddings.available() && retriever.hasEmbeddings() ? embedQuery(userId, question) : null;
     List<KnowledgeRetriever.Hit> hits =
         retriever.search(
             new KnowledgeRetriever.Query(
@@ -293,7 +302,11 @@ public class KnowledgeService {
     try {
       result = answers.answer(question, passages);
     } catch (AnswerProvider.AnswerException e) {
-      log.warn("Answer failed ({}): {}", e.failure(), e.getMessage());
+      // The failure only: a provider's error message could quote the question.
+      log.warn(
+          "Answer failed ({}, response {})",
+          e.failure(),
+          e.call() == null ? "none" : e.call().responseId());
       recordAnswer(userId, answerOutcome(e.failure()), e.call(), started);
       throw answerError(e.failure());
     }

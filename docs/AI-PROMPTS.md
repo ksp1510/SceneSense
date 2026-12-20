@@ -112,7 +112,7 @@ Ingestion uses `OPENAI_TIMEOUT` and `OPENAI_MAX_RETRIES`. Replies are checked: o
   - It drops labels past the passages actually sent.
   - The service then drops paragraphs with no valid citation. An answer left with none is NOT_COVERED.
   - When retrieval finds nothing, no model call is made.
-- **Privacy:** the question is never stored or logged. `ai_usage` records only tokens, cost, latency and outcome (`KNOWLEDGE_ANSWER`).
+- **Privacy:** the question is never stored, logged or cached. Its embedding is computed per request, outside search's query cache, and failures are logged by kind and response id only. `ai_usage` records only tokens, cost, latency and outcome (`KNOWLEDGE_ANSWER`).
 
 | Variable | Default | Notes |
 |---|---|---|
@@ -123,7 +123,7 @@ Ingestion uses `OPENAI_TIMEOUT` and `OPENAI_MAX_RETRIES`. Replies are checked: o
 | `OPENAI_ANSWER_MAX_OUTPUT_TOKENS` | `3000` | Reasoning tokens count towards it. |
 | `KNOWLEDGE_ASK_PER_USER_PER_HOUR` | `20` | Questions per user per hour. |
 
-**Not yet checked against OpenAI:** the answered path has run only against mock answers in tests. It needs the owner's key for a real check.
+**Not yet checked against OpenAI:** the answered path has run only against mock answers in tests. It needs the owner's key for a real check. One thing to watch then: answers inherit `OPENAI_REASONING_EFFORT` when no answer model is set. At medium or high effort, reasoning can use up the 3,000-token budget and give frequent `ANSWER_FAILED` (incomplete) replies; raise `OPENAI_ANSWER_MAX_OUTPUT_TOKENS` or set a lower answer effort if so.
 
 ## Versioning
 

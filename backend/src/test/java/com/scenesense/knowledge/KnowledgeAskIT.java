@@ -20,6 +20,8 @@ import com.scenesense.knowledge.AnswerProvider.Passage;
 import com.scenesense.knowledge.AnswerProvider.Result;
 import com.scenesense.support.AuthTestClient;
 import com.scenesense.support.IntegrationTest;
+import com.scenesense.users.User;
+import com.scenesense.users.UserStatus;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
@@ -226,6 +228,50 @@ class KnowledgeAskIT extends IntegrationTest {
             AiUsageRecord.Outcome.REFUSED,
             AiUsageRecord.Outcome.INVALID_OUTPUT,
             AiUsageRecord.Outcome.UNAVAILABLE);
+  }
+
+  @Test
+  void aDisabledAccountCannotAsk() throws Exception {
+    User user = mongo.findAll(User.class).getFirst();
+    user.setStatus(UserStatus.DISABLED);
+    mongo.save(user);
+    ask("What is aperture?")
+        .andExpect(status().isUnauthorized())
+        .andExpect(jsonPath("$.code").value("TOKEN_INVALID"));
+    verify(answers, never()).answer(anyString(), anyList());
+  }
+
+  @Test
+  void theQuestionIsNotKeptInTheQueryCache() throws Exception {
+    when(embeddings.available()).thenReturn(true);
+    when(embeddings.embed(anyList()))
+        .thenAnswer(i ->
+            new EmbeddingProvider.Result(
+                ((List<?>) i.getArgument(0)).stream().map(t -> new double[] {1, 0}).toList(),
+                "test",
+                "test-embedding-model",
+                10,
+                null,
+                Duration.ofMillis(5),
+                1));
+    when(embeddings.embedQuery(anyString()))
+        .thenReturn(
+            new EmbeddingProvider.Result(
+                List.of(new double[] {1, 0}),
+                "test",
+                "test-embedding-model",
+                5,
+                null,
+                Duration.ofMillis(5),
+                1));
+    ingestor.ingest();
+    index.reload();
+    when(answers.answer(anyString(), anyList()))
+        .thenReturn(new Result(AnswerProvider.Status.NOT_COVERED, List.of(), CALL));
+    ask("What is aperture?").andExpect(jsonPath("$.mode").value("SEMANTIC_AND_KEYWORD"));
+    ask("What is aperture?");
+    // Embedded each time: a cached question would be embedded once.
+    verify(embeddings, org.mockito.Mockito.times(2)).embedQuery("What is aperture?");
   }
 
   @Test

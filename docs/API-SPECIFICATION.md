@@ -431,7 +431,7 @@ Up to three guide sections for one of the user's scene analyses and a creative i
 
 ### POST /knowledge/ask
 
-Ask SceneSense (PHASE-6-PLAN K8): an answer written by the model **only from guide passages**, each paragraph citing its sections. Body: `{ "question": "…" }`, 3–300 characters after whitespace is tidied. It's a POST so the question stays out of URLs and access logs. The question is never stored.
+Ask SceneSense (PHASE-6-PLAN K8): an answer written by the model **only from guide passages**, each paragraph citing its sections. Body: `{ "question": "…" }`, 3–300 characters after whitespace is tidied. It's a POST so the question stays out of URLs and access logs; the web app puts it in an address only if the user chooses "Search the guides instead". The question is never stored, logged or cached; the account must be active.
 
 ```json
 {

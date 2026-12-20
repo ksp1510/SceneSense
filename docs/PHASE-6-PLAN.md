@@ -237,4 +237,5 @@ Built as planned in §2–§4, with these differences:
   - Unit tests on canned replies.
   - Integration tests with the provider mocked.
   - The real API and web app with no OpenAI key: the 503 message shows on `/learn/ask` at 390 px.
-- **Not checked:** a real answer from OpenAI. That needs the owner's key and approval; the answer shown in component and end-to-end tests is mock data.
+- **Privacy and accounts:** questions aren't stored, logged or kept in the query-embedding cache; a disabled account can't ask.
+- **Not checked:** a real answer from OpenAI. Watch for incomplete answers if the inherited reasoning effort is high (see AI-PROMPTS). That needs the owner's key and approval; the answer shown in component and end-to-end tests is mock data.
