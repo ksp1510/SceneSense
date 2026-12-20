@@ -16,6 +16,7 @@ import { clearEquipmentChoice, focalRange, toEquipmentRequest } from "../equipme
 import { parseFocalLength } from "../forms";
 import { useEquipmentChoice, useGenericProfiles, useIntents, useRecommendation } from "../hooks";
 import { MeterReadingForm } from "./meter-reading-form";
+import { RelatedReading } from "@/features/learn/components/related-reading";
 import { RecommendationView } from "./recommendation-view";
 
 /**
@@ -140,6 +141,10 @@ export function RecommendationPanel({ sceneAnalysisId }: { sceneAnalysisId: stri
       {recommendation.data ? (
         <>
           <RecommendationView recommendation={recommendation.data} />
+          <RelatedReading
+            sceneAnalysisId={recommendation.data.sceneAnalysisId}
+            intent={recommendation.data.intent}
+          />
           {recommendation.variables ? (
             // Keyed by request, so a new recommendation starts unsaved.
             <SaveRecommendation key={recommendation.submittedAt} input={recommendation.variables} />

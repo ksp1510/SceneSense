@@ -2,6 +2,7 @@ package com.scenesense.knowledge;
 
 import com.scenesense.ai.EmbeddingProperties;
 import com.scenesense.analysis.AiUsageRepository;
+import com.scenesense.analysis.SceneAnalysisService;
 import com.scenesense.security.RateLimiter;
 import java.time.Clock;
 import org.springframework.boot.ApplicationRunner;
@@ -16,6 +17,11 @@ public class KnowledgeConfig {
   @Bean
   KnowledgeLibrary knowledgeLibrary(KnowledgeProperties properties, JsonMapper jsonMapper) {
     return KnowledgeLibrary.load(properties.index(), jsonMapper);
+  }
+
+  @Bean
+  LearnMoreLinker learnMoreLinker(KnowledgeLibrary library, KnowledgeProperties properties) {
+    return new LearnMoreLinker(library, properties.showDrafts());
   }
 
   @Bean
@@ -58,7 +64,8 @@ public class KnowledgeConfig {
       KnowledgeProperties properties,
       RateLimiter rateLimiter,
       AiUsageRepository usage,
-      Clock clock) {
+      Clock clock,
+      SceneAnalysisService analyses) {
     return new KnowledgeService(
         library,
         index,
@@ -68,7 +75,8 @@ public class KnowledgeConfig {
         properties,
         rateLimiter,
         usage,
-        clock);
+        clock,
+        analyses);
   }
 
   @Bean

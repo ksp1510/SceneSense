@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { PhasePlaceholder } from "@/components/common/phase-placeholder";
+import { Suspense } from "react";
+import { LearnScreen } from "@/features/learn/components/learn-screen";
 
 export const metadata: Metadata = { title: "Learn" };
 
-export default function LearnPage() {
+type SearchParams = Promise<{ q?: string }>;
+
+/** `/learn`, or `/learn?q=…` for a search that can be shared or revisited. */
+export default function LearnPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <PhasePlaceholder
-      title="Learning Centre"
-      phase="Phase 6"
-      description="Searchable photography guides, from the exposure triangle to night photography, linked to your recommendations."
-    />
+    <Suspense>
+      <Learn searchParams={searchParams} />
+    </Suspense>
   );
+}
+
+async function Learn({ searchParams }: { searchParams: SearchParams }) {
+  const { q } = await searchParams;
+  return <LearnScreen initialQuery={q ?? ""} />;
 }

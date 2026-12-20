@@ -186,4 +186,70 @@ class KnowledgeIT extends IntegrationTest {
         .singleElement()
         .satisfies(u -> assertThat(u.userId()).isEqualTo(session.userId()));
   }
+
+  private static com.scenesense.analysis.scene.SceneFacts facts() {
+    try (var in =
+        new org.springframework.core.io.ClassPathResource("ai/valid-scene-facts.json")
+            .getInputStream()) {
+      return tools.jackson.databind.json.JsonMapper.builder()
+          .build()
+          .readValue(in, com.scenesense.analysis.scene.SceneFacts.class);
+    } catch (java.io.IOException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  private String storeAnalysis(String userId) {
+    return mongo
+        .insert(
+            new com.scenesense.analysis.SceneAnalysis(
+                null,
+                userId,
+                java.time.Instant.now(),
+                facts(),
+                null,
+                new com.scenesense.analysis.SceneAnalysis.ImageInfo(
+                    "image/jpeg", 1024, 768, 50_000),
+                "test",
+                "test-model",
+                "scene-analysis.v1",
+                "scene-facts.v1",
+                null,
+                null,
+                null,
+                null))
+        .id();
+  }
+
+  @Test
+  void relatedReadingForTheUsersOwnSceneOnly() throws Exception {
+    ingestWithoutEmbeddings();
+    String id = storeAnalysis(session.userId());
+    // The test scene is a landscape with high dynamic range.
+    as(get("/api/v1/knowledge/related").param("sceneAnalysisId", id).param("intent", "BOKEH"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.sceneAnalysisId").value(id))
+        .andExpect(jsonPath("$.intent").value("BOKEH"))
+        .andExpect(jsonPath("$.mode").value("KEYWORD_ONLY"))
+        .andExpect(jsonPath("$.items[0].anchor").value("blurring-the-background"))
+        .andExpect(
+            jsonPath(
+                "$.items",
+                org.hamcrest.Matchers.hasSize(org.hamcrest.Matchers.lessThanOrEqualTo(3))));
+    as(get("/api/v1/knowledge/related").param("sceneAnalysisId", id))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.intent").value("BALANCED"));
+
+    var other = AuthTestClient.registerAndLogin(mvc, "someone-else@example.com");
+    mvc.perform(
+            get("/api/v1/knowledge/related")
+                .param("sceneAnalysisId", id)
+                .header(HttpHeaders.AUTHORIZATION, other.bearer()))
+        .andExpect(status().isNotFound());
+    as(get("/api/v1/knowledge/related").param("sceneAnalysisId", id).param("intent", "SEPIA"))
+        .andExpect(status().isBadRequest());
+    as(get("/api/v1/knowledge/related")).andExpect(status().isBadRequest());
+    mvc.perform(get("/api/v1/knowledge/related").param("sceneAnalysisId", id))
+        .andExpect(status().isUnauthorized());
+  }
 }

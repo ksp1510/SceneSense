@@ -1,0 +1,212 @@
+[
+  {
+    "id": "EXPOSURE_TRIANGLE",
+    "title": "Exposure triangle",
+    "summary": "How aperture, shutter speed and ISO work together to set how bright a photo is.",
+    "guides": [
+      {
+        "slug": "exposure-triangle",
+        "title": "The exposure triangle",
+        "summary": "How aperture, shutter speed and ISO share the work of making a photo bright enough.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "APERTURE",
+    "title": "Aperture",
+    "summary": "The lens opening: brightness, depth of field and background blur.",
+    "guides": [
+      {
+        "slug": "aperture",
+        "title": "Aperture",
+        "summary": "What f-numbers mean, and how aperture changes brightness, depth of field and sharpness.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "SHUTTER_SPEED",
+    "title": "Shutter speed",
+    "summary": "How long the sensor sees light: freezing or blurring motion, and camera shake.",
+    "guides": [
+      {
+        "slug": "shutter-speed",
+        "title": "Shutter speed",
+        "summary": "Freezing or blurring motion, and avoiding blur from your own hands.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "ISO",
+    "title": "ISO",
+    "summary": "Brightening the image in the camera, and the noise that comes with it.",
+    "guides": [
+      {
+        "slug": "iso",
+        "title": "ISO",
+        "summary": "Brightening the image in the camera, and the noise that comes with it.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "FOCUS",
+    "title": "Focus and autofocus",
+    "summary": "Focus modes and areas, and keeping the subject sharp.",
+    "guides": [
+      {
+        "slug": "focus",
+        "title": "Focus and autofocus",
+        "summary": "Choosing an autofocus mode and focus area, and putting focus where it matters.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "METERING",
+    "title": "Metering",
+    "summary": "How the camera measures light, and when to correct it.",
+    "guides": [
+      {
+        "slug": "metering",
+        "title": "Metering",
+        "summary": "How the camera measures light, why it is sometimes wrong, and how to correct it.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "WHITE_BALANCE",
+    "title": "White balance",
+    "summary": "Natural colour under different light.",
+    "guides": [
+      {
+        "slug": "white-balance",
+        "title": "White balance",
+        "summary": "Natural colour under daylight, shade, tungsten and mixed light.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "COMPOSITION",
+    "title": "Composition",
+    "summary": "Arranging the frame so the subject reads clearly.",
+    "guides": [
+      {
+        "slug": "composition",
+        "title": "Composition",
+        "summary": "Arranging the frame so the subject reads clearly.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "LIGHTING",
+    "title": "Lighting",
+    "summary": "Reading the direction, quality and contrast of light.",
+    "guides": [
+      {
+        "slug": "lighting",
+        "title": "Lighting",
+        "summary": "Reading the direction, quality and contrast of light.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "LANDSCAPE",
+    "title": "Landscape photography",
+    "summary": "Depth, dynamic range and sharpness from near to far.",
+    "guides": [
+      {
+        "slug": "landscape",
+        "title": "Landscape photography",
+        "summary": "Depth, dynamic range and sharpness from near to far.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "PORTRAIT",
+    "title": "Portrait photography",
+    "summary": "Flattering light, sharp eyes and a soft background.",
+    "guides": [
+      {
+        "slug": "portrait",
+        "title": "Portrait photography",
+        "summary": "Flattering light, sharp eyes and a soft background.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "WILDLIFE",
+    "title": "Wildlife photography",
+    "summary": "Long lenses, fast shutter speeds and unpredictable subjects.",
+    "guides": [
+      {
+        "slug": "wildlife",
+        "title": "Wildlife photography",
+        "summary": "Long lenses, fast shutter speeds and unpredictable subjects.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "NIGHT",
+    "title": "Night photography",
+    "summary": "Low light, long exposures and noise.",
+    "guides": [
+      {
+        "slug": "night",
+        "title": "Night photography",
+        "summary": "Low light, long exposures, stars and noise.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "MACRO",
+    "title": "Macro photography",
+    "summary": "Close-ups, thin depth of field and magnification.",
+    "guides": [
+      {
+        "slug": "macro",
+        "title": "Macro photography",
+        "summary": "Close-ups, very thin depth of field and magnification.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "id": "WORKFLOWS",
+    "title": "Professional workflows",
+    "summary": "Habits from setting up the camera to checking the result.",
+    "guides": [
+      {
+        "slug": "workflows",
+        "title": "A dependable way of working",
+        "summary": "Habits from setting up the camera to checking the result.",
+        "status": "DRAFT",
+        "version": 1
+      }
+    ]
+  }
+]

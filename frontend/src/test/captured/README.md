@@ -30,3 +30,13 @@ Captured on 2026-12-18 after Phase 7 step 7b from a local API with a test accoun
 | `history-list.json`         | `GET /scene-analyses` after a note, one saved recommendation (generic APS-C kit zoom, Balanced) and a star |
 | `analysis-detail.json`      | `GET /scene-analyses/{id}` for the analysis with the thumbnail                                             |
 | `saved-recommendation.json` | `PUT /saved-recommendations/{id}/feedback` with Too dark and Too much noise and a comment                  |
+
+Captured on 2026-12-20 after Phase 6 step 6c from a local API with the 15 draft guides, no OpenAI key (so search is keyword only), a test account and one test analysis (the landscape in `backend/src/test/resources/ai/valid-scene-facts.json`), for `features/learn/captured-responses.test.ts` and `e2e/learn.spec.ts`:
+
+| File                             | Request                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `knowledge-topics.json`          | `GET /knowledge/topics`                                                                           |
+| `knowledge-guide-aperture.json`  | `GET /knowledge/guides/aperture`                                                                  |
+| `knowledge-search.json`          | `GET /knowledge/search?q=blurry background`                                                       |
+| `knowledge-related.json`         | `GET /knowledge/related` for the test analysis, Balanced                                          |
+| `recommendation-learn-more.json` | `POST /recommendations` for the test analysis, generic APS-C kit zoom, Balanced, with `learnMore` |

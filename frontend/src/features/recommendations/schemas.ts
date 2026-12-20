@@ -101,6 +101,18 @@ export const recommendationSchema = z.object({
         })
         .nullable()
         .default(null),
+      /** Guide sections about this setting (Phase 6); absent from older saves and APIs. */
+      learnMore: z
+        .array(
+          z.object({
+            guideSlug: z.string(),
+            guideTitle: z.string(),
+            anchor: z.string(),
+            heading: z.string(),
+            status: z.string(),
+          }),
+        )
+        .default([]),
     }),
   ),
   shutterFloor: z

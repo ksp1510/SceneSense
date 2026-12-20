@@ -1,6 +1,6 @@
 # SceneSense Knowledge Base Design
 
-**Status:** Steps 6a (backend) and 6b (15 draft guides) built. Screens arrive in 6c. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
+**Status:** Steps 6a (backend), 6b (15 draft guides) and 6c (Learning Centre screens, Learn more links, related reading) built. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
 
 The knowledge engine explains. It never produces or changes a camera setting: values come from the photography engine (PROJECT-INSTRUCTIONS §3).
 
@@ -91,6 +91,25 @@ At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
   - up to 10 results;
   - `KNOWLEDGE_SEARCH_PER_USER_PER_HOUR` (default 120).
 
+## Learn more and related reading
+
+**Learn more (K9).** Each setting in a recommendation gets up to two guide sections (`LearnMoreLinker`). The choice is deterministic and uses no model:
+
+- **Candidates:** only sections tagged with the setting.
+- **Scoring:** a matching intent, the scene and each matching challenge score 4 each. A section in the setting's own guide gets 1 more; for example, aperture belongs to the Aperture guide and exposure compensation to Metering.
+- **Leaving out:**
+  - a section that scores nothing and isn't in the setting's own guide;
+  - a genre guide (landscape, portrait, wildlife, night, macro) when the scene isn't one of its kinds, unless the section is tagged with the chosen intent.
+- **Order:** score, then the order of the guides, at most one section per guide.
+- **Hidden drafts:** when drafts are hidden, their sections aren't offered.
+
+**Related reading.** `GET /knowledge/related` gives up to three sections for a scene and intent:
+
+- **Query:** built from the scene category, its challenges and the intent, as words. The user's own description is never used.
+- **Candidates:** what retrieval finds, plus every section tagged with the scene, the intent or a challenge, so a tagged section isn't missed when the words don't match.
+- **Ranking:** by the number of matching tags, then retrieval order, one per guide.
+- **Query embeddings** are cached by query text (500 entries), so the same kind of scene costs one embedding call.
+
 ## Attribution
 
 - Every passage carries its source.
@@ -99,11 +118,7 @@ At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
 
 ## Still to come
 
-- 6c:
-  - the Learn screens;
-  - `learnMore` links on settings;
-  - related reading (`/knowledge/related`);
-  - manual references.
+- Manufacturer manual references ("In your camera's manual"): only two catalogue cameras cite a manual, and none with sections or pages. This needs verified page references first.
 - 6d: Atlas Vector Search.
 - 6e: Ask SceneSense.
 - Semantic recall on the evaluation set, measured with real embeddings (`RetrievalEvaluationTest` measures keyword recall@3 today: 0.90 on 42 questions).

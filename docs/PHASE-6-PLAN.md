@@ -210,3 +210,13 @@ Built as planned in §2–§4, with these differences:
   - `RetrievalEvaluationTest` measures keyword recall@3: 0.90 on 2026-12-20, with a floor of 0.85.
   - Semantic recall needs real embeddings and is measured with the owner's key.
 - **Build test:** `KnowledgeDataTest` now also requires a guide for every topic and at least one cited `https` reference per guide.
+
+### Step 6c (2026-12-20)
+
+- **Screens:** Learn (`/learn`, search kept in `?q=`), guide (`/learn/guide?slug=…#section`), "Learn more" under every setting, and related reading on the results and saved-settings screens.
+- **Learn more (K9):** deterministic, from tags. The rules were tightened after checking real responses, so a link must match the setting and something about the scene or intent, or come from the setting's own guide. Genre guides count only for their own scenes or the chosen intent. Details are in KNOWLEDGE-BASE-DESIGN.
+- **Related reading:** retrieval plus tag-matched sections, ranked by tags. The query is built from enum words, never the user's text. Query embeddings are cached by text.
+- **Not built:**
+  - **"In your camera's manual" references:** only two catalogue cameras cite a manual, and none with sections or pages, so this needs verified page references (owner data) first.
+  - **"Related settings" links from a guide back to the Analyzer:** left out because a guide has no scene to apply settings to.
+- **Checked against a real API** with the draft guides, at 390 px: Learn, a search and a guide at its section; then an analysis's settings with Learn more links (Aperture: "Sharpness across the frame", "Three controls, one brightness") and three related sections; and a Learn more link opening the guide at its section.

@@ -1,0 +1,118 @@
+{
+  "query": "blurry background",
+  "mode": "KEYWORD_ONLY",
+  "items": [
+    {
+      "guideSlug": "portrait",
+      "guideTitle": "Portrait photography",
+      "heading": "Background and distance",
+      "anchor": "background",
+      "excerpt": "Move the person away from walls and clutter. The farther the background, the softer it becomes. A longer focal length from farther back also flattens facial features less than a wide angle close up.",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "aperture",
+      "guideTitle": "Aperture",
+      "heading": "Blurring the background",
+      "anchor": "background-blur",
+      "excerpt": "To soften a background, open the aperture as wide as the lens allows, get closer to the subject, and put distance between the subject and what is behind it. A longer focal length at the same framing helps as well. Bokeh is the name for the look of that out-of-focus blur. It depends on the lens…",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "composition",
+      "guideTitle": "Composition",
+      "heading": "Simplify the background",
+      "anchor": "background",
+      "excerpt": "Look past the subject before you press the shutter. A pole growing out of a head or a bright patch at the edge pulls the eye away. Step sideways, lower or raise the camera, or move closer. A wider aperture softens what remains.",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "portrait",
+      "guideTitle": "Portrait photography",
+      "heading": "Aperture for one person",
+      "anchor": "aperture",
+      "excerpt": "A moderately wide aperture separates a person from the background. SceneSense starts at about f/2.8 for a single portrait when the lens allows it. Wider still softens the background more, but the zone of sharpness becomes so thin that one eye may be sharp and the other not.",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "lighting",
+      "guideTitle": "Lighting",
+      "heading": "Backlight",
+      "anchor": "backlight",
+      "excerpt": "With bright light behind the subject, the meter sees mostly the bright background and makes the subject too dark. Add plus exposure compensation, meter on the subject, or add light to the front with a reflector or flash. Shield the lens from the light source to avoid flare, unless you want it.",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "aperture",
+      "guideTitle": "Aperture",
+      "heading": "Depth of field",
+      "anchor": "depth-of-field",
+      "excerpt": "Depth of field is the zone in front of and behind the point of focus that still looks sharp. A narrower aperture (a larger f-number) gives more depth of field; a wider aperture gives less. Distance matters too. The farther away the subject, the deeper the zone of sharpness at the same aperture. That…",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "shutter-speed",
+      "guideTitle": "Shutter speed",
+      "heading": "Blurring motion on purpose",
+      "anchor": "motion-blur",
+      "excerpt": "A slow shutter speed can show movement: silky water, streaks of traffic light, a cyclist sharp against a streaked background when you follow them with the camera (panning). Anything slower than you can hold steady needs a tripod, except panning, which is done hand-held by design. In bright light you…",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    }
+  ]
+}

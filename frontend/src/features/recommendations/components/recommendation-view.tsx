@@ -1,5 +1,6 @@
 import { AlertTriangle, Info, Wrench } from "lucide-react";
 import type { ReactNode } from "react";
+import { LearnMoreLinks } from "@/features/learn/components/learn-more-links";
 import { evidenceLabels, settingLabels, statusLabels } from "../labels";
 import type { Recommendation, SettingRecommendation } from "../schemas";
 
@@ -174,6 +175,7 @@ function SettingCard({ setting }: { setting: SettingRecommendation }) {
           <Explained term="Adjusting it" text={explanation.adjustment} />
         </dl>
       </details>
+      <LearnMoreLinks setting={label} links={setting.learnMore} />
     </article>
   );
 }

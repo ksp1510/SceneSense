@@ -4,6 +4,7 @@ import com.scenesense.knowledge.KnowledgeDtos.GuideDto;
 import com.scenesense.knowledge.KnowledgeDtos.SearchResult;
 import com.scenesense.knowledge.KnowledgeDtos.SourceDto;
 import com.scenesense.knowledge.KnowledgeDtos.TopicDto;
+import com.scenesense.photography.intent.CreativeIntent;
 import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -40,6 +41,14 @@ public class KnowledgeController {
       @RequestParam(required = false) String q,
       @RequestParam(required = false) String topic) {
     return service.search(jwt.getSubject(), q, topic);
+  }
+
+  @GetMapping("/related")
+  public KnowledgeDtos.RelatedResult related(
+      @AuthenticationPrincipal Jwt jwt,
+      @RequestParam String sceneAnalysisId,
+      @RequestParam(required = false) CreativeIntent intent) {
+    return service.related(jwt.getSubject(), sceneAnalysisId, intent);
   }
 
   @GetMapping("/sources/{id}")

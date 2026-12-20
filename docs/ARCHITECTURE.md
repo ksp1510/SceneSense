@@ -149,6 +149,18 @@ frontend/src/
 - `forms.ts`, `stops.ts`, `labels.ts`: meter-reading and focal-length input, nominal camera values for pickers, display names.
 - `components/`: `RecommendationPanel` (on the results screen: equipment, intent, focal length, results, meter reading), `RecommendationView` (settings with status and evidence badges, explanations, shutter floor, alternatives, notices), `MeterReadingForm`.
 
+### Learning Centre (Phase 6)
+
+`features/learn` shows the knowledge base. Guides explain; settings come only from the engine.
+
+- `schemas.ts`, `api.ts`, `hooks.ts`: topics, a guide, search and related reading, with Zod-validated responses. Guides are kept for 30 minutes, since they change only with a deploy. Search runs only for 2–200 characters and leaves out an empty `topic`.
+- `components/`:
+  - `LearnScreen` (`/learn`, `/learn?q=…`): search, results with the keyword-only note, and topic cards.
+  - `GuideScreen` (`/learn/guide?slug=…#section`): sections with anchors, a contents list and sources. It scrolls to the section once the guide has loaded.
+  - `LearnMoreLinks`: under each setting in `RecommendationView`.
+  - `RelatedReading`: on the results and saved-settings screens. It shows nothing while loading or on error.
+  - `DraftBadge`: "Not yet reviewed".
+
 ### Saved equipment (Phase 4 step 3)
 
 `features/equipment` holds the catalogue and kit screens. Specifications come from the backend's catalogue; the app only shows them.

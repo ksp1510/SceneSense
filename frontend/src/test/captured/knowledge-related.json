@@ -1,0 +1,55 @@
+{
+  "sceneAnalysisId": "6b2810caa148416759e18c6e",
+  "intent": "BALANCED",
+  "mode": "KEYWORD_ONLY",
+  "items": [
+    {
+      "guideSlug": "lighting",
+      "guideTitle": "Lighting",
+      "heading": "High contrast",
+      "anchor": "high-contrast",
+      "excerpt": "A camera can't hold detail in both a bright sky and deep shadow at once. Decide which matters more. Protecting the highlights with minus compensation is usually the safer choice, because shadows can be lightened later with less damage than blown-out highlights can be recovered, especially from raw…",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "landscape",
+      "guideTitle": "Landscape photography",
+      "heading": "A moderate aperture",
+      "anchor": "aperture",
+      "excerpt": "For most landscapes SceneSense starts at about f/8: enough depth of field for a scene from middle distance to the horizon, and narrow enough to be in most lenses' sharpest range without the softening of very small apertures. A close foreground may need f/11 or more.",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    },
+    {
+      "guideSlug": "composition",
+      "guideTitle": "Composition",
+      "heading": "Straight lines",
+      "anchor": "straight-lines",
+      "excerpt": "A tilted horizon is the most common fault in landscapes, and it is easy to avoid with the camera's level or grid. Tilting the camera up at buildings makes their sides lean inwards; stepping back and keeping the camera level reduces this.",
+      "status": "DRAFT",
+      "source": {
+        "id": "scenesense-guides",
+        "title": "SceneSense guides",
+        "publisher": "SceneSense",
+        "url": null,
+        "type": "SCENESENSE_GUIDE"
+      },
+      "matchedBy": ["KEYWORD"]
+    }
+  ]
+}
