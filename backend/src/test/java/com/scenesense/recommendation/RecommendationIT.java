@@ -119,7 +119,18 @@ class RecommendationIT extends IntegrationTest {
             jsonPath("$.settings[?(@.setting == 'SHOOTING_MODE')].manufacturerTerm")
                 .value(contains(nullValue())))
         .andExpect(jsonPath("$.settings[*].evidence[*]", everyItem(not("EQUIPMENT_SPEC"))))
-        .andExpect(jsonPath("$.assumptions[*].code", hasItem("GENERIC_EQUIPMENT")));
+        .andExpect(jsonPath("$.assumptions[*].code", hasItem("GENERIC_EQUIPMENT")))
+        // Learn more links from the (mock) test guides' tags (PHASE-6-PLAN K9).
+        .andExpect(
+            jsonPath("$.settings[?(@.setting == 'APERTURE')].learnMore[0].anchor")
+                .value(contains("what-aperture-changes")))
+        .andExpect(
+            jsonPath("$.settings[?(@.setting == 'APERTURE')].learnMore[0].guideTitle")
+                .value(contains("Aperture (test guide)")))
+        .andExpect(
+            jsonPath("$.settings[?(@.setting == 'SHUTTER_SPEED')].learnMore[0].status")
+                .value(contains("DRAFT")))
+        .andExpect(jsonPath("$.settings[?(@.setting == 'ISO')].learnMore[*]", hasSize(0)));
   }
 
   @Test

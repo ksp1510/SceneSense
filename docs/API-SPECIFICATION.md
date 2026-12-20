@@ -286,6 +286,7 @@ Response `200 OK`:
 - `settings`: one entry each for `SHOOTING_MODE`, `APERTURE`, `SHUTTER_SPEED`, `ISO`, `FOCUS_MODE`, `FOCUS_AREA`, `METERING`, `WHITE_BALANCE`, `EXPOSURE_COMPENSATION`. `status`: `FIXED`, `RANGE` (`minimum` and `maximum` set), `REQUIRES_METERING` (`value` null and no number in `display`), `UNSUPPORTED_BY_EQUIPMENT`.
 - `evidence`: `SCENE_INFERENCE`, `EQUIPMENT_SPEC` (verified manufacturer data only), `USER_METER_READING`, `USER_INPUT`, `GENERIC_PROFILE`, `UNVERIFIED_EQUIPMENT_SPEC` (a catalogue entry nobody has checked yet; only where unverified entries are switched on).
 - `manufacturerTerm` (each setting): the camera maker's own name for the value, `{ "name": "Av", "sourceUrl": "…", "sourceTitle": "…", "verification": "UNVERIFIED" }`, or null. Only for `SHOOTING_MODE`, `FOCUS_MODE` and `METERING`, only for a catalogue camera (named directly or in a saved kit) whose entry states that mode and whose manufacturer's names have one; null for generic profiles and user-entered cameras. Unverified names appear only where unverified catalogue entries are shown. `display` keeps the neutral wording (PHASE-4-PLAN §15).
+- `learnMore` (each setting): up to two guide sections about the setting, `[{ "guideSlug": "aperture", "guideTitle": "Aperture", "anchor": "lens-sharpness", "heading": "Sharpness across the frame", "status": "DRAFT" }]`, chosen from the guides' tags with no model involved (PHASE-6-PLAN K9; rules in [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md#learn-more-and-related-reading)). Empty when no section is tagged. Saved recommendations keep the links as they were when saved; older saves have none, and clients default the field to empty.
 - `equipment`: how the request named the equipment (`genericProfileId`, `savedEquipmentId` with `lensIndex`, or `cameraId` with `lensId`; the others null) and the names and sources used.
 - `cameraSource`, `lensSource`: `MANUFACTURER_VERIFIED`, `MANUFACTURER_UNVERIFIED`, `USER_INPUT`, `GENERIC`. A saved kit can mix a catalogue body with a lens the user described.
 - `shutterTarget`: only for a blur intent (`MOTION_BLUR`), otherwise null. `{ "value": "…", "display": "1/2 s", "kind": "FLOWING", "explanation": "…" }`, with `kind` one of `PANNING`, `FLOWING`, `NIGHT_LIGHTS`. A guideline for how slow to go for the effect, never the shutter speed itself: without a meter reading `SHUTTER_SPEED` is still `REQUIRES_METERING`.
@@ -423,6 +424,10 @@ Up to 10 passages: `{ query, mode, items: [{ guideSlug, guideTitle, heading, anc
 - `excerpt`: up to about 300 characters of the passage.
 - 400 `VALIDATION_FAILED` (`details[].field` `q` or `topic`) for a query under 2 or over 200 characters, or an unknown topic.
 - 429 `RATE_LIMITED` with `Retry-After` past `KNOWLEDGE_SEARCH_PER_USER_PER_HOUR` (default 120).
+
+### GET /knowledge/related?sceneAnalysisId=…&intent=…
+
+Up to three guide sections for one of the user's scene analyses and a creative intent (default `BALANCED`): `{ sceneAnalysisId, intent, mode, items }`, with items as in search, at most one per guide. The query is built from the scene's category and challenges and the intent, never from the user's own text. Another user's or an unknown analysis is 404; an unknown intent or a missing `sceneAnalysisId` is 400. Rate-limited with the search allowance, counted separately.
 
 ### GET /knowledge/sources/{id}
 

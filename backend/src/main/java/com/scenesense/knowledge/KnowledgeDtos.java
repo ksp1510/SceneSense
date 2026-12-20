@@ -46,6 +46,10 @@ public final class KnowledgeDtos {
 
   public record SearchResult(String query, SearchMode mode, List<SearchHit> items) {}
 
+  /** Reading for one scene and intent. */
+  public record RelatedResult(
+      String sceneAnalysisId, String intent, SearchMode mode, List<SearchHit> items) {}
+
   public record SourceDto(
       String id,
       String title,

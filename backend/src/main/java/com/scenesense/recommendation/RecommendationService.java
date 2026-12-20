@@ -6,6 +6,7 @@ import com.scenesense.catalogue.CatalogueProperties;
 import com.scenesense.common.error.ApiException;
 import com.scenesense.equipment.EquipmentResolver;
 import com.scenesense.equipment.EquipmentService;
+import com.scenesense.knowledge.LearnMoreLinker;
 import com.scenesense.photography.catalogue.Catalogue;
 import com.scenesense.photography.catalogue.ManufacturerNames.NamedSetting;
 import com.scenesense.photography.engine.MeterReading;
@@ -17,6 +18,7 @@ import com.scenesense.photography.intent.IntentCatalog;
 import com.scenesense.photography.model.Recommendation;
 import com.scenesense.photography.model.SettingRecommendation;
 import com.scenesense.recommendation.CreateRecommendationRequest.EquipmentInput;
+import java.util.List;
 import org.springframework.stereotype.Service;
 
 /**
@@ -33,6 +35,7 @@ public class RecommendationService {
   private final EquipmentService savedEquipment;
   private final Catalogue catalogue;
   private final boolean showUnverified;
+  private final LearnMoreLinker linker;
 
   public RecommendationService(
       SceneAnalysisService analyses,
@@ -41,7 +44,8 @@ public class RecommendationService {
       EquipmentResolver resolver,
       EquipmentService savedEquipment,
       Catalogue catalogue,
-      CatalogueProperties catalogueProperties) {
+      CatalogueProperties catalogueProperties,
+      LearnMoreLinker linker) {
     this.analyses = analyses;
     this.engine = engine;
     this.intents = intents;
@@ -49,6 +53,7 @@ public class RecommendationService {
     this.savedEquipment = savedEquipment;
     this.catalogue = catalogue;
     this.showUnverified = catalogueProperties.showUnverified();
+    this.linker = linker;
   }
 
   /** The engine's equipment and how the request named it, for the response. */
@@ -90,8 +95,26 @@ public class RecommendationService {
     Recommendation recommendation =
         engine.recommend(
             new RecommendationRequest(analysis.facts(), equipment, intent, focal, meter));
+    String scene = analysis.facts().sceneCategory().name();
+    List<String> challenges = analysis.facts().challenges().stream().map(Enum::name).toList();
+    String chosenIntent = recommendation.intent().name();
     return RecommendationResponse.from(
-        analysis.id(), chosen, focal, recommendation, s -> manufacturerTerm(chosen, s));
+        analysis.id(),
+        chosen,
+        focal,
+        recommendation,
+        s -> manufacturerTerm(chosen, s),
+        s -> learnMore(s, chosenIntent, scene, challenges));
+  }
+
+  /** Guide sections about the setting, from the guides' tags (PHASE-6-PLAN K9). */
+  private List<RecommendationResponse.LearnMoreDto> learnMore(
+      SettingRecommendation setting, String intent, String scene, List<String> challenges) {
+    return linker.links(setting.setting().name(), intent, scene, challenges).stream()
+        .map(l ->
+            new RecommendationResponse.LearnMoreDto(
+                l.guideSlug(), l.guideTitle(), l.anchor(), l.heading(), l.status().name()))
+        .toList();
   }
 
   /**

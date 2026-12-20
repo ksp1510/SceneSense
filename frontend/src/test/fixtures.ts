@@ -185,6 +185,15 @@ export const testRecommendation: Recommendation = {
       minimum: null,
       maximum: null,
       explanation: explanation("f/8 keeps the whole landscape sharp."),
+      learnMore: [
+        {
+          guideSlug: "landscape",
+          guideTitle: "Landscape photography",
+          anchor: "aperture",
+          heading: "A moderate aperture",
+          status: "DRAFT",
+        },
+      ],
     },
     {
       setting: "SHUTTER_SPEED",
@@ -196,6 +205,7 @@ export const testRecommendation: Recommendation = {
       minimum: null,
       maximum: null,
       explanation: explanation("The phone can't measure the light."),
+      learnMore: [],
     },
     {
       setting: "ISO",
@@ -207,6 +217,7 @@ export const testRecommendation: Recommendation = {
       minimum: "ISO 200",
       maximum: "ISO 800",
       explanation: explanation("Keep ISO low for clean detail."),
+      learnMore: [],
     },
   ],
   shutterFloor: {
@@ -416,3 +427,72 @@ export const testSavedRecommendation = {
   recommendation: testRecommendation,
   feedback: null as null | { outcomes: string[]; comment: string | null; updatedAt: string },
 };
+
+/** Knowledge API mock data (Phase 6). */
+export const testTopics = [
+  {
+    id: "APERTURE",
+    title: "Aperture",
+    summary: "The lens opening.",
+    guides: [
+      { slug: "aperture", title: "Aperture", summary: "f-numbers.", status: "DRAFT", version: 1 },
+    ],
+  },
+  { id: "MACRO", title: "Macro photography", summary: "Close-ups.", guides: [] },
+];
+
+export const testGuide = {
+  slug: "aperture",
+  title: "Aperture",
+  topic: "APERTURE",
+  summary: "What f-numbers mean.",
+  status: "DRAFT",
+  version: 2,
+  sections: [
+    {
+      heading: "What the f-number means",
+      anchor: "f-number",
+      blocks: [
+        { type: "PARAGRAPH", text: "A small number means a wide opening.", items: null },
+        { type: "LIST", text: null, items: ["f/1.8 is wide.", "f/16 is narrow."] },
+      ],
+      tags: { settings: ["APERTURE"], intents: [], scenes: [], challenges: [] },
+    },
+  ],
+  sources: [
+    {
+      id: "scenesense-guides",
+      title: "SceneSense guides",
+      publisher: "SceneSense",
+      url: null,
+      type: "SCENESENSE_GUIDE",
+    },
+    {
+      id: "wp-f-number",
+      title: "F-number",
+      publisher: "Wikipedia",
+      url: "https://en.wikipedia.org/wiki/F-number",
+      type: "REFERENCE",
+    },
+  ],
+};
+
+export function testSearchHit(anchor: string, overrides: Record<string, unknown> = {}) {
+  return {
+    guideSlug: "aperture",
+    guideTitle: "Aperture",
+    heading: `Section ${anchor}`,
+    anchor,
+    excerpt: "To soften a background, open the aperture.",
+    status: "DRAFT",
+    source: {
+      id: "scenesense-guides",
+      title: "SceneSense guides",
+      publisher: "SceneSense",
+      url: null,
+      type: "SCENESENSE_GUIDE",
+    },
+    matchedBy: ["KEYWORD"],
+    ...overrides,
+  };
+}

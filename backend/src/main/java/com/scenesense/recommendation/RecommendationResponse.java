@@ -60,7 +60,15 @@ public record RecommendationResponse(
       String minimum,
       String maximum,
       ExplanationDto explanation,
-      ManufacturerTermDto manufacturerTerm) {}
+      ManufacturerTermDto manufacturerTerm,
+      List<LearnMoreDto> learnMore) {}
+
+  /**
+   * A guide section about this setting, chosen from the guides' tags (PHASE-6-PLAN K9). Up to two;
+   * empty when none is tagged. {@code status} is {@code DRAFT} for a guide not yet reviewed.
+   */
+  public record LearnMoreDto(
+      String guideSlug, String guideTitle, String anchor, String heading, String status) {}
 
   /**
    * The camera manufacturer's own name for the value, e.g. "Av" for aperture priority on a Canon
@@ -95,7 +103,8 @@ public record RecommendationResponse(
       RecommendationService.Equipment used,
       Double focalLengthMm,
       Recommendation r,
-      Function<SettingRecommendation, ManufacturerTermDto> terms) {
+      Function<SettingRecommendation, ManufacturerTermDto> terms,
+      Function<SettingRecommendation, List<LearnMoreDto>> learnMore) {
     EquipmentProfile equipment = used.profile();
     CameraSpec camera = equipment.camera();
     LensSpec lens = equipment.lens();
@@ -116,7 +125,7 @@ public record RecommendationResponse(
             lens.name(),
             lens.source().name(),
             focalLengthMm),
-        r.settings().stream().map(s -> setting(s, terms.apply(s))).toList(),
+        r.settings().stream().map(s -> setting(s, terms.apply(s), learnMore.apply(s))).toList(),
         shutterFloor(r.shutterFloor()),
         r.shutterTarget() == null
             ? null
@@ -132,7 +141,8 @@ public record RecommendationResponse(
         r.alternatives().stream().map(RecommendationResponse::alternative).toList());
   }
 
-  private static SettingDto setting(SettingRecommendation s, ManufacturerTermDto term) {
+  private static SettingDto setting(
+      SettingRecommendation s, ManufacturerTermDto term, List<LearnMoreDto> learnMore) {
     Explanation e = s.explanation();
     return new SettingDto(
         s.setting().name(),
@@ -143,7 +153,8 @@ public record RecommendationResponse(
         s.minimum(),
         s.maximum(),
         new ExplanationDto(e.reason(), e.expectedResult(), e.tradeOffs(), e.adjustment()),
-        term);
+        term,
+        learnMore);
   }
 
   private static ShutterFloorDto shutterFloor(ShutterFloor f) {

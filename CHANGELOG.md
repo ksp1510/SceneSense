@@ -4,6 +4,12 @@ All notable changes to SceneSense. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added: Phase 6 step 6c, Learning Centre and links
+
+- Learn: search the guides (keyword-only searches say so), topic cards, and each guide with its contents, draft label and sources. Searches can be shared through the address.
+- "Learn more" under every recommended setting: up to two guide sections chosen from the guides' tags for the setting, intent, scene and challenges (`learnMore` in the recommendation API).
+- Related reading: up to three guide sections for the scene and intent on the results and saved-settings screens (`GET /knowledge/related`).
+
 ### Added: Phase 6 step 6b, guides
 
 - 15 guides, one per Learning Centre topic: exposure triangle, aperture, shutter speed, ISO, focus, metering, white balance, composition, lighting, landscape, portrait, wildlife, night, macro and workflows. All are drafts, labelled "Not yet reviewed", until the owner reviews them ([KNOWLEDGE-REVIEW-CHECKLIST](docs/KNOWLEDGE-REVIEW-CHECKLIST.md)).

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ConfirmDelete } from "@/components/common/confirm-delete";
 import { FormAlert } from "@/components/common/form-alert";
 import { Button } from "@/components/ui/button";
+import { RelatedReading } from "@/features/learn/components/related-reading";
 import { RecommendationView } from "@/features/recommendations/components/recommendation-view";
 import { userMessage } from "@/lib/api/errors";
 import { useDeleteSaved, useSaved, useSetFavourite } from "../hooks";
@@ -82,6 +83,8 @@ export function SavedScreen({ id }: { id: string }) {
       <FormAlert message={error ? userMessage(error) : null} />
 
       <RecommendationView recommendation={data.recommendation} />
+
+      <RelatedReading sceneAnalysisId={data.sceneAnalysisId} intent={data.intent} />
 
       <FeedbackForm saved={data} />
 
