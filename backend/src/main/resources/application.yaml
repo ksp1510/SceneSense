@@ -95,6 +95,13 @@ scenesense:
     # Guides not yet reviewed are shown, labelled (PHASE-6-PLAN K3); set false to hide them.
     show-drafts: ${KNOWLEDGE_SHOW_DRAFTS:true}
     retriever: ${KNOWLEDGE_RETRIEVER:memory}
+    # Only with KNOWLEDGE_RETRIEVER=atlas (PHASE-6-PLAN step 6d).
+    atlas:
+      vector-index: knowledge_vector
+      text-index: knowledge_text
+      dimensions: ${KNOWLEDGE_ATLAS_DIMENSIONS:1536}
+      num-candidates: 150
+      manage-indexes: ${KNOWLEDGE_ATLAS_MANAGE_INDEXES:true}
     max-query-length: 200
     max-results: 10
     max-chunk-characters: 1600
