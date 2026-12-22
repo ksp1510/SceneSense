@@ -1,6 +1,6 @@
 # SceneSense: Phase 6 plan (knowledge base and Learning Centre)
 
-**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Steps 6a, 6b, 6c and 6e merged; 6d built and checked against Atlas.
+**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. All steps (6a–6e) merged by 2026-12-22.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3.B (photography knowledge engine), §6 (Learn, screen 11), §8 (knowledge base), §10 (interfaces for knowledge providers); [PRD](PRD.md) §3.E (Learning Centre), FR-07, §6.3; [TDD](TDD.md) §5 step 5, §8, §10 (knowledge endpoints); [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md); [ADR-0004](adr/0004-atlas-local-for-development.md).
 
 ## 1. Goal and scope
