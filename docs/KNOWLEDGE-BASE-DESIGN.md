@@ -1,6 +1,6 @@
 # SceneSense Knowledge Base Design
 
-**Status:** Steps 6a (backend), 6b (15 draft guides) 6c (Learning Centre screens, Learn more links, related reading) and 6e (Ask SceneSense) built and checked with real OpenAI calls. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
+**Status:** Steps 6a (backend), 6b (15 draft guides) 6c (Learning Centre screens, Learn more links, related reading), 6d (Atlas Vector Search) and 6e (Ask SceneSense) built and checked with real OpenAI calls. The plan and the owner's decisions K1–K10 are in [PHASE-6-PLAN](PHASE-6-PLAN.md).
 
 The knowledge engine explains. It never produces or changes a camera setting: values come from the photography engine (PROJECT-INSTRUCTIONS §3).
 
@@ -91,6 +91,23 @@ At startup (`KNOWLEDGE_INGEST_ON_STARTUP`, default true), `KnowledgeIngestor`:
   - up to 10 results;
   - `KNOWLEDGE_SEARCH_PER_USER_PER_HOUR` (default 120).
 
+### Atlas Vector Search (step 6d)
+
+`KNOWLEDGE_RETRIEVER=atlas` selects `AtlasKnowledgeRetriever`:
+
+- **Meaning:** `$vectorSearch` on the `knowledge_vector` index (cosine, 1,536 dimensions, 150 candidates, best 50). Atlas reports cosine as `(1 + cos) / 2`, so the in-memory floor of 0.25 becomes a score of 0.625.
+- **Words:** `$search` on the `knowledge_text` index (English analyser; heading boosted ×2, as in memory; best 50).
+- **Filters:** drafts and topic, on both indexes (`status` and `tags.topics` are indexed as filter and token fields).
+- **Fusion:** reciprocal rank with k = 60, ties by id, exactly as in memory.
+- **Indexes:** created at startup from `knowledge/atlas/knowledge_vector.json` and `knowledge_text.json` when missing (`KNOWLEDGE_ATLAS_MANAGE_INDEXES`, default true). An existing index is never changed: a new embedding model with another vector length means rebuilding `knowledge_vector` in Atlas and setting `KNOWLEDGE_ATLAS_DIMENSIONS`. The free M0 tier allows three search indexes; this uses two.
+- **Fallback:** if Atlas can't search (an index still building or missing, or a database that isn't Atlas), the in-memory copy answers and a warning is logged.
+
+It was checked on 2026-12-22 against an Atlas cluster (MongoDB Atlas, scratch database `scenesense_6d_check`, dropped afterwards):
+- At startup the app created both indexes; they were queryable within about 20 seconds.
+- The 42 evaluation searches all ran in Atlas, with no fallback. Recall@3 was **0.98 (41 of 42)**, the same as in memory, at about 0.75 s per search from India, query embedding included. The one miss differed: "How do aperture, shutter speed and ISO work together?" ranked the guide's ISO section first.
+- The topic filter returned only that topic's guide. The drafts filter returned nothing when only reviewed guides were allowed, as expected while every guide is a draft.
+- OpenAI usage: 44 embedding calls (one for the 76 passages, 43 queries), 5,813 tokens.
+
 ## Learn more and related reading
 
 **Learn more (K9).** Each setting in a recommendation gets up to two guide sections (`LearnMoreLinker`). The choice is deterministic and uses no model:
@@ -132,5 +149,4 @@ The grounding is enforced in code, not left to the prompt: an answer can only sh
 ## Still to come
 
 - Manufacturer manual references ("In your camera's manual"): only two catalogue cameras cite a manual, and none with sections or pages. This needs verified page references first.
-- 6d: Atlas Vector Search.
 - Measured on 2026-12-20 with real embeddings (`text-embedding-3-small`; 76 passages in one call, 5,475 tokens): hybrid recall@3 on the 42 evaluation questions is **0.98 (41 of 42)**, against 0.90 with keywords only. The miss, "What shutter speed freezes a running dog?", returned the wildlife guide's shutter section instead of the expected one. CI still measures keyword recall only, since it can't call OpenAI.

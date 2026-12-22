@@ -133,6 +133,16 @@ Anyone who finds the URL can register, and each account can run 30 analyses an h
 2. Then set `SCENESENSE_REGISTRATION_ENABLED=false` on Render.
 3. Also set a monthly budget limit in your OpenAI account.
 
+## 6a. Optional: Atlas Vector Search for the Learning Centre
+
+The Learning Centre searches in memory by default, which is plenty for the 76 guide passages. To search in Atlas instead (PHASE-6-PLAN step 6d):
+
+1. In Render, set `KNOWLEDGE_RETRIEVER=atlas` and redeploy.
+2. At startup the API creates two search indexes on `knowledge_chunks`, `knowledge_vector` and `knowledge_text`, if they're missing. Check them in Atlas under **Search & Vector Search**; they should show *Ready* within a minute. The free M0 tier allows three such indexes.
+3. Until they're ready, searches are answered from memory. A warning, "Atlas search failed; answering from memory", appears in the Render log; it should stop once they're ready.
+
+To go back, set `KNOWLEDGE_RETRIEVER=memory`. The indexes can stay, or be deleted in Atlas.
+
 ## 7. Free-plan behaviour
 
 - **Cold starts.** The API sleeps after 15 minutes without requests, and the next request waits while it starts.
