@@ -1,6 +1,6 @@
 # Phase 8 plan: Testing and release
 
-**Status:** proposed on 2026-12-22. Waiting for the owner's decisions R1–R10 (§2). Nothing is built yet.
+**Status:** approved by the owner on 2026-12-22: R1–R10 as proposed (§2). Not started.
 
 ## 1. Goal and scope
 
