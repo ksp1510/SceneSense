@@ -179,6 +179,7 @@ Searchable passages of the knowledge base's guides (Phase 6, [KNOWLEDGE-BASE-DES
 
 | Index | Keys | Options |
 |---|---|---|
+| `knowledge_vector`, `knowledge_text` (Atlas search indexes) | Only with `KNOWLEDGE_RETRIEVER=atlas`: a vector index on `embedding` (filters `status`, `tags.topics`) and a full-text index on `heading` and `text`. Created by the API at startup when missing; definitions in `backend/src/main/resources/knowledge/atlas/` |
 | `ix_knowledge_chunks_guide` | `{ guideSlug: 1, anchor: 1 }` | |
 
 Atlas vector and search indexes are added in step 6d.

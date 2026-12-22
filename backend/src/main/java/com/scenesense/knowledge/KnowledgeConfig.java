@@ -9,6 +9,7 @@ import java.time.Clock;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Wires the knowledge engine (PHASE-6-PLAN §6, step 6a). */
@@ -26,14 +27,13 @@ public class KnowledgeConfig {
   }
 
   @Bean
-  KnowledgeRetriever knowledgeRetriever(KnowledgeProperties properties) {
-    if (properties.retriever() != KnowledgeProperties.Retriever.MEMORY) {
-      throw new IllegalStateException(
-          "KNOWLEDGE_RETRIEVER="
-              + properties.retriever()
-              + " isn't available yet (PHASE-6-PLAN step 6d)");
+  KnowledgeRetriever knowledgeRetriever(
+      KnowledgeProperties properties, AtlasSearchProperties atlas, MongoTemplate mongo) {
+    var memory = new InMemoryKnowledgeRetriever(properties.minSimilarity());
+    if (properties.retriever() == KnowledgeProperties.Retriever.ATLAS) {
+      return new AtlasKnowledgeRetriever(mongo, atlas, properties.minSimilarity(), memory);
     }
-    return new InMemoryKnowledgeRetriever(properties.minSimilarity());
+    return memory;
   }
 
   @Bean
@@ -93,9 +93,21 @@ public class KnowledgeConfig {
     return new KnowledgeIndex(properties, ingestor, repository, retriever);
   }
 
-  /** Ingests at startup when enabled, then loads what is stored into the retriever. */
+  /**
+   * At startup: with Atlas retrieval, creates missing search indexes; then ingests when enabled and
+   * loads what is stored into the retriever.
+   */
   @Bean
-  ApplicationRunner knowledgeStartup(KnowledgeIndex index) {
-    return args -> index.prepareQuietly();
+  ApplicationRunner knowledgeStartup(
+      KnowledgeIndex index,
+      KnowledgeProperties properties,
+      AtlasSearchProperties atlas,
+      MongoTemplate mongo) {
+    return args -> {
+      if (properties.retriever() == KnowledgeProperties.Retriever.ATLAS) {
+        new AtlasSearchIndexes(mongo, atlas).ensureQuietly();
+      }
+      index.prepareQuietly();
+    };
   }
 }

@@ -1,6 +1,6 @@
 # SceneSense: Phase 6 plan (knowledge base and Learning Centre)
 
-**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Steps 6a, 6b and 6c merged; 6e built and checked with real OpenAI calls; 6d waits for the owner's Atlas access.
+**Status:** approved by the owner on 2026-12-18: K1–K10 as proposed; the owner confirms written permission to use the Handbook; step 6e is included. Steps 6a, 6b, 6c and 6e merged; 6d built and checked against Atlas.
 **Inputs:** [PROJECT-INSTRUCTIONS](PROJECT-INSTRUCTIONS.md) §3.B (photography knowledge engine), §6 (Learn, screen 11), §8 (knowledge base), §10 (interfaces for knowledge providers); [PRD](PRD.md) §3.E (Learning Centre), FR-07, §6.3; [TDD](TDD.md) §5 step 5, §8, §10 (knowledge endpoints); [KNOWLEDGE-BASE-DESIGN](KNOWLEDGE-BASE-DESIGN.md); [ADR-0004](adr/0004-atlas-local-for-development.md).
 
 ## 1. Goal and scope
@@ -244,3 +244,16 @@ Built as planned in §2–§4, with these differences:
   - 10 questions: six cited answers whose claims matched their sections, three correctly not covered, and an injection attempt that still gave only cited principles. Details are in AI-PROMPTS.
   - The real answer is now used in the Playwright test; component tests still use mock data.
 - **Watch:** incomplete answers if a high reasoning effort is inherited (see AI-PROMPTS).
+
+### Step 6d (2026-12-22)
+
+- **Retriever:** `AtlasKnowledgeRetriever` (`KNOWLEDGE_RETRIEVER=atlas`): `$vectorSearch` plus `$search`, fused by reciprocal rank exactly like memory, with the same filters and similarity floor. Details are in KNOWLEDGE-BASE-DESIGN.
+- **Indexes:** two Atlas search indexes, defined in `knowledge/atlas/*.json` and created by the API at startup when missing. Existing ones are never changed.
+- **Fallback:** the in-memory copy answers when Atlas can't search. This keeps Learn working while indexes build, but memory use doesn't shrink yet (ADR-0010 updated).
+- **Atlas check:** checked on 2026-12-22 against an Atlas cluster (MongoDB Atlas, scratch database `scenesense_6d_check`, dropped afterwards):
+- At startup the app created both indexes; they were queryable within about 20 seconds.
+- The 42 evaluation searches all ran in Atlas, with no fallback. Recall@3 was **0.98 (41 of 42)**, the same as in memory, at about 0.75 s per search from India, query embedding included. The one miss differed: "How do aperture, shutter speed and ISO work together?" ranked the guide's ISO section first.
+- The topic filter returned only that topic's guide. The drafts filter returned nothing when only reviewed guides were allowed, as expected while every guide is a draft.
+- OpenAI usage: 44 embedding calls (one for the 76 passages, 43 queries), 5,813 tokens.
+- **Which cluster:** the check reached a cluster through the connection string the owner put in `.env`. That cluster has no `SceneSense` database, so it is probably another project's Cluster0, not the deployed one. Nothing was left on it. The deployed cluster's indexes get created when Render switches to `atlas` (DEPLOYMENT §6a).
+- **Default unchanged:** memory stays the default; switching is the owner's choice.

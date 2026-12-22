@@ -1,0 +1,16 @@
+{
+  "analyzer": "lucene.english",
+  "searchAnalyzer": "lucene.english",
+  "mappings": {
+    "dynamic": false,
+    "fields": {
+      "heading": { "type": "string" },
+      "text": { "type": "string" },
+      "status": { "type": "token" },
+      "tags": {
+        "type": "document",
+        "fields": { "topics": { "type": "token" } }
+      }
+    }
+  }
+}
